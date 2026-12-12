@@ -19,7 +19,5 @@ public class FimbulwinterUnveiledClient {
 
     @SubscribeEvent
     static void onClientSetup(FMLClientSetupEvent event) {
-        FimbulwinterUnveiled.LOGGER.info("HELLO FROM CLIENT SETUP");
-        FimbulwinterUnveiled.LOGGER.info("MINECRAFT NAME >> {}", Minecraft.getInstance().getUser().getName());
     }
 }
