@@ -1,0 +1,13 @@
+{
+  "itemGroup.fimbulwinterunveiled": "Example Mod Tab",
+  "block.fimbulwinterunveiled.example_block": "Example Block",
+  "item.fimbulwinterunveiled.example_item": "Example Item",
+
+  "fimbulwinterunveiled.configuration.title": "Fimbulwinter Unveiled Configs",
+  "fimbulwinterunveiled.configuration.section.fimbulwinterunveiled.common.toml": "Fimbulwinter Unveiled Configs",
+  "fimbulwinterunveiled.configuration.section.fimbulwinterunveiled.common.toml.title": "Fimbulwinter Unveiled Configs",
+  "fimbulwinterunveiled.configuration.items": "Item List",
+  "fimbulwinterunveiled.configuration.logDirtBlock": "Log Dirt Block",
+  "fimbulwinterunveiled.configuration.magicNumberIntroduction": "Magic Number Text",
+  "fimbulwinterunveiled.configuration.magicNumber": "Magic Number"
+}
