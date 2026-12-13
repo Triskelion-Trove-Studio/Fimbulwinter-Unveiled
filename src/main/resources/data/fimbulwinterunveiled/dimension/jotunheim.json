@@ -1,0 +1,11 @@
+{
+  "type": "fimbulwinterunveiled:jotunheim",
+  "generator": {
+    "type": "minecraft:noise",
+    "biome_source": {
+      "type": "minecraft:fixed",
+      "biome": "fimbulwinterunveiled:test"
+    },
+    "settings": "minecraft:large_biomes"
+  }
+}
