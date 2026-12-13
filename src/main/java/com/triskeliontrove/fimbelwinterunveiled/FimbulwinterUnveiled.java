@@ -1,5 +1,9 @@
 package com.triskeliontrove.fimbelwinterunveiled;
 
+import com.triskeliontrove.fimbelwinterunveiled.blocks.BlocksFU;
+import com.triskeliontrove.fimbelwinterunveiled.items.CreativeTabsFU;
+import com.triskeliontrove.fimbelwinterunveiled.items.ItemsFU;
+import net.minecraft.resources.Identifier;
 import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
@@ -31,18 +35,25 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
-@Mod(FimbulwinterUnveiled.MODID)
+@Mod(FimbulwinterUnveiled.MOD_ID)
 public class FimbulwinterUnveiled {
-    public static final String MODID = "fimbulwinterunveiled";
-    public static final Logger LOGGER = LogUtils.getLogger();
 
+    //TODO register and update particle
+    //TODO surface rules + underground rules
+    //TODO noise settings
+    //TODO noise settings
+
+    public static final String MOD_ID = "fimbulwinterunveiled";
+    public static final Logger LOGGER = LogUtils.getLogger();
 
     public FimbulwinterUnveiled(IEventBus modEventBus, ModContainer modContainer) {
         modEventBus.addListener(this::commonSetup);
 
-        NeoForge.EVENT_BUS.register(this);
+        BlocksFU.register(modEventBus);
+        ItemsFU.register(modEventBus);
+        CreativeTabsFU.register(modEventBus);
 
-        modEventBus.addListener(this::addCreative);
+        NeoForge.EVENT_BUS.register(this);
 
         modContainer.registerConfig(ModConfig.Type.LOCAL, Config.SPEC);
     }
@@ -50,12 +61,12 @@ public class FimbulwinterUnveiled {
     private void commonSetup(FMLCommonSetupEvent event) {
     }
 
-    private void addCreative(BuildCreativeModeTabContentsEvent event) {
-
-    }
-
     @SubscribeEvent
     public void onServerStarting(ServerStartingEvent event) {
 
+    }
+
+    public static Identifier id(String path) {
+        return Identifier.fromNamespaceAndPath(MOD_ID, path);
     }
 }
