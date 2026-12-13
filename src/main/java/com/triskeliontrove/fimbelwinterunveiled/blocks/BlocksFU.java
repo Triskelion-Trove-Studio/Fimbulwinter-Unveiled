@@ -20,7 +20,7 @@ public class BlocksFU {
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(FimbulwinterUnveiled.MOD_ID);
 
     public static final DeferredBlock<Block> SNOWY_FROSTSOIL = registerBlock("snowy_frostsoil", Block::new,
-            BlockBehaviour.Properties.ofFullCopy(Blocks.DIRT));
+            BlockBehaviour.Properties.ofFullCopy(Blocks.SNOW_BLOCK));
     public static final DeferredBlock<Block> FROSTSOIL = registerBlock("frostsoil", Block::new,
             BlockBehaviour.Properties.ofFullCopy(Blocks.DIRT));
 

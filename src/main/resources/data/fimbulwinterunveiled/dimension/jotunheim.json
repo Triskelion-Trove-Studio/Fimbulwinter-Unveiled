@@ -6,6 +6,6 @@
       "type": "minecraft:fixed",
       "biome": "fimbulwinterunveiled:test"
     },
-    "settings": "minecraft:large_biomes"
+    "settings": "fimbulwinterunveiled:jotunheim"
   }
 }

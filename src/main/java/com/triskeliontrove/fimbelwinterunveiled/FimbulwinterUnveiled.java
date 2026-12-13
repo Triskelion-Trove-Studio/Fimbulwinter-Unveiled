@@ -39,9 +39,8 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 public class FimbulwinterUnveiled {
 
     //TODO register and update particle
-    //TODO surface rules + underground rules
-    //TODO noise settings
-    //TODO noise settings
+    //TODO underground rules
+    //TODO frostsoil tags + loottables
 
     public static final String MOD_ID = "fimbulwinterunveiled";
     public static final Logger LOGGER = LogUtils.getLogger();
