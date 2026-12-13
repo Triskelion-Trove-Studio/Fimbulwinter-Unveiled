@@ -3,6 +3,7 @@ package com.triskeliontrove.fimbelwinterunveiled;
 import com.triskeliontrove.fimbelwinterunveiled.blocks.BlocksFU;
 import com.triskeliontrove.fimbelwinterunveiled.items.CreativeTabsFU;
 import com.triskeliontrove.fimbelwinterunveiled.items.ItemsFU;
+import com.triskeliontrove.fimbelwinterunveiled.particles.ParticlesFU;
 import net.minecraft.resources.Identifier;
 import org.slf4j.Logger;
 
@@ -38,7 +39,6 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 @Mod(FimbulwinterUnveiled.MOD_ID)
 public class FimbulwinterUnveiled {
 
-    //TODO register and update particle
     //TODO underground rules
     //TODO frostsoil tags + loottables
 
@@ -51,6 +51,8 @@ public class FimbulwinterUnveiled {
         BlocksFU.register(modEventBus);
         ItemsFU.register(modEventBus);
         CreativeTabsFU.register(modEventBus);
+
+        ParticlesFU.register(modEventBus);
 
         NeoForge.EVENT_BUS.register(this);
 

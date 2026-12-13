@@ -4,7 +4,7 @@
       "argument": [
         {
           "particle": {
-            "type": "minecraft:cherry_leaves"
+            "type": "fimbulwinterunveiled:jotunheim_snow"
           },
           "probability": 0.015
         }
