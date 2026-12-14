@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/wall_inventory",
+  "textures": {
+    "wall": "fimbulwinterunveiled:block/snowy_jotunrock_bricks"
+  }
+}

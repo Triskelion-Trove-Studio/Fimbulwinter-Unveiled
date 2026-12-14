@@ -6,8 +6,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredBlock;
@@ -25,6 +24,42 @@ public class BlocksFU {
             BlockBehaviour.Properties.ofFullCopy(Blocks.ROOTED_DIRT));
 
     public static final DeferredBlock<Block> JOTUNROCK = registerBlock("jotunrock", Block::new,
+            BlockBehaviour.Properties.ofFullCopy(Blocks.PACKED_ICE));
+    public static final DeferredBlock<SlabBlock> JOTUNROCK_SLAB = registerBlock("jotunrock_slab", SlabBlock::new,
+            BlockBehaviour.Properties.ofFullCopy(Blocks.PACKED_ICE));
+    public static final DeferredBlock<StairBlock> JOTUNROCK_STAIRS = registerBlock("jotunrock_stairs", properties -> new StairBlock(JOTUNROCK.get().defaultBlockState(), properties),
+            BlockBehaviour.Properties.ofFullCopy(Blocks.PACKED_ICE));
+    public static final DeferredBlock<WallBlock> JOTUNROCK_WALL = registerBlock("jotunrock_wall", WallBlock::new,
+            BlockBehaviour.Properties.ofFullCopy(Blocks.PACKED_ICE));
+
+    public static final DeferredBlock<Block> POLISHED_JOTUNROCK = registerBlock("polished_jotunrock", Block::new,
+            BlockBehaviour.Properties.ofFullCopy(Blocks.PACKED_ICE));
+    public static final DeferredBlock<SlabBlock> POLISHED_JOTUNROCK_SLAB = registerBlock("polished_jotunrock_slab", SlabBlock::new,
+            BlockBehaviour.Properties.ofFullCopy(Blocks.PACKED_ICE));
+    public static final DeferredBlock<StairBlock> POLISHED_JOTUNROCK_STAIRS = registerBlock("polished_jotunrock_stairs", properties -> new StairBlock(POLISHED_JOTUNROCK.get().defaultBlockState(), properties),
+            BlockBehaviour.Properties.ofFullCopy(Blocks.PACKED_ICE));
+    public static final DeferredBlock<WallBlock> POLISHED_JOTUNROCK_WALL = registerBlock("polished_jotunrock_wall", WallBlock::new,
+            BlockBehaviour.Properties.ofFullCopy(Blocks.PACKED_ICE));
+
+    public static final DeferredBlock<Block> JOTUNROCK_BRICKS = registerBlock("jotunrock_bricks", Block::new,
+            BlockBehaviour.Properties.ofFullCopy(Blocks.PACKED_ICE));
+    public static final DeferredBlock<SlabBlock> JOTUNROCK_BRICK_SLAB = registerBlock("jotunrock_brick_slab", SlabBlock::new,
+            BlockBehaviour.Properties.ofFullCopy(Blocks.PACKED_ICE));
+    public static final DeferredBlock<StairBlock> JOTUNROCK_BRICK_STAIRS = registerBlock("jotunrock_brick_stairs", properties -> new StairBlock(JOTUNROCK_BRICKS.get().defaultBlockState(), properties),
+            BlockBehaviour.Properties.ofFullCopy(Blocks.PACKED_ICE));
+    public static final DeferredBlock<WallBlock> JOTUNROCK_BRICK_WALL = registerBlock("jotunrock_brick_wall", WallBlock::new,
+            BlockBehaviour.Properties.ofFullCopy(Blocks.PACKED_ICE));
+
+    public static final DeferredBlock<Block> SNOWY_JOTUNROCK_BRICKS = registerBlock("snowy_jotunrock_bricks", Block::new,
+            BlockBehaviour.Properties.ofFullCopy(Blocks.PACKED_ICE));
+    public static final DeferredBlock<SlabBlock> SNOWY_JOTUNROCK_BRICK_SLAB = registerBlock("snowy_jotunrock_brick_slab", SlabBlock::new,
+            BlockBehaviour.Properties.ofFullCopy(Blocks.PACKED_ICE));
+    public static final DeferredBlock<StairBlock> SNOWY_JOTUNROCK_BRICK_STAIRS = registerBlock("snowy_jotunrock_brick_stairs", properties -> new StairBlock(SNOWY_JOTUNROCK_BRICKS.get().defaultBlockState(), properties),
+            BlockBehaviour.Properties.ofFullCopy(Blocks.PACKED_ICE));
+    public static final DeferredBlock<WallBlock> SNOWY_JOTUNROCK_BRICK_WALL = registerBlock("snowy_jotunrock_brick_wall", WallBlock::new,
+            BlockBehaviour.Properties.ofFullCopy(Blocks.PACKED_ICE));
+
+    public static final DeferredBlock<Block> CHISELED_JOTUNROCK = registerBlock("chiseled_jotunrock", Block::new,
             BlockBehaviour.Properties.ofFullCopy(Blocks.PACKED_ICE));
 
     public static <T extends Block> DeferredBlock<T> registerBlock(String name, Function<BlockBehaviour.Properties, T> function, BlockBehaviour.Properties properties) {

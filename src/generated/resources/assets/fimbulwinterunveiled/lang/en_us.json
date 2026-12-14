@@ -1,6 +1,22 @@
 {
+  "block.fimbulwinterunveiled.chiseled_jotunrock": "Chiseled Jötunrock",
   "block.fimbulwinterunveiled.frostsoil": "Frostsoil",
   "block.fimbulwinterunveiled.jotunrock": "Jötunrock",
+  "block.fimbulwinterunveiled.jotunrock_brick_slab": "Jötunrock Brick Slab",
+  "block.fimbulwinterunveiled.jotunrock_brick_stairs": "Jötunrock Brick Stairs",
+  "block.fimbulwinterunveiled.jotunrock_brick_wall": "Jötunrock Brick Wall",
+  "block.fimbulwinterunveiled.jotunrock_bricks": "Jötunrock Bricks",
+  "block.fimbulwinterunveiled.jotunrock_slab": "Jötunrock Slab",
+  "block.fimbulwinterunveiled.jotunrock_stairs": "Jötunrock Stairs",
+  "block.fimbulwinterunveiled.jotunrock_wall": "Jötunrock Wall",
+  "block.fimbulwinterunveiled.polished_jotunrock": "Polished Jötunrock",
+  "block.fimbulwinterunveiled.polished_jotunrock_slab": "Polished Jötunrock Slab",
+  "block.fimbulwinterunveiled.polished_jotunrock_stairs": "Polished Jötunrock Stairs",
+  "block.fimbulwinterunveiled.polished_jotunrock_wall": "Polished Jötunrock Wall",
   "block.fimbulwinterunveiled.snowy_frostsoil": "Snowy Frostsoil",
+  "block.fimbulwinterunveiled.snowy_jotunrock_brick_slab": "Snowy Jötunrock Brick Slab",
+  "block.fimbulwinterunveiled.snowy_jotunrock_brick_stairs": "Snowy Jötunrock Brick Stairs",
+  "block.fimbulwinterunveiled.snowy_jotunrock_brick_wall": "Snowy Jötunrock Brick Wall",
+  "block.fimbulwinterunveiled.snowy_jotunrock_bricks": "Snowy Jötunrock Bricks",
   "itemGroup.fimbulwinterunveiled.fimbulwinter_unveiled_tab": "Fimbulwinter Unveiled"
 }

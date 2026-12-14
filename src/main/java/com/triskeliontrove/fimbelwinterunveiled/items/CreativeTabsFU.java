@@ -19,7 +19,28 @@ public class CreativeTabsFU {
             .displayItems(((parameters, output) -> {
                 output.accept(BlocksFU.SNOWY_FROSTSOIL);
                 output.accept(BlocksFU.FROSTSOIL);
+
                 output.accept(BlocksFU.JOTUNROCK);
+                output.accept(BlocksFU.JOTUNROCK_SLAB);
+                output.accept(BlocksFU.JOTUNROCK_STAIRS);
+                output.accept(BlocksFU.JOTUNROCK_WALL);
+
+                output.accept(BlocksFU.POLISHED_JOTUNROCK);
+                output.accept(BlocksFU.POLISHED_JOTUNROCK_SLAB);
+                output.accept(BlocksFU.POLISHED_JOTUNROCK_STAIRS);
+                output.accept(BlocksFU.POLISHED_JOTUNROCK_WALL);
+
+                output.accept(BlocksFU.JOTUNROCK_BRICKS);
+                output.accept(BlocksFU.JOTUNROCK_BRICK_SLAB);
+                output.accept(BlocksFU.JOTUNROCK_BRICK_STAIRS);
+                output.accept(BlocksFU.JOTUNROCK_BRICK_WALL);
+
+                output.accept(BlocksFU.SNOWY_JOTUNROCK_BRICKS);
+                output.accept(BlocksFU.SNOWY_JOTUNROCK_BRICK_SLAB);
+                output.accept(BlocksFU.SNOWY_JOTUNROCK_BRICK_STAIRS);
+                output.accept(BlocksFU.SNOWY_JOTUNROCK_BRICK_WALL);
+
+                output.accept(BlocksFU.CHISELED_JOTUNROCK);
             })).build());
 
 

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "fimbulwinterunveiled:block/jotunrock_bricks",
+    "side": "fimbulwinterunveiled:block/jotunrock_bricks",
+    "top": "fimbulwinterunveiled:block/jotunrock_bricks"
+  }
+}
