@@ -3,8 +3,57 @@
   "generator": {
     "type": "minecraft:noise",
     "biome_source": {
-      "type": "minecraft:fixed",
-      "biome": "fimbulwinterunveiled:test"
+      "type": "minecraft:multi_noise",
+      "biomes": [
+        {
+          "biome": "fimbulwinterunveiled:jotunheim_wastes",
+          "parameters": {
+            "temperature": -2,
+            "humidity": 0,
+            "continentalness": 0,
+            "erosion": 1,
+            "weirdness": 0,
+            "depth": 0,
+            "offset": 0
+          }
+        },
+        {
+          "biome": "fimbulwinterunveiled:jotunheim_ice_forest",
+          "parameters": {
+            "temperature": -2,
+            "humidity": 0,
+            "continentalness": 1,
+            "erosion": -1,
+            "weirdness": 0,
+            "depth": 0,
+            "offset": 0
+          }
+        },
+        {
+          "biome": "fimbulwinterunveiled:jotunheim_covered_forest",
+          "parameters": {
+            "temperature": -2,
+            "humidity": 0,
+            "continentalness": 1,
+            "erosion": 0,
+            "weirdness": 0,
+            "depth": 0,
+            "offset": 0
+          }
+        },
+        {
+          "biome": "fimbulwinterunveiled:jotunheim_bouldery_plains",
+          "parameters": {
+            "temperature": -1,
+            "humidity": 0,
+            "continentalness": 2,
+            "erosion": 0,
+            "weirdness": 0,
+            "depth": 0,
+            "offset": 0
+          }
+        }
+      ]
     },
     "settings": "fimbulwinterunveiled:jotunheim"
   }

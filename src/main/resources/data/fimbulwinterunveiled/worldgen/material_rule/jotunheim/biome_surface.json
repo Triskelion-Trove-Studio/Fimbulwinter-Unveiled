@@ -5,9 +5,9 @@
       "type": "minecraft:condition",
       "if_true": {
         "type": "minecraft:biome",
-        "biome_is": "fimbulwinterunveiled:test"
+        "biome_is": "fimbulwinterunveiled:jotunheim_wastes"
       },
-      "then_run": "fimbulwinterunveiled:jotunheim/test"
+      "then_run": "fimbulwinterunveiled:jotunheim/jotunheim_wastes"
     }
   ]
 }

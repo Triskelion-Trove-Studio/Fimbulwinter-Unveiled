@@ -41,6 +41,11 @@ public class FimbulwinterUnveiled {
 
     //TODO underground rules
     //TODO frostsoil tags + loottables
+    //TODO sunset colors need to be tweaked
+    //TODO powdered snow sounds for snowy frostoil
+    //TODO monsters no burny during day
+    //TODO water give freezing effect
+    //TODO water not freezing
 
     public static final String MOD_ID = "fimbulwinterunveiled";
     public static final Logger LOGGER = LogUtils.getLogger();
