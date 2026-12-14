@@ -40,7 +40,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 public class FimbulwinterUnveiled {
 
     //TODO underground rules
-    //TODO frostsoil tags + loottables
+    //TODO tags + loottables for all blocks
     //TODO sunset colors need to be tweaked
     //TODO powdered snow sounds for snowy frostoil
     //TODO monsters no burny during day

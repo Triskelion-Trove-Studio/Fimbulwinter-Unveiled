@@ -31,5 +31,6 @@ public class ModelProviderFU extends ModelProvider {
         );
         blockModels.blockStateOutput.accept(BlockModelGenerators.createSimpleBlock(BlocksFU.SNOWY_FROSTSOIL.get(), snowyFrostsoilModel));
 
+        blockModels.createTrivialCube(BlocksFU.JOTUNROCK.get());
     }
 }

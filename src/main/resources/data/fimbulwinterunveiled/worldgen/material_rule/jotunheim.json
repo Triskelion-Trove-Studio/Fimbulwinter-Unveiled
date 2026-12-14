@@ -12,7 +12,7 @@
     "minecraft:overworld/underground",
     {
       "type": "minecraft:block",
-      "result_state": "minecraft:stone"
+      "result_state": "fimbulwinterunveiled:jotunrock"
     }
   ]
 }

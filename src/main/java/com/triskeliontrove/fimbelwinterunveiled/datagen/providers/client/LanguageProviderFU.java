@@ -16,6 +16,8 @@ public class LanguageProviderFU extends LanguageProvider {
         add(BlocksFU.SNOWY_FROSTSOIL.get(), "Snowy Frostsoil");
         add(BlocksFU.FROSTSOIL.get(), "Frostsoil");
 
+        add(BlocksFU.JOTUNROCK.get(), "Jötunrock");
+
         add(FimbulwinterUnveiled.id("fimbulwinter_unveiled_tab").toLanguageKey("itemGroup"), "Fimbulwinter Unveiled");
     }
 

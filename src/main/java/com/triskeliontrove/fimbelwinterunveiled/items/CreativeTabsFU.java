@@ -19,6 +19,7 @@ public class CreativeTabsFU {
             .displayItems(((parameters, output) -> {
                 output.accept(BlocksFU.SNOWY_FROSTSOIL);
                 output.accept(BlocksFU.FROSTSOIL);
+                output.accept(BlocksFU.JOTUNROCK);
             })).build());
 
 
