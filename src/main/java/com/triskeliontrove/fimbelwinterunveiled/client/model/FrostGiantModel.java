@@ -10,10 +10,15 @@ import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 
 public class FrostGiantModel extends EntityModel<LivingEntityRenderState> {
 
+    private final ModelPart head;
+
     private final KeyframeAnimation walkAnimation;
 
     public FrostGiantModel(ModelPart root) {
         super(root);
+
+        this.head = root.getChild("root").getChild("body").getChild("head");
+
         this.walkAnimation = FrostGiantAnimations.WALK.bake(root);
     }
 
@@ -59,6 +64,10 @@ public class FrostGiantModel extends EntityModel<LivingEntityRenderState> {
     @Override
     public void setupAnim(LivingEntityRenderState state) {
         super.setupAnim(state);
+
+        this.head.xRot = state.xRot * ((float)Math.PI / 180F);
+        this.head.yRot = state.yRot * ((float)Math.PI / 180F);
+
         this.walkAnimation.applyWalk(state.walkAnimationPos, state.walkAnimationSpeed, 2.5F, 2.5F);
     }
 }
