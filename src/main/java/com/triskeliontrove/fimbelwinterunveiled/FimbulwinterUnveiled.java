@@ -1,6 +1,7 @@
 package com.triskeliontrove.fimbelwinterunveiled;
 
 import com.triskeliontrove.fimbelwinterunveiled.blocks.BlocksFU;
+import com.triskeliontrove.fimbelwinterunveiled.entities.EntitiesFU;
 import com.triskeliontrove.fimbelwinterunveiled.items.CreativeTabsFU;
 import com.triskeliontrove.fimbelwinterunveiled.items.ItemsFU;
 import com.triskeliontrove.fimbelwinterunveiled.particles.ParticlesFU;
@@ -58,6 +59,8 @@ public class FimbulwinterUnveiled {
         CreativeTabsFU.register(modEventBus);
 
         ParticlesFU.register(modEventBus);
+
+        EntitiesFU.register(modEventBus);
 
         NeoForge.EVENT_BUS.register(this);
 
