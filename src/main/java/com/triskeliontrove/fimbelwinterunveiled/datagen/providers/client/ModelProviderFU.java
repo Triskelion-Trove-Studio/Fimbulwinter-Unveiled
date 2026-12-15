@@ -70,6 +70,8 @@ public class ModelProviderFU extends ModelProvider {
 
         blockModels.createTrivialCube(BlocksFU.CHISELED_JOTUNROCK.get());
 
+        itemModels.generateSpear(ItemsFU.FROST_SPEAR.get());
+
         itemModels.generateFlatItem(ItemsFU.FROST_GIANT_SPAWN_EGG.get(), ModelTemplates.FLAT_ITEM);
     }
 }

@@ -40,6 +40,8 @@ public class LanguageProviderFU extends LanguageProvider {
 
         add(BlocksFU.CHISELED_JOTUNROCK.get(), "Chiseled Jötunrock");
 
+        add(ItemsFU.FROST_SPEAR.get(), "Frost Spear");
+
         add(ItemsFU.FROST_GIANT_SPAWN_EGG.get(), "Frost Giant Spawn Egg");
 
         add(EntitiesFU.FROST_GIANT.get(), "Frost Giant");
