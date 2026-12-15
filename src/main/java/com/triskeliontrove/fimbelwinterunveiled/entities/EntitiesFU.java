@@ -1,0 +1,23 @@
+package com.triskeliontrove.fimbelwinterunveiled.entities;
+
+import com.triskeliontrove.fimbelwinterunveiled.FimbulwinterUnveiled;
+import com.triskeliontrove.fimbelwinterunveiled.entities.frostgiant.FrostGiantEntity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobCategory;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+import java.util.function.Supplier;
+
+public class EntitiesFU {
+
+    public static final DeferredRegister.Entities ENTITIES = DeferredRegister.createEntities(FimbulwinterUnveiled.MOD_ID);
+
+    public static final DeferredHolder<EntityType<?>, EntityType<FrostGiantEntity>> FROST_GIANT = ENTITIES.registerEntityType("frost_giant", FrostGiantEntity::new, MobCategory.MONSTER,
+            builder -> builder.sized(1.8f, 4.5f).eyeHeight(4.15f));
+
+    public static void register(IEventBus eventBus){
+        ENTITIES.register(eventBus);
+    }
+}

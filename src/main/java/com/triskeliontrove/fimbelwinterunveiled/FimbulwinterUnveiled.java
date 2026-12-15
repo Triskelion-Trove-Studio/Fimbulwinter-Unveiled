@@ -1,6 +1,7 @@
 package com.triskeliontrove.fimbelwinterunveiled;
 
 import com.triskeliontrove.fimbelwinterunveiled.blocks.BlocksFU;
+import com.triskeliontrove.fimbelwinterunveiled.entities.EntitiesFU;
 import com.triskeliontrove.fimbelwinterunveiled.items.CreativeTabsFU;
 import com.triskeliontrove.fimbelwinterunveiled.items.ItemsFU;
 import com.triskeliontrove.fimbelwinterunveiled.particles.ParticlesFU;
@@ -46,6 +47,10 @@ public class FimbulwinterUnveiled {
     //TODO monsters no burny during day
     //TODO water give freezing effect
     //TODO water not freezing
+    //TODO motion blocking snow weather -> vanilla bug, to test again in 26.4.1
+    //TODO snowy frostsoil silly occlusion
+    //TODO add frost giant variants
+    //TODO frost spear tags + recipe
 
     public static final String MOD_ID = "fimbulwinterunveiled";
     public static final Logger LOGGER = LogUtils.getLogger();
@@ -58,6 +63,8 @@ public class FimbulwinterUnveiled {
         CreativeTabsFU.register(modEventBus);
 
         ParticlesFU.register(modEventBus);
+
+        EntitiesFU.register(modEventBus);
 
         NeoForge.EVENT_BUS.register(this);
 

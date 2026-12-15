@@ -1,5 +1,7 @@
 package com.triskeliontrove.fimbelwinterunveiled;
 
+import com.triskeliontrove.fimbelwinterunveiled.client.renderer.FrostGiantRenderer;
+import com.triskeliontrove.fimbelwinterunveiled.entities.EntitiesFU;
 import com.triskeliontrove.fimbelwinterunveiled.particles.ParticlesFU;
 import com.triskeliontrove.fimbelwinterunveiled.particles.custom.JotunheimSnowParticle;
 import net.minecraft.client.Minecraft;
@@ -19,12 +21,14 @@ import net.neoforged.neoforge.client.registries.DependentDeferredRegister;
 @Mod(value = FimbulwinterUnveiled.MOD_ID, dist = Dist.CLIENT)
 @EventBusSubscriber(modid = FimbulwinterUnveiled.MOD_ID, value = Dist.CLIENT)
 public class FimbulwinterUnveiledClient {
-
+    private static final DependentDeferredRegister.EntityRenderers ENTITY_RENDERERS = DependentDeferredRegister.createEntityRenderers(FimbulwinterUnveiled.MOD_ID);
     private static final DependentDeferredRegister.ParticleProviders PARTICLE_PROVIDERS = DependentDeferredRegister.createParticleProviders(FimbulwinterUnveiled.MOD_ID);
 
     public FimbulwinterUnveiledClient(IEventBus eventBus) {
+        ENTITY_RENDERERS.register(eventBus);
         PARTICLE_PROVIDERS.register(eventBus);
 
+        ENTITY_RENDERERS.registerRenderer(EntitiesFU.FROST_GIANT, FrostGiantRenderer::new);
         PARTICLE_PROVIDERS.register(ParticlesFU.JOTUNHEIM_SNOW_PARTICLE.getId().getPath(), _ -> ParticleResources.instantiateSpriteParticleRegistration(ParticlesFU.JOTUNHEIM_SNOW_PARTICLE.value(), JotunheimSnowParticle.JotunheimSnowProvider::new));
     }
 

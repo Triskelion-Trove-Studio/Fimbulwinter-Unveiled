@@ -18,5 +18,8 @@
   "block.fimbulwinterunveiled.snowy_jotunrock_brick_stairs": "Snowy Jötunrock Brick Stairs",
   "block.fimbulwinterunveiled.snowy_jotunrock_brick_wall": "Snowy Jötunrock Brick Wall",
   "block.fimbulwinterunveiled.snowy_jotunrock_bricks": "Snowy Jötunrock Bricks",
+  "entity.fimbulwinterunveiled.frost_giant": "Frost Giant",
+  "item.fimbulwinterunveiled.frost_giant_spawn_egg": "Frost Giant Spawn Egg",
+  "item.fimbulwinterunveiled.frost_spear": "Frost Spear",
   "itemGroup.fimbulwinterunveiled.fimbulwinter_unveiled_tab": "Fimbulwinter Unveiled"
 }
