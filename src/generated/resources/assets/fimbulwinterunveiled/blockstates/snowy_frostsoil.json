@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "fimbulwinterunveiled:block/snowy_frostsoil"
+      },
+      {
+        "model": "fimbulwinterunveiled:block/snowy_frostsoil",
+        "y": 90
+      },
+      {
+        "model": "fimbulwinterunveiled:block/snowy_frostsoil",
+        "y": 180
+      },
+      {
+        "model": "fimbulwinterunveiled:block/snowy_frostsoil",
+        "y": 270
+      }
+    ]
+  }
+}

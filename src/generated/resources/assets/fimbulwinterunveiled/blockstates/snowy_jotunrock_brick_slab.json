@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "fimbulwinterunveiled:block/snowy_jotunrock_brick_slab"
+    },
+    "type=double": {
+      "model": "fimbulwinterunveiled:block/snowy_jotunrock_bricks"
+    },
+    "type=top": {
+      "model": "fimbulwinterunveiled:block/snowy_jotunrock_brick_slab_top"
+    }
+  }
+}

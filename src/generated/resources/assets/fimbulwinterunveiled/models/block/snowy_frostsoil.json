@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "fimbulwinterunveiled:block/frostsoil",
+    "side": "fimbulwinterunveiled:block/snowy_frostsoil_side",
+    "top": "fimbulwinterunveiled:block/snowy_frostsoil_top"
+  }
+}

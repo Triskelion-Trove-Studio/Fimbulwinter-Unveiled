@@ -1,0 +1,73 @@
+package com.triskeliontrove.fimbelwinterunveiled.datagen.providers.client;
+
+import com.triskeliontrove.fimbelwinterunveiled.FimbulwinterUnveiled;
+import com.triskeliontrove.fimbelwinterunveiled.blocks.BlocksFU;
+import net.minecraft.client.data.models.BlockModelGenerators;
+import net.minecraft.client.data.models.ItemModelGenerators;
+import net.minecraft.client.data.models.ModelProvider;
+import net.minecraft.client.data.models.MultiVariant;
+import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
+import net.minecraft.client.data.models.model.ModelTemplates;
+import net.minecraft.client.data.models.model.TextureMapping;
+import net.minecraft.client.data.models.model.TextureSlot;
+import net.minecraft.client.data.models.model.TexturedModel;
+import net.minecraft.client.resources.model.sprite.Material;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.data.PackOutput;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+
+import static net.minecraft.client.data.models.BlockModelGenerators.TEXTURED_MODELS;
+
+public class ModelProviderFU extends ModelProvider {
+
+    public ModelProviderFU(PackOutput output) {
+        super(output);
+    }
+
+    @Override
+    protected void registerModels(BlockModelGenerators blockModels, ItemModelGenerators itemModels) {
+
+        blockModels.createTrivialCube(BlocksFU.FROSTSOIL.get());
+
+        MultiVariant snowyFrostsoilModel = BlockModelGenerators.createRotatedVariants(
+                BlockModelGenerators.plainModel(
+                        TexturedModel.CUBE_BOTTOM_TOP
+                                .get(BlocksFU.SNOWY_FROSTSOIL.get())
+                                .updateTextures(m -> m.put(TextureSlot.BOTTOM, TextureMapping.getBlockTexture(BlocksFU.FROSTSOIL.get())))
+                                .create(BlocksFU.SNOWY_FROSTSOIL.get(), blockModels.modelOutput)
+                )
+        );
+
+        blockModels.blockStateOutput.accept(BlockModelGenerators.createSimpleBlock(BlocksFU.SNOWY_FROSTSOIL.get(), snowyFrostsoilModel));
+
+        blockModels.family(BlocksFU.JOTUNROCK.get())
+                .slab(BlocksFU.JOTUNROCK_SLAB.get())
+                .stairs(BlocksFU.JOTUNROCK_STAIRS.get())
+                .wall(BlocksFU.JOTUNROCK_WALL.get());
+
+        blockModels.family(BlocksFU.POLISHED_JOTUNROCK.get())
+                .slab(BlocksFU.POLISHED_JOTUNROCK_SLAB.get())
+                .stairs(BlocksFU.POLISHED_JOTUNROCK_STAIRS.get())
+                .wall(BlocksFU.POLISHED_JOTUNROCK_WALL.get());
+
+        blockModels.family(BlocksFU.JOTUNROCK_BRICKS.get())
+                .slab(BlocksFU.JOTUNROCK_BRICK_SLAB.get())
+                .stairs(BlocksFU.JOTUNROCK_BRICK_STAIRS.get())
+                .wall(BlocksFU.JOTUNROCK_BRICK_WALL.get());
+
+        new BlockModelGenerators(blockModels.blockStateOutput, blockModels.itemModelOutput, blockModels.modelOutput)
+                .new BlockFamilyProvider(new TextureMapping()
+                .put(TextureSlot.SIDE, TextureMapping.getBlockTexture(BlocksFU.SNOWY_JOTUNROCK_BRICKS.get()))
+                .put(TextureSlot.WALL, TextureMapping.getBlockTexture(BlocksFU.SNOWY_JOTUNROCK_BRICKS.get()))
+                .put(TextureSlot.BOTTOM, new Material(FimbulwinterUnveiled.id("block/jotunrock_bricks")))
+                .put(TextureSlot.TOP, new Material(FimbulwinterUnveiled.id("block/snowy_frostsoil_top"))))
+                .fullBlock(BlocksFU.SNOWY_JOTUNROCK_BRICKS.get(), ModelTemplates.CUBE_BOTTOM_TOP)
+                .slab(BlocksFU.SNOWY_JOTUNROCK_BRICK_SLAB.get())
+                .stairs(BlocksFU.SNOWY_JOTUNROCK_BRICK_STAIRS.get())
+                .wall(BlocksFU.SNOWY_JOTUNROCK_BRICK_WALL.get());
+
+        blockModels.createTrivialCube(BlocksFU.CHISELED_JOTUNROCK.get());
+    }
+}

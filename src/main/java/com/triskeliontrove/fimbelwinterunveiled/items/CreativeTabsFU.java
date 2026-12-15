@@ -1,0 +1,51 @@
+package com.triskeliontrove.fimbelwinterunveiled.items;
+
+import com.triskeliontrove.fimbelwinterunveiled.FimbulwinterUnveiled;
+import com.triskeliontrove.fimbelwinterunveiled.blocks.BlocksFU;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.ItemStack;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+public class CreativeTabsFU {
+    public static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, FimbulwinterUnveiled.MOD_ID);
+
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> FIMBULWINTER_UNVEILED_TAB = CREATIVE_MODE_TABS.register("fimbulwinter_unveiled_tab", () -> CreativeModeTab.builder()
+            .title(Component.translatable("itemGroup.fimbulwinterunveiled.fimbulwinter_unveiled_tab"))
+            .icon(() -> new ItemStack(BlocksFU.SNOWY_FROSTSOIL))
+            .displayItems(((parameters, output) -> {
+                output.accept(BlocksFU.SNOWY_FROSTSOIL);
+                output.accept(BlocksFU.FROSTSOIL);
+
+                output.accept(BlocksFU.JOTUNROCK);
+                output.accept(BlocksFU.JOTUNROCK_SLAB);
+                output.accept(BlocksFU.JOTUNROCK_STAIRS);
+                output.accept(BlocksFU.JOTUNROCK_WALL);
+
+                output.accept(BlocksFU.POLISHED_JOTUNROCK);
+                output.accept(BlocksFU.POLISHED_JOTUNROCK_SLAB);
+                output.accept(BlocksFU.POLISHED_JOTUNROCK_STAIRS);
+                output.accept(BlocksFU.POLISHED_JOTUNROCK_WALL);
+
+                output.accept(BlocksFU.JOTUNROCK_BRICKS);
+                output.accept(BlocksFU.JOTUNROCK_BRICK_SLAB);
+                output.accept(BlocksFU.JOTUNROCK_BRICK_STAIRS);
+                output.accept(BlocksFU.JOTUNROCK_BRICK_WALL);
+
+                output.accept(BlocksFU.SNOWY_JOTUNROCK_BRICKS);
+                output.accept(BlocksFU.SNOWY_JOTUNROCK_BRICK_SLAB);
+                output.accept(BlocksFU.SNOWY_JOTUNROCK_BRICK_STAIRS);
+                output.accept(BlocksFU.SNOWY_JOTUNROCK_BRICK_WALL);
+
+                output.accept(BlocksFU.CHISELED_JOTUNROCK);
+            })).build());
+
+
+
+    public static void register(IEventBus eventBus){
+        CREATIVE_MODE_TABS.register(eventBus);
+    }
+}

@@ -1,5 +1,10 @@
 package com.triskeliontrove.fimbelwinterunveiled;
 
+import com.triskeliontrove.fimbelwinterunveiled.blocks.BlocksFU;
+import com.triskeliontrove.fimbelwinterunveiled.items.CreativeTabsFU;
+import com.triskeliontrove.fimbelwinterunveiled.items.ItemsFU;
+import com.triskeliontrove.fimbelwinterunveiled.particles.ParticlesFU;
+import net.minecraft.resources.Identifier;
 import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
@@ -31,18 +36,30 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
-@Mod(FimbulwinterUnveiled.MODID)
+@Mod(FimbulwinterUnveiled.MOD_ID)
 public class FimbulwinterUnveiled {
-    public static final String MODID = "fimbulwinterunveiled";
-    public static final Logger LOGGER = LogUtils.getLogger();
 
+    //TODO underground rules
+    //TODO tags + loottables for all blocks
+    //TODO sunset colors need to be tweaked
+    //TODO powdered snow sounds for snowy frostoil
+    //TODO monsters no burny during day
+    //TODO water give freezing effect
+    //TODO water not freezing
+
+    public static final String MOD_ID = "fimbulwinterunveiled";
+    public static final Logger LOGGER = LogUtils.getLogger();
 
     public FimbulwinterUnveiled(IEventBus modEventBus, ModContainer modContainer) {
         modEventBus.addListener(this::commonSetup);
 
-        NeoForge.EVENT_BUS.register(this);
+        BlocksFU.register(modEventBus);
+        ItemsFU.register(modEventBus);
+        CreativeTabsFU.register(modEventBus);
 
-        modEventBus.addListener(this::addCreative);
+        ParticlesFU.register(modEventBus);
+
+        NeoForge.EVENT_BUS.register(this);
 
         modContainer.registerConfig(ModConfig.Type.LOCAL, Config.SPEC);
     }
@@ -50,12 +67,12 @@ public class FimbulwinterUnveiled {
     private void commonSetup(FMLCommonSetupEvent event) {
     }
 
-    private void addCreative(BuildCreativeModeTabContentsEvent event) {
-
-    }
-
     @SubscribeEvent
     public void onServerStarting(ServerStartingEvent event) {
 
+    }
+
+    public static Identifier id(String path) {
+        return Identifier.fromNamespaceAndPath(MOD_ID, path);
     }
 }
