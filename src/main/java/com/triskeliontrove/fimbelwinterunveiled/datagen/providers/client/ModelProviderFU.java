@@ -2,6 +2,7 @@ package com.triskeliontrove.fimbelwinterunveiled.datagen.providers.client;
 
 import com.triskeliontrove.fimbelwinterunveiled.FimbulwinterUnveiled;
 import com.triskeliontrove.fimbelwinterunveiled.blocks.BlocksFU;
+import com.triskeliontrove.fimbelwinterunveiled.items.ItemsFU;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.ModelProvider;
@@ -28,7 +29,6 @@ public class ModelProviderFU extends ModelProvider {
 
     @Override
     protected void registerModels(BlockModelGenerators blockModels, ItemModelGenerators itemModels) {
-
         blockModels.createTrivialCube(BlocksFU.FROSTSOIL.get());
 
         MultiVariant snowyFrostsoilModel = BlockModelGenerators.createRotatedVariants(
@@ -69,5 +69,7 @@ public class ModelProviderFU extends ModelProvider {
                 .wall(BlocksFU.SNOWY_JOTUNROCK_BRICK_WALL.get());
 
         blockModels.createTrivialCube(BlocksFU.CHISELED_JOTUNROCK.get());
+
+        itemModels.generateFlatItem(ItemsFU.FROST_GIANT_SPAWN_EGG.get(), ModelTemplates.FLAT_ITEM);
     }
 }

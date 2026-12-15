@@ -2,6 +2,7 @@ package com.triskeliontrove.fimbelwinterunveiled.datagen.providers.client;
 
 import com.triskeliontrove.fimbelwinterunveiled.FimbulwinterUnveiled;
 import com.triskeliontrove.fimbelwinterunveiled.blocks.BlocksFU;
+import com.triskeliontrove.fimbelwinterunveiled.items.ItemsFU;
 import net.minecraft.data.PackOutput;
 import net.neoforged.neoforge.common.data.LanguageProvider;
 
@@ -37,6 +38,8 @@ public class LanguageProviderFU extends LanguageProvider {
         add(BlocksFU.SNOWY_JOTUNROCK_BRICK_WALL.get(), "Snowy Jötunrock Brick Wall");
 
         add(BlocksFU.CHISELED_JOTUNROCK.get(), "Chiseled Jötunrock");
+
+        add(ItemsFU.FROST_GIANT_SPAWN_EGG.get(), "Frost Giant Spawn Egg");
 
         add(FimbulwinterUnveiled.id("fimbulwinter_unveiled_tab").toLanguageKey("itemGroup"), "Fimbulwinter Unveiled");
     }

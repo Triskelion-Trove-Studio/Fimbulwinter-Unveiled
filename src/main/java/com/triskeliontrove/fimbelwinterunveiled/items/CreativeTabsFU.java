@@ -41,6 +41,8 @@ public class CreativeTabsFU {
                 output.accept(BlocksFU.SNOWY_JOTUNROCK_BRICK_WALL);
 
                 output.accept(BlocksFU.CHISELED_JOTUNROCK);
+
+                output.accept(ItemsFU.FROST_GIANT_SPAWN_EGG);
             })).build());
 
 
