@@ -1,6 +1,5 @@
 package com.triskeliontrove.fimbelwinterunveiled.client.model;
 
-import com.triskeliontrove.fimbelwinterunveiled.entities.frostgiant.FrostGiantAnimations;
 import net.minecraft.client.animation.KeyframeAnimation;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelPart;
