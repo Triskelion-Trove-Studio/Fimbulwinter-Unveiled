@@ -23,12 +23,10 @@ public class FimbulwinterUnveiled {
     //TODO underground rules
     //TODO tags + loottables for all blocks
     //TODO sunset colors need to be tweaked
-    //TODO powdered snow sounds for snowy frostoil
     //TODO monsters no burny during day
     //TODO water give freezing effect
     //TODO water not freezing
     //TODO motion blocking snow weather -> vanilla bug, to test again in 26.4.1
-    //TODO snowy frostsoil silly occlusion
     //TODO add frost giant variants
     //TODO frost spear tags + recipe
 
