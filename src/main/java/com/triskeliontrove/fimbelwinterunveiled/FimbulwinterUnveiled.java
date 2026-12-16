@@ -27,7 +27,7 @@ public class FimbulwinterUnveiled {
     //TODO water not freezing
     //TODO motion blocking snow weather -> vanilla bug, to test again in 26.4.1
     //TODO add frost giant variants
-    //TODO frost spear tags + recipe
+    //TODO frost spear recipe
 
     public static final String MOD_ID = "fimbulwinterunveiled";
     public static final Logger LOGGER = LogUtils.getLogger();
