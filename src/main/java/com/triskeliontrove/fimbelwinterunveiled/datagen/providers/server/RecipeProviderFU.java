@@ -1,0 +1,88 @@
+package com.triskeliontrove.fimbelwinterunveiled.datagen.providers.server;
+
+import com.triskeliontrove.fimbelwinterunveiled.blocks.BlocksFU;
+import net.minecraft.advancements.Advancement;
+import net.minecraft.core.registries.MultiRegistryBootstrap;
+import net.minecraft.data.recipes.RecipeCategory;
+import net.minecraft.data.recipes.RecipeProvider;
+import net.minecraft.data.worldgen.BootstrapContext;
+import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.world.level.block.Blocks;
+
+public class RecipeProviderFU extends RecipeProvider {
+
+    protected RecipeProviderFU(BootstrapContext<Recipe<?>> recipeOutput, BootstrapContext<Advancement> advancementOutput) {
+        super(recipeOutput, advancementOutput);
+    }
+
+    public static MultiRegistryBootstrap create() {
+        return RecipeProvider.asBootstrap(RecipeProviderFU::new);
+    }
+
+    @Override
+    protected void buildRecipes() {
+        slabBuilder(RecipeCategory.BUILDING_BLOCKS, BlocksFU.JOTUNROCK_SLAB.get(), Ingredient.of(BlocksFU.JOTUNROCK.get()))
+                .unlockedBy(getHasName(BlocksFU.JOTUNROCK.get()), has(BlocksFU.JOTUNROCK.get()))
+                .save(this.output);
+        stairBuilder(BlocksFU.JOTUNROCK_STAIRS.get(), Ingredient.of(BlocksFU.JOTUNROCK.get()))
+                .unlockedBy(getHasName(BlocksFU.JOTUNROCK.get()), has(BlocksFU.JOTUNROCK.get()))
+                .save(this.output);
+        wallBuilder(RecipeCategory.BUILDING_BLOCKS, BlocksFU.JOTUNROCK_WALL.get(), Ingredient.of(BlocksFU.JOTUNROCK.get()))
+                .unlockedBy(getHasName(BlocksFU.JOTUNROCK.get()), has(BlocksFU.JOTUNROCK.get()))
+                .save(this.output);
+
+        shaped(RecipeCategory.BUILDING_BLOCKS, BlocksFU.POLISHED_JOTUNROCK.get(), 4)
+                .define('R', BlocksFU.JOTUNROCK.get())
+                .pattern("RR")
+                .pattern("RR")
+                .unlockedBy(getHasName(BlocksFU.JOTUNROCK.get()), has(BlocksFU.JOTUNROCK.get()))
+                .save(output);
+        slabBuilder(RecipeCategory.BUILDING_BLOCKS, BlocksFU.POLISHED_JOTUNROCK_SLAB.get(), Ingredient.of(BlocksFU.POLISHED_JOTUNROCK.get()))
+                .unlockedBy(getHasName(BlocksFU.POLISHED_JOTUNROCK.get()), has(BlocksFU.POLISHED_JOTUNROCK.get()))
+                .save(this.output);
+        stairBuilder(BlocksFU.POLISHED_JOTUNROCK_STAIRS.get(), Ingredient.of(BlocksFU.POLISHED_JOTUNROCK.get()))
+                .unlockedBy(getHasName(BlocksFU.POLISHED_JOTUNROCK.get()), has(BlocksFU.POLISHED_JOTUNROCK.get()))
+                .save(this.output);
+        wallBuilder(RecipeCategory.BUILDING_BLOCKS, BlocksFU.POLISHED_JOTUNROCK_WALL.get(), Ingredient.of(BlocksFU.POLISHED_JOTUNROCK.get()))
+                .unlockedBy(getHasName(BlocksFU.POLISHED_JOTUNROCK.get()), has(BlocksFU.POLISHED_JOTUNROCK.get()))
+                .save(this.output);
+
+        shaped(RecipeCategory.BUILDING_BLOCKS, BlocksFU.JOTUNROCK_BRICKS.get(), 4)
+                .define('P', BlocksFU.POLISHED_JOTUNROCK.get())
+                .pattern("PP")
+                .pattern("PP")
+                .unlockedBy(getHasName(BlocksFU.POLISHED_JOTUNROCK.get()), has(BlocksFU.POLISHED_JOTUNROCK.get()))
+                .save(output);
+        slabBuilder(RecipeCategory.BUILDING_BLOCKS, BlocksFU.JOTUNROCK_BRICK_SLAB.get(), Ingredient.of(BlocksFU.JOTUNROCK_BRICKS.get()))
+                .unlockedBy(getHasName(BlocksFU.JOTUNROCK_BRICKS.get()), has(BlocksFU.JOTUNROCK_BRICKS.get()))
+                .save(this.output);
+        stairBuilder(BlocksFU.JOTUNROCK_BRICK_STAIRS.get(), Ingredient.of(BlocksFU.JOTUNROCK_BRICKS.get()))
+                .unlockedBy(getHasName(BlocksFU.JOTUNROCK_BRICKS.get()), has(BlocksFU.JOTUNROCK_BRICKS.get()))
+                .save(this.output);
+        wallBuilder(RecipeCategory.BUILDING_BLOCKS, BlocksFU.JOTUNROCK_BRICK_WALL.get(), Ingredient.of(BlocksFU.JOTUNROCK_BRICKS.get()))
+                .unlockedBy(getHasName(BlocksFU.JOTUNROCK_BRICKS.get()), has(BlocksFU.JOTUNROCK_BRICKS.get()))
+                .save(this.output);
+
+        shaped(RecipeCategory.BUILDING_BLOCKS, BlocksFU.SNOWY_JOTUNROCK_BRICKS.get(), 4)
+                .define('S', Blocks.SNOW_BLOCK)
+                .define('B', BlocksFU.JOTUNROCK_BRICKS.get())
+                .pattern("SB")
+                .pattern("BS")
+                .unlockedBy(getHasName(BlocksFU.JOTUNROCK_BRICKS.get()), has(BlocksFU.JOTUNROCK_BRICKS.get()))
+                .save(output);
+        slabBuilder(RecipeCategory.BUILDING_BLOCKS, BlocksFU.SNOWY_JOTUNROCK_BRICK_SLAB.get(), Ingredient.of(BlocksFU.SNOWY_JOTUNROCK_BRICKS.get()))
+                .unlockedBy(getHasName(BlocksFU.SNOWY_JOTUNROCK_BRICKS.get()), has(BlocksFU.SNOWY_JOTUNROCK_BRICKS.get()))
+                .save(this.output);
+        stairBuilder(BlocksFU.SNOWY_JOTUNROCK_BRICK_STAIRS.get(), Ingredient.of(BlocksFU.SNOWY_JOTUNROCK_BRICKS.get()))
+                .unlockedBy(getHasName(BlocksFU.SNOWY_JOTUNROCK_BRICKS.get()), has(BlocksFU.SNOWY_JOTUNROCK_BRICKS.get()))
+                .save(this.output);
+        wallBuilder(RecipeCategory.BUILDING_BLOCKS, BlocksFU.SNOWY_JOTUNROCK_BRICK_WALL.get(), Ingredient.of(BlocksFU.SNOWY_JOTUNROCK_BRICKS.get()))
+                .unlockedBy(getHasName(BlocksFU.SNOWY_JOTUNROCK_BRICKS.get()), has(BlocksFU.SNOWY_JOTUNROCK_BRICKS.get()))
+                .save(this.output);
+
+        chiseledBuilder(RecipeCategory.BUILDING_BLOCKS, BlocksFU.CHISELED_JOTUNROCK.get(), Ingredient.of(BlocksFU.JOTUNROCK_BRICK_SLAB.get()))
+                .unlockedBy(getHasName(BlocksFU.JOTUNROCK_BRICK_SLAB.get()), this.has(BlocksFU.JOTUNROCK_BRICK_SLAB.get()))
+                .save(output);
+    }
+}

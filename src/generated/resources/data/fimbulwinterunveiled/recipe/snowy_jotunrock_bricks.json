@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "B": "fimbulwinterunveiled:jotunrock_bricks",
+    "S": "minecraft:snow_block"
+  },
+  "pattern": [
+    "SB",
+    "BS"
+  ],
+  "result": {
+    "count": 4,
+    "id": "fimbulwinterunveiled:snowy_jotunrock_bricks"
+  }
+}

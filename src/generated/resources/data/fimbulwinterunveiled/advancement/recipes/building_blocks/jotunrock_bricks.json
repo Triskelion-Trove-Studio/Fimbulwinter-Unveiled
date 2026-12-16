@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_polished_jotunrock": {
+      "conditions": {
+        "items": [
+          {
+            "items": "fimbulwinterunveiled:polished_jotunrock"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "fimbulwinterunveiled:jotunrock_bricks"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_polished_jotunrock"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "fimbulwinterunveiled:jotunrock_bricks"
+    ]
+  }
+}
