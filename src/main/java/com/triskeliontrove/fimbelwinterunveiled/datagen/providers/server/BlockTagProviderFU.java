@@ -48,6 +48,18 @@ public class BlockTagProviderFU extends BlockTagsProvider {
                 .add(BlocksFU.getRK(BlocksFU.FROSTSOIL.get()))
                 .add(BlocksFU.getRK(BlocksFU.SNOWY_FROSTSOIL.get()));
 
+        tag(BlockTags.ICE_CREVASSE_REPLACEABLES)
+                .add(BlocksFU.getRK(BlocksFU.FROSTSOIL.get()))
+                .add(BlocksFU.getRK(BlocksFU.SNOWY_FROSTSOIL.get()))
+                .add(BlocksFU.getRK(BlocksFU.JOTUNROCK.get()));
+
+        tag(BlockTags.ICE_CAVE_ORE_REPLACEABLES)
+                .add(BlocksFU.getRK(BlocksFU.JOTUNROCK.get()));
+
+        tag(BlockTags.SUPPORTS_VEGETATION)
+                .add(BlocksFU.getRK(BlocksFU.FROSTSOIL.get()))
+                .add(BlocksFU.getRK(BlocksFU.SNOWY_FROSTSOIL.get()));
+
         tag(BlockTags.BLOCKS_MOTION_IN_HEIGHTMAP_NO_LEAVES)
                 .add(BlocksFU.getRK(BlocksFU.SNOWY_FROSTSOIL.get()))
                 .add(BlocksFU.getRK(BlocksFU.FROSTSOIL.get()))
