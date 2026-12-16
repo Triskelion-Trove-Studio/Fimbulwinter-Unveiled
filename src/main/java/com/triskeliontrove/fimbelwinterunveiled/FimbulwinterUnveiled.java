@@ -21,7 +21,6 @@ import org.slf4j.Logger;
 public class FimbulwinterUnveiled {
 
     //TODO underground rules
-    //TODO tags + loottables for all blocks
     //TODO sunset colors need to be tweaked
     //TODO monsters no burny during day
     //TODO water give freezing effect

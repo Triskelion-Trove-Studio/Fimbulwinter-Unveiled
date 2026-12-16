@@ -5,6 +5,7 @@ import com.triskeliontrove.fimbelwinterunveiled.FimbulwinterUnveiled;
 import com.triskeliontrove.fimbelwinterunveiled.datagen.providers.client.LanguageProviderFU;
 import com.triskeliontrove.fimbelwinterunveiled.datagen.providers.client.ModelProviderFU;
 import com.triskeliontrove.fimbelwinterunveiled.datagen.providers.server.BlockLootTableProviderFU;
+import com.triskeliontrove.fimbelwinterunveiled.datagen.providers.server.BlockTagProviderFU;
 import com.triskeliontrove.fimbelwinterunveiled.datagen.providers.server.RecipeProviderFU;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.loot.LootTableProvider;
@@ -25,6 +26,8 @@ public class FimbulwinterUnveiledDataGenerators {
     public static void gatherClientData(GatherDataEvent.Client event){
         event.addProvider(ModelProviderFU::new);
         event.addProvider(LanguageProviderFU::new);
+
+        event.addProvider(BlockTagProviderFU::new);
     }
 
     @SubscribeEvent
