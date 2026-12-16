@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:block_blob",
+  "can_place_on": {
+    "type": "minecraft:matching_blocks",
+    "blocks": "fimbulwinterunveiled:snowy_frostsoil"
+  },
+  "state": "fimbulwinterunveiled:jotunrock"
+}
