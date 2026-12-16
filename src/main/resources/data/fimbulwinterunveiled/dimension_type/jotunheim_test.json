@@ -49,7 +49,7 @@
     "minecraft:visual/sky_light_color": "#D3E7FF"
   },
   "coordinate_scale": 1.0,
-  "default_clock": "minecraft:overworld",
+  "default_clock": "fimbulwinterunveiled:jotunheim",
   "has_ceiling": false,
   "has_ender_dragon_fight": false,
   "has_skylight": true,
@@ -64,5 +64,5 @@
     "min_inclusive": 0
   },
   "skybox": "none",
-  "timelines": "#minecraft:in_overworld"
+  "timelines": "#fimbulwinterunveiled:in_jotunheim"
 }
