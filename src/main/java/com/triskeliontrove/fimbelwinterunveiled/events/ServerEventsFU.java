@@ -18,7 +18,7 @@ public class ServerEventsFU {
     public static void addDefaultAttributes(EntityAttributeCreationEvent event){
         event.put(EntitiesFU.FROST_GIANT.get(), Monster.createMonsterAttributes()
                 .add(Attributes.MAX_HEALTH, 60.0F)
-                .add(Attributes.MOVEMENT_SPEED, 0.3)
+                .add(Attributes.MOVEMENT_SPEED, 0.45)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 0.75F)
                 .add(Attributes.ATTACK_DAMAGE, 10.0F)
                 .add(Attributes.ATTACK_KNOCKBACK, 1.5F)
