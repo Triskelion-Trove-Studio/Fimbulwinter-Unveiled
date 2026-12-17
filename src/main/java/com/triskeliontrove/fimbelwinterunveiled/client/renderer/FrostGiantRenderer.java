@@ -37,5 +37,6 @@ public class FrostGiantRenderer extends MobRenderer<FrostGiantEntity, FrostGiant
     public void extractRenderState(FrostGiantEntity entity, FrostGiantRenderState state, float partialTicks) {
         super.extractRenderState(entity, state, partialTicks);
         state.idleAnimationState.copyFrom(entity.idleAnimationState);
+        state.attackAnimationState.copyFrom(entity.attackAnimationState);
     }
 }

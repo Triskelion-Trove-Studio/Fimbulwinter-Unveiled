@@ -2,6 +2,7 @@ package com.triskeliontrove.fimbelwinterunveiled.client.model;
 
 import com.triskeliontrove.fimbelwinterunveiled.client.renderer.FrostGiantRenderState;
 import net.minecraft.client.animation.KeyframeAnimation;
+import net.minecraft.client.animation.definitions.WardenAnimation;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
@@ -14,6 +15,7 @@ public class FrostGiantModel extends EntityModel<FrostGiantRenderState> {
 
     private final KeyframeAnimation walkAnimation;
     private final KeyframeAnimation idleAnimation;
+    private final KeyframeAnimation attackAnimation;
 
     public FrostGiantModel(ModelPart root) {
         super(root);
@@ -22,6 +24,7 @@ public class FrostGiantModel extends EntityModel<FrostGiantRenderState> {
 
         this.walkAnimation = FrostGiantAnimations.WALK.bake(root);
         this.idleAnimation = FrostGiantAnimations.IDLE.bake(root);
+        this.attackAnimation = FrostGiantAnimations.ATTACK.bake(root);
     }
 
     public static LayerDefinition createBodyLayer() {
@@ -73,5 +76,7 @@ public class FrostGiantModel extends EntityModel<FrostGiantRenderState> {
         this.walkAnimation.applyWalk(state.walkAnimationPos, state.walkAnimationSpeed, 2.5F, 2.5F);
 
         this.idleAnimation.apply(state.idleAnimationState, state.ageInTicks);
+
+        this.attackAnimation.apply(state.attackAnimationState, state.ageInTicks);
     }
 }

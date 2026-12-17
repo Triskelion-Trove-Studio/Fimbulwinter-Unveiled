@@ -7,8 +7,10 @@ import net.minecraft.world.item.ItemStack;
 public class FrostGiantRenderState extends LivingEntityRenderState {
 
     public final AnimationState idleAnimationState;
+    public final AnimationState attackAnimationState;
 
     public FrostGiantRenderState() {
         this.idleAnimationState = new AnimationState();
+        this.attackAnimationState = new AnimationState();
     }
 }
