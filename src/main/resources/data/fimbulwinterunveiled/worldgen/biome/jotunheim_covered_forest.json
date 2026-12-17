@@ -69,8 +69,7 @@
         }
       },
       "modifier": "overlay"
-    },
-    "minecraft:visual/sky_color": "#6496E3"
+    }
   },
   "carvers": [
     "minecraft:cave",
