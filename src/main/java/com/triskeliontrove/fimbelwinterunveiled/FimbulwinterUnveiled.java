@@ -21,8 +21,6 @@ import org.slf4j.Logger;
 public class FimbulwinterUnveiled {
 
     //TODO underground rules
-    //TODO sunset colors need to be tweaked
-    //TODO monsters no burny during day
     //TODO water give freezing effect
     //TODO water not freezing
     //TODO motion blocking snow weather -> vanilla bug, to test again in 26.4.1
