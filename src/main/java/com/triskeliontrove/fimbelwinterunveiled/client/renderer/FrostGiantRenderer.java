@@ -15,7 +15,7 @@ import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.Identifier;
 
-public class FrostGiantRenderer extends MobRenderer<FrostGiantEntity, LivingEntityRenderState, FrostGiantModel> {
+public class FrostGiantRenderer extends MobRenderer<FrostGiantEntity, FrostGiantRenderState, FrostGiantModel> {
     public static final ModelLayerLocation FROST_GIANT = new ModelLayerLocation(FimbulwinterUnveiled.id("frost_giant"), "main");
     private static final Identifier TEXTURE = FimbulwinterUnveiled.id("textures/entity/frost_giant/frost_giant.png");
 
@@ -24,12 +24,18 @@ public class FrostGiantRenderer extends MobRenderer<FrostGiantEntity, LivingEnti
     }
 
     @Override
-    public LivingEntityRenderState createRenderState() {
-        return new LivingEntityRenderState();
+    public FrostGiantRenderState createRenderState() {
+        return new FrostGiantRenderState();
     }
 
     @Override
-    public Identifier getTextureLocation(LivingEntityRenderState livingEntityRenderState) {
+    public Identifier getTextureLocation(FrostGiantRenderState livingEntityRenderState) {
         return TEXTURE;
+    }
+
+    @Override
+    public void extractRenderState(FrostGiantEntity entity, FrostGiantRenderState state, float partialTicks) {
+        super.extractRenderState(entity, state, partialTicks);
+        state.idleAnimationState.copyFrom(entity.idleAnimationState);
     }
 }
