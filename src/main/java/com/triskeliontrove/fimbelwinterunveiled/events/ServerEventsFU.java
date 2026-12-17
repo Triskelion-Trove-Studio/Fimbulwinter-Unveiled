@@ -2,11 +2,14 @@ package com.triskeliontrove.fimbelwinterunveiled.events;
 
 import com.triskeliontrove.fimbelwinterunveiled.FimbulwinterUnveiled;
 import com.triskeliontrove.fimbelwinterunveiled.entities.EntitiesFU;
+import com.triskeliontrove.fimbelwinterunveiled.registries.DynamicRegistriesFU;
+import com.triskeliontrove.fimbelwinterunveiled.registries.FrostGiantVariant;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.monster.Monster;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
+import net.neoforged.neoforge.registries.NewDatapackRegistryEvent;
 
 @EventBusSubscriber(modid = FimbulwinterUnveiled.MOD_ID)
 public class ServerEventsFU {
@@ -22,5 +25,10 @@ public class ServerEventsFU {
                 .add(Attributes.FOLLOW_RANGE, 32.0F)
                 .add(Attributes.STEP_HEIGHT, 1.0F)
                 .build());
+    }
+
+    @SubscribeEvent
+    public static void registerDynamicRegistries(NewDatapackRegistryEvent event){
+        event.worldRegistry(DynamicRegistriesFU.FROST_GIANT_VARIANT, FrostGiantVariant.CODEC, FrostGiantVariant.CODEC);
     }
 }

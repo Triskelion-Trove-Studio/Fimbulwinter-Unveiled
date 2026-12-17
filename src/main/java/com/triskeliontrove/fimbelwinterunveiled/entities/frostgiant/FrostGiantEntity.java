@@ -1,9 +1,17 @@
 package com.triskeliontrove.fimbelwinterunveiled.entities.frostgiant;
 
+import com.triskeliontrove.fimbelwinterunveiled.content.FrostGiantVariants;
+import com.triskeliontrove.fimbelwinterunveiled.entities.EntityDataSerializersFU;
+import com.triskeliontrove.fimbelwinterunveiled.registries.DynamicRegistriesFU;
+import com.triskeliontrove.fimbelwinterunveiled.registries.FrostGiantVariant;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
@@ -13,11 +21,18 @@ import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.variant.SpawnContext;
+import net.minecraft.world.entity.variant.VariantUtils;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import org.jspecify.annotations.Nullable;
 
 public class FrostGiantEntity extends Monster {
+
+    private static final EntityDataAccessor<Holder<FrostGiantVariant>> FROST_GIANT_VARIANT_ID = SynchedEntityData.defineId(FrostGiantEntity.class, EntityDataSerializersFU.FROST_GIANT_VARIANT.get());
 
     public final AnimationState idleAnimationState = new AnimationState();
     public final AnimationState attackAnimationState = new AnimationState();
@@ -58,6 +73,19 @@ public class FrostGiantEntity extends Monster {
     }
 
     @Override
+    public @Nullable SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, EntitySpawnReason spawnReason, @Nullable SpawnGroupData groupData) {
+        if (VariantUtils.selectVariantToSpawn(SpawnContext.create(level, this.blockPosition()), DynamicRegistriesFU.FROST_GIANT_VARIANT).isPresent()){
+            System.out.println("present: " + VariantUtils.selectVariantToSpawn(SpawnContext.create(level, this.blockPosition()), DynamicRegistriesFU.FROST_GIANT_VARIANT));
+        } else {
+            System.out.println("not present");
+        }
+        VariantUtils.selectVariantToSpawn(SpawnContext.create(level, this.blockPosition()), DynamicRegistriesFU.FROST_GIANT_VARIANT).ifPresent(this::setFrostGiantVariant);
+
+
+        return super.finalizeSpawn(level, difficulty, spawnReason, groupData);
+    }
+
+    @Override
     public boolean doHurtTarget(ServerLevel level, Entity target) {
         level.broadcastEntityEvent(this, (byte)4);
         return super.doHurtTarget(level, target);
@@ -67,6 +95,35 @@ public class FrostGiantEntity extends Monster {
         if (id == 4) {
             this.attackAnimationState.start(this.tickCount);
         }
+    }
+
+    @Override
+    protected void readAdditionalSaveData(ValueInput input) {
+        super.readAdditionalSaveData(input);
+
+        VariantUtils.readVariant(input, DynamicRegistriesFU.FROST_GIANT_VARIANT).ifPresent(this::setFrostGiantVariant);
+    }
+
+    @Override
+    protected void addAdditionalSaveData(ValueOutput output) {
+        super.addAdditionalSaveData(output);
+
+        VariantUtils.writeVariant(output, this.getVariant());
+    }
+
+    @Override
+    protected void defineSynchedData(SynchedEntityData.Builder entityData) {
+        super.defineSynchedData(entityData);
+
+        entityData.define(FROST_GIANT_VARIANT_ID, VariantUtils.getDefaultOrAny(this.registryAccess(), FrostGiantVariants.FROST_GIANT));
+    }
+
+    private void setFrostGiantVariant(Holder<FrostGiantVariant> variant) {
+        this.entityData.set(FROST_GIANT_VARIANT_ID, variant);
+    }
+
+    public Holder<FrostGiantVariant> getVariant() {
+        return this.entityData.get(FROST_GIANT_VARIANT_ID);
     }
 
     @Override

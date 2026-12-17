@@ -17,7 +17,6 @@ import net.minecraft.resources.Identifier;
 
 public class FrostGiantRenderer extends MobRenderer<FrostGiantEntity, FrostGiantRenderState, FrostGiantModel> {
     public static final ModelLayerLocation FROST_GIANT = new ModelLayerLocation(FimbulwinterUnveiled.id("frost_giant"), "main");
-    private static final Identifier TEXTURE = FimbulwinterUnveiled.id("textures/entity/frost_giant/frost_giant.png");
 
     public FrostGiantRenderer(EntityRendererProvider.Context context) {
         super(context, new FrostGiantModel(context.bakeLayer(FROST_GIANT)), 1.0f);
@@ -30,7 +29,7 @@ public class FrostGiantRenderer extends MobRenderer<FrostGiantEntity, FrostGiant
 
     @Override
     public Identifier getTextureLocation(FrostGiantRenderState livingEntityRenderState) {
-        return TEXTURE;
+        return livingEntityRenderState.variant.assetId.withSuffix(".png");
     }
 
     @Override
@@ -38,5 +37,7 @@ public class FrostGiantRenderer extends MobRenderer<FrostGiantEntity, FrostGiant
         super.extractRenderState(entity, state, partialTicks);
         state.idleAnimationState.copyFrom(entity.idleAnimationState);
         state.attackAnimationState.copyFrom(entity.attackAnimationState);
+
+        state.variant = entity.getVariant().value();
     }
 }

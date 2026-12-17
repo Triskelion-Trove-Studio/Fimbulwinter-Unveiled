@@ -3,6 +3,7 @@ package com.triskeliontrove.fimbelwinterunveiled;
 import com.mojang.logging.LogUtils;
 import com.triskeliontrove.fimbelwinterunveiled.blocks.BlocksFU;
 import com.triskeliontrove.fimbelwinterunveiled.entities.EntitiesFU;
+import com.triskeliontrove.fimbelwinterunveiled.entities.EntityDataSerializersFU;
 import com.triskeliontrove.fimbelwinterunveiled.items.CreativeTabsFU;
 import com.triskeliontrove.fimbelwinterunveiled.items.ItemsFU;
 import com.triskeliontrove.fimbelwinterunveiled.particles.ParticlesFU;
@@ -39,6 +40,7 @@ public class FimbulwinterUnveiled {
 
         ParticlesFU.register(modEventBus);
 
+        EntityDataSerializersFU.register(modEventBus);
         EntitiesFU.register(modEventBus);
 
         NeoForge.EVENT_BUS.register(this);
