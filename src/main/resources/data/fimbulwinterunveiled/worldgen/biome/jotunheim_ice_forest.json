@@ -111,7 +111,8 @@
       "minecraft:ice_crystals",
       "fimbulwinterunveiled:surface_ice_crystals",
       "fimbulwinterunveiled:common_icicle_cluster",
-      "minecraft:ice_crevasse"
+      "minecraft:ice_crevasse",
+      "fimbulwinterunveiled:ice_forest_icicles"
     ],
     [
       "minecraft:spring_water"
