@@ -44,6 +44,8 @@ public class BlockLootTableProviderFU extends BlockLootSubProvider {
         dropSelf(BlocksFU.SNOWY_JOTUNROCK_BRICK_WALL.get());
 
         dropSelf(BlocksFU.CHISELED_JOTUNROCK.get());
+
+        add(BlocksFU.SNOWCAPPED_SHRUB.get(), createGrassDrops(BlocksFU.SNOWCAPPED_SHRUB.get()));
     }
 
     @Override

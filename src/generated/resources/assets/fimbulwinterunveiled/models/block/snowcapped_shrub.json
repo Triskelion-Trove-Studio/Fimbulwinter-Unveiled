@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "fimbulwinterunveiled:block/snowcapped_shrub"
+  }
+}

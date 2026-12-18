@@ -21,11 +21,7 @@ import org.slf4j.Logger;
 @Mod(FimbulwinterUnveiled.MOD_ID)
 public class FimbulwinterUnveiled {
 
-    //TODO underground rules
     //TODO water give freezing effect
-    //TODO water not freezing
-    //TODO motion blocking snow weather -> vanilla bug, to test again in 26.4.1
-    //TODO add frost giant variants
     //TODO frost spear recipe
 
     public static final String MOD_ID = "fimbulwinterunveiled";

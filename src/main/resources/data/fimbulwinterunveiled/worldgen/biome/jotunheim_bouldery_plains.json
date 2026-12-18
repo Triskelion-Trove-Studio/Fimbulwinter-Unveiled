@@ -115,7 +115,9 @@
       "minecraft:spring_water",
       "minecraft:spring_lava"
     ],
-    [],
+    [
+      "fimbulwinterunveiled:snowcapped_shrub"
+    ],
     [
       "minecraft:freeze_top_layer"
     ]

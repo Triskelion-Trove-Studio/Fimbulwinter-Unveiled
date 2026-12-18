@@ -11,6 +11,7 @@ import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.material.PushReaction;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -64,6 +65,9 @@ public class BlocksFU {
 
     public static final DeferredBlock<Block> CHISELED_JOTUNROCK = registerBlock("chiseled_jotunrock", Block::new,
             BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_BLUE).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.5F, 6.0F).sound(BlockSoundSets.PACKED_ICE));
+
+    public static final DeferredBlock<TallGrassBlock> SNOWCAPPED_SHRUB = registerBlock("snowcapped_shrub", TallGrassBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.SNOW).replaceable().noCollision().instabreak().sound(BlockSoundSets.GRASS).offsetType(BlockBehaviour.OffsetType.XYZ).ignitedByLava().pushReaction(PushReaction.POPPED));
 
     public static <T extends Block> DeferredBlock<T> registerBlock(String name, Function<BlockBehaviour.Properties, T> function, BlockBehaviour.Properties properties) {
         DeferredBlock<T> toReturn = BLOCKS.registerBlock(name, function, () -> properties);
