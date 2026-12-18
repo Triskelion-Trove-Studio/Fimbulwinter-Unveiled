@@ -9,7 +9,7 @@
       },
       "then_run": "fimbulwinterunveiled:jotunheim/surface"
     },
-    "minecraft:overworld/underground",
+    "fimbulwinterunveiled:jotunheim/underground",
     {
       "type": "minecraft:block",
       "result_state": "fimbulwinterunveiled:jotunrock"

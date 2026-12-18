@@ -56,6 +56,9 @@ public class BlockTagProviderFU extends BlockTagsProvider {
         tag(BlockTags.ICE_CAVE_ORE_REPLACEABLES)
                 .add(BlocksFU.getRK(BlocksFU.JOTUNROCK.get()));
 
+        tag(BlockTags.LARGE_ICICLE_REPLACEABLE)
+                .add(BlocksFU.getRK(BlocksFU.JOTUNROCK.get()));
+
         tag(BlockTags.SUPPORTS_VEGETATION)
                 .add(BlocksFU.getRK(BlocksFU.FROSTSOIL.get()))
                 .add(BlocksFU.getRK(BlocksFU.SNOWY_FROSTSOIL.get()));

@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:sequence",
+  "sequence": [
+    {
+      "type": "minecraft:condition",
+      "if_true": {
+        "type": "minecraft:noise_threshold",
+        "is_3d": true,
+        "max_threshold": 0.1,
+        "min_threshold": -0.3,
+        "noise": "minecraft:ice_cave_gradient"
+      },
+      "then_run": {
+        "type": "minecraft:block",
+        "result_state": "minecraft:packed_ice"
+      }
+    },
+    {
+      "type": "minecraft:condition",
+      "if_true": {
+        "type": "minecraft:noise_threshold",
+        "is_3d": true,
+        "max_threshold": 0.45,
+        "min_threshold": 0.35,
+        "noise": "minecraft:ice_cave_gradient"
+      },
+      "then_run": {
+        "type": "minecraft:block",
+        "result_state": "minecraft:packed_ice"
+      }
+    }
+  ]
+}

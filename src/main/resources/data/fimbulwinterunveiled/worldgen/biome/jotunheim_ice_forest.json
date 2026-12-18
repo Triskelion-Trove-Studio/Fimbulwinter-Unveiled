@@ -109,7 +109,8 @@
     [
       "minecraft:snow_layers",
       "minecraft:ice_crystals",
-      "minecraft:icicle_cluster",
+      "fimbulwinterunveiled:surface_ice_crystals",
+      "fimbulwinterunveiled:common_icicle_cluster",
       "minecraft:ice_crevasse"
     ],
     [

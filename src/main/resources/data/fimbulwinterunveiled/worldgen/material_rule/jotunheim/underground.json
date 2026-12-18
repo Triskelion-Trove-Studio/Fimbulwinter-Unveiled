@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:sequence",
+  "sequence": [
+    {
+      "type": "minecraft:condition",
+      "if_true": {
+        "type": "minecraft:biome",
+        "biome_is": [
+          "fimbulwinterunveiled:jotunheim_bouldery_plains",
+          "fimbulwinterunveiled:jotunheim_covered_forest",
+          "fimbulwinterunveiled:jotunheim_ice_forest",
+          "fimbulwinterunveiled:jotunheim_wastes"
+        ]
+      },
+      "then_run": "fimbulwinterunveiled:jotunheim/ice_cave_bands"
+    }
+  ]
+}
