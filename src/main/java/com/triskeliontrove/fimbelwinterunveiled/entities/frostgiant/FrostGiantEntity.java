@@ -74,13 +74,7 @@ public class FrostGiantEntity extends Monster {
 
     @Override
     public @Nullable SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, EntitySpawnReason spawnReason, @Nullable SpawnGroupData groupData) {
-        if (VariantUtils.selectVariantToSpawn(SpawnContext.create(level, this.blockPosition()), DynamicRegistriesFU.FROST_GIANT_VARIANT).isPresent()){
-            System.out.println("present: " + VariantUtils.selectVariantToSpawn(SpawnContext.create(level, this.blockPosition()), DynamicRegistriesFU.FROST_GIANT_VARIANT));
-        } else {
-            System.out.println("not present");
-        }
         VariantUtils.selectVariantToSpawn(SpawnContext.create(level, this.blockPosition()), DynamicRegistriesFU.FROST_GIANT_VARIANT).ifPresent(this::setFrostGiantVariant);
-
 
         return super.finalizeSpawn(level, difficulty, spawnReason, groupData);
     }
