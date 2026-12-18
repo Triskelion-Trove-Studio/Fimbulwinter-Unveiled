@@ -35,7 +35,7 @@ public class ServerEventsFU {
     @SubscribeEvent
     public static void registerSpawnPlacements(RegisterSpawnPlacementsEvent event) {
         event.register(EntitiesFU.FROST_GIANT.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, ((entityType, serverLevelAccessor, entitySpawnReason, blockPos, randomSource) ->
-                serverLevelAccessor.getBlockState(blockPos.below()).is(BlockTags.SNOW) || Mob.checkMobSpawnRules(entityType, serverLevelAccessor, entitySpawnReason, blockPos, randomSource)),
+                        serverLevelAccessor.getBlockState(blockPos.below()).is(BlockTags.SNOW) && Mob.checkMobSpawnRules(entityType, serverLevelAccessor, entitySpawnReason, blockPos, randomSource) && blockPos.getY() > 63),
                 RegisterSpawnPlacementsEvent.Operation.OR);
     }
 

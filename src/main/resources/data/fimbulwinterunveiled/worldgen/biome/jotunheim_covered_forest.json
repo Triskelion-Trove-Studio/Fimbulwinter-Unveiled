@@ -47,12 +47,12 @@
             {
               "type": "minecraft:stray",
               "count": 2,
-              "weight": 25
+              "weight": 20
             },
             {
               "type": "minecraft:frostbite",
               "count": 2,
-              "weight": 30
+              "weight": 25
             },
             {
               "type": "fimbulwinterunveiled:frost_giant",
@@ -61,7 +61,7 @@
                 "max_inclusive": 3,
                 "min_inclusive": 2
               },
-              "weight": 10
+              "weight": 15
             }
           ],
           "underground_water_creature": [
