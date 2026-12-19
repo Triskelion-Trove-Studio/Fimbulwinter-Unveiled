@@ -6,7 +6,7 @@
         "feature": {
           "type": "minecraft:stepped_column_cluster",
           "block": {
-            "id": "minecraft:ice"
+            "id": "minecraft:blue_ice"
           },
           "can_replace": {
             "type": "minecraft:any_of",
@@ -45,7 +45,7 @@
           "column_reach": 1,
           "continue_through": {
             "type": "minecraft:matching_blocks",
-            "blocks": "minecraft:ice"
+            "blocks": "minecraft:snow"
           },
           "height": {
             "type": "minecraft:uniform",
@@ -101,7 +101,7 @@
           "column_reach": 1,
           "continue_through": {
             "type": "minecraft:matching_blocks",
-            "blocks": "minecraft:ice"
+            "blocks": "minecraft:snow"
           },
           "height": {
             "type": "minecraft:uniform",
