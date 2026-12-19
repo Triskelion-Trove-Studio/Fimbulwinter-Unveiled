@@ -22,5 +22,12 @@ public class ServerEventsFU {
                 .add(Attributes.FOLLOW_RANGE, 32.0F)
                 .add(Attributes.STEP_HEIGHT, 1.0F)
                 .build());
+
+        event.put(EntitiesFU.WOOLY.get(), Monster.createMonsterAttributes()
+                .add(Attributes.MAX_HEALTH, 20.0F)
+                .add(Attributes.MOVEMENT_SPEED, 0.15)
+                .add(Attributes.KNOCKBACK_RESISTANCE, 0.75F)
+                .add(Attributes.STEP_HEIGHT, 1.0F)
+                .build());
     }
 }

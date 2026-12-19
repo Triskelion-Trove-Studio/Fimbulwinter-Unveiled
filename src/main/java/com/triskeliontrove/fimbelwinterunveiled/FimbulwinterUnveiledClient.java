@@ -1,6 +1,7 @@
 package com.triskeliontrove.fimbelwinterunveiled;
 
 import com.triskeliontrove.fimbelwinterunveiled.client.renderer.FrostGiantRenderer;
+import com.triskeliontrove.fimbelwinterunveiled.client.renderer.WoolyRenderer;
 import com.triskeliontrove.fimbelwinterunveiled.entities.EntitiesFU;
 import com.triskeliontrove.fimbelwinterunveiled.particles.ParticlesFU;
 import com.triskeliontrove.fimbelwinterunveiled.particles.custom.JotunheimSnowParticle;
@@ -29,6 +30,8 @@ public class FimbulwinterUnveiledClient {
         PARTICLE_PROVIDERS.register(eventBus);
 
         ENTITY_RENDERERS.registerRenderer(EntitiesFU.FROST_GIANT, FrostGiantRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(EntitiesFU.WOOLY, WoolyRenderer::new);
+
         PARTICLE_PROVIDERS.register(ParticlesFU.JOTUNHEIM_SNOW_PARTICLE.getId().getPath(), _ -> ParticleResources.instantiateSpriteParticleRegistration(ParticlesFU.JOTUNHEIM_SNOW_PARTICLE.value(), JotunheimSnowParticle.JotunheimSnowProvider::new));
     }
 
