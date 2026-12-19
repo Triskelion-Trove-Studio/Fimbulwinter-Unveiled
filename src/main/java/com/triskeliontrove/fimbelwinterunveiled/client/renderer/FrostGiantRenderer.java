@@ -15,21 +15,29 @@ import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.Identifier;
 
-public class FrostGiantRenderer extends MobRenderer<FrostGiantEntity, LivingEntityRenderState, FrostGiantModel> {
+public class FrostGiantRenderer extends MobRenderer<FrostGiantEntity, FrostGiantRenderState, FrostGiantModel> {
     public static final ModelLayerLocation FROST_GIANT = new ModelLayerLocation(FimbulwinterUnveiled.id("frost_giant"), "main");
-    private static final Identifier TEXTURE = FimbulwinterUnveiled.id("textures/entity/frost_giant/frost_giant.png");
 
     public FrostGiantRenderer(EntityRendererProvider.Context context) {
         super(context, new FrostGiantModel(context.bakeLayer(FROST_GIANT)), 1.0f);
     }
 
     @Override
-    public LivingEntityRenderState createRenderState() {
-        return new LivingEntityRenderState();
+    public FrostGiantRenderState createRenderState() {
+        return new FrostGiantRenderState();
     }
 
     @Override
-    public Identifier getTextureLocation(LivingEntityRenderState livingEntityRenderState) {
-        return TEXTURE;
+    public Identifier getTextureLocation(FrostGiantRenderState livingEntityRenderState) {
+        return livingEntityRenderState.variant.assetId.withSuffix(".png");
+    }
+
+    @Override
+    public void extractRenderState(FrostGiantEntity entity, FrostGiantRenderState state, float partialTicks) {
+        super.extractRenderState(entity, state, partialTicks);
+        state.idleAnimationState.copyFrom(entity.idleAnimationState);
+        state.attackAnimationState.copyFrom(entity.attackAnimationState);
+
+        state.variant = entity.getVariant().value();
     }
 }
