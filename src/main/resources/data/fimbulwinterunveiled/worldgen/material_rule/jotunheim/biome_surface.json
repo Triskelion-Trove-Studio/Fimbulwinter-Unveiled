@@ -19,7 +19,7 @@
         "type": "minecraft:biome",
         "biome_is": "fimbulwinterunveiled:jotunheim_covered_forest"
       },
-      "then_run": "fimbulwinterunveiled:jotunheim/jotunheimw_covered_forest"
+      "then_run": "fimbulwinterunveiled:jotunheim/jotunheim_covered_forest"
     }
   ]
 }
