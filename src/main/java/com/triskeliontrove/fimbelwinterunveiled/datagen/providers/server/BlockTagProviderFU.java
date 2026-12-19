@@ -46,10 +46,6 @@ public class BlockTagProviderFU extends BlockTagsProvider {
 
         tag(BlockTags.ICE_CREVASSE_REPLACEABLES)
                 .add(BlocksFU.getRK(BlocksFU.FROSTSOIL.get()))
-                .add(BlocksFU.getRK(BlocksFU.SNOWY_FROSTSOIL.get()));
-
-        tag(BlockTags.ICE_CREVASSE_REPLACEABLES)
-                .add(BlocksFU.getRK(BlocksFU.FROSTSOIL.get()))
                 .add(BlocksFU.getRK(BlocksFU.SNOWY_FROSTSOIL.get()))
                 .add(BlocksFU.getRK(BlocksFU.JOTUNROCK.get()));
 

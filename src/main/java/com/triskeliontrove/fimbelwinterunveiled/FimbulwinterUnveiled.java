@@ -22,7 +22,10 @@ import org.slf4j.Logger;
 public class FimbulwinterUnveiled {
 
     //TODO water give freezing effect
-    //TODO frost spear recipe
+    //TODO mob spawning is silly -> caves + giant spawning
+    //TODO better biome distribution
+    //TODO try to remove lava bottom world
+    //TODO add ores
 
     public static final String MOD_ID = "fimbulwinterunveiled";
     public static final Logger LOGGER = LogUtils.getLogger();

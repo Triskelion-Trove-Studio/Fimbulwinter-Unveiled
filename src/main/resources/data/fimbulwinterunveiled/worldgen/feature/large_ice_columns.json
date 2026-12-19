@@ -40,8 +40,8 @@
             ]
           },
           "cannot_place_on": "#minecraft:cannot_place_basalt_pillar_on",
-          "cluster_reach": 3,
-          "column_count": 15,
+          "cluster_reach": 2,
+          "column_count": 7,
           "column_reach": {
             "type": "minecraft:uniform",
             "max_inclusive": 3,
@@ -53,8 +53,8 @@
           },
           "height": {
             "type": "minecraft:uniform",
-            "max_inclusive": 3,
-            "min_inclusive": 1
+            "max_inclusive": 4,
+            "min_inclusive": 2
           }
         },
         "placement": []
@@ -100,8 +100,8 @@
             ]
           },
           "cannot_place_on": "#minecraft:cannot_place_basalt_pillar_on",
-          "cluster_reach": 3,
-          "column_count": 5,
+          "cluster_reach": 2,
+          "column_count": 4,
           "column_reach": {
             "type": "minecraft:uniform",
             "max_inclusive": 3,
@@ -113,8 +113,8 @@
           },
           "height": {
             "type": "minecraft:uniform",
-            "max_inclusive": 3,
-            "min_inclusive": 1
+            "max_inclusive": 4,
+            "min_inclusive": 2
           }
         },
         "placement": []
