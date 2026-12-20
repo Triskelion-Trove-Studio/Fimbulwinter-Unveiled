@@ -2,12 +2,14 @@ package com.triskeliontrove.fimbelwinterunveiled.datagen;
 
 
 import com.triskeliontrove.fimbelwinterunveiled.FimbulwinterUnveiled;
+import com.triskeliontrove.fimbelwinterunveiled.content.FrostGiantVariants;
 import com.triskeliontrove.fimbelwinterunveiled.datagen.providers.client.LanguageProviderFU;
 import com.triskeliontrove.fimbelwinterunveiled.datagen.providers.client.ModelProviderFU;
 import com.triskeliontrove.fimbelwinterunveiled.datagen.providers.server.BlockLootTableProviderFU;
 import com.triskeliontrove.fimbelwinterunveiled.datagen.providers.server.BlockTagProviderFU;
 import com.triskeliontrove.fimbelwinterunveiled.datagen.providers.server.ItemTagProviderFU;
 import com.triskeliontrove.fimbelwinterunveiled.datagen.providers.server.RecipeProviderFU;
+import com.triskeliontrove.fimbelwinterunveiled.registries.DynamicRegistriesFU;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.loot.LootTableProvider;
 import net.minecraft.resources.Identifier;
@@ -30,6 +32,12 @@ public class FimbulwinterUnveiledDataGenerators {
 
         event.addProvider(BlockTagProviderFU::new);
         event.addProvider(ItemTagProviderFU::new);
+    }
+
+    @SubscribeEvent
+    public static void gatherServerData(GatherDataRegistryEntriesEvent event){
+        event.gatherFor(FimbulwinterUnveiled.MOD_ID)
+                .add(DynamicRegistriesFU.FROST_GIANT_VARIANT, registry -> FrostGiantVariants.frostGiantVariantMap.forEach(registry::register));
     }
 
     @SubscribeEvent

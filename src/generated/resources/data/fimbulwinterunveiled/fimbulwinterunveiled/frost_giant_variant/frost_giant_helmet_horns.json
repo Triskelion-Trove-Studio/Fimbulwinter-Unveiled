@@ -1,0 +1,8 @@
+{
+  "assetId": "fimbulwinterunveiled:textures/entity/frost_giant/frost_giant_helmet_horns",
+  "spawn_conditions": [
+    {
+      "priority": 0
+    }
+  ]
+}
