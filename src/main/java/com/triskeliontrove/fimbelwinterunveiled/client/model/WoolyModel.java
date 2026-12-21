@@ -1,16 +1,17 @@
 package com.triskeliontrove.fimbelwinterunveiled.client.model;
 
+import com.triskeliontrove.fimbelwinterunveiled.client.renderer.WoolyRenderState;
 import net.minecraft.client.animation.KeyframeAnimation;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
-import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 
-public class WoolyModel extends EntityModel<LivingEntityRenderState> {
+public class WoolyModel extends EntityModel<WoolyRenderState> {
     private final ModelPart head;
 
     private final KeyframeAnimation walkAnimation;
+    private final KeyframeAnimation loafAnimation;
 
     public WoolyModel(ModelPart root) {
         super(root);
@@ -18,6 +19,7 @@ public class WoolyModel extends EntityModel<LivingEntityRenderState> {
         this.head = root.getChild("root").getChild("body").getChild("head");
 
         this.walkAnimation = WoolyAnimations.WALK.bake(root);
+        this.loafAnimation = WoolyAnimations.LOAF.bake(root);
     }
 
     public static LayerDefinition createBodyLayer() {
@@ -50,12 +52,15 @@ public class WoolyModel extends EntityModel<LivingEntityRenderState> {
     }
 
     @Override
-    public void setupAnim(LivingEntityRenderState state) {
+    public void setupAnim(WoolyRenderState state) {
         super.setupAnim(state);
 
         this.head.xRot = state.xRot * ((float)Math.PI / 180F);
         this.head.yRot = state.yRot * ((float)Math.PI / 180F);
 
-        this.walkAnimation.applyWalk(state.walkAnimationPos, state.walkAnimationSpeed, 2.5F, 2.5F);
+        if(state.slidingAnimationState.isStarted())
+            this.loafAnimation.apply(0, 2.5F);
+        else
+            this.walkAnimation.applyWalk(state.walkAnimationPos, state.walkAnimationSpeed, 2.5F, 2.5F);
     }
 }

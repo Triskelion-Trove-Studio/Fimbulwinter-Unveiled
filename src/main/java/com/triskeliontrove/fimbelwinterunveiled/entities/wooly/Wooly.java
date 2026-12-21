@@ -5,6 +5,7 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.AgeableMob;
+import net.minecraft.world.entity.AnimationState;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
@@ -14,9 +15,13 @@ import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
 import org.jspecify.annotations.Nullable;
 
 public class Wooly extends Animal {
+    public final AnimationState idleAnimationState = new AnimationState();
+    public final AnimationState slideAnimationState = new AnimationState();
+
     public Wooly(EntityType<? extends Wooly> type, Level level) {
         super(type, level);
     }
@@ -55,4 +60,19 @@ public class Wooly extends Animal {
         return SoundEvents.SHEEP_HURT;
     }
 
+    @Override
+    public void tick() {
+        super.tick();
+
+        if (this.level().isClientSide()) {
+            this.setupAnimationStates();
+        }
+    }
+
+    private void setupAnimationStates() {
+        if(this.getBlockStateOn().is(Blocks.ICE))
+            this.slideAnimationState.start(0);
+        else
+            this.slideAnimationState.stop();
+    }
 }

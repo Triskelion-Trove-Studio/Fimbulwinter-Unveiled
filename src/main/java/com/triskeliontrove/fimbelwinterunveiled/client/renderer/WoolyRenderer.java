@@ -6,10 +6,9 @@ import com.triskeliontrove.fimbelwinterunveiled.entities.wooly.Wooly;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
-import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import net.minecraft.resources.Identifier;
 
-public class WoolyRenderer extends MobRenderer<Wooly, LivingEntityRenderState, WoolyModel> {
+public class WoolyRenderer extends MobRenderer<Wooly, WoolyRenderState, WoolyModel> {
     public static final ModelLayerLocation WOOLY = new ModelLayerLocation(FimbulwinterUnveiled.id("wooly"), "main");
     private static final Identifier TEXTURE = FimbulwinterUnveiled.id("textures/entity/wooly/wooly.png");
 
@@ -18,12 +17,12 @@ public class WoolyRenderer extends MobRenderer<Wooly, LivingEntityRenderState, W
     }
 
     @Override
-    public LivingEntityRenderState createRenderState() {
-        return new LivingEntityRenderState();
+    public WoolyRenderState createRenderState() {
+        return new WoolyRenderState();
     }
 
     @Override
-    public Identifier getTextureLocation(LivingEntityRenderState livingEntityRenderState) {
+    public Identifier getTextureLocation(WoolyRenderState renderState) {
         return TEXTURE;
     }
 }
