@@ -13,6 +13,23 @@
         ]
       },
       "then_run": "fimbulwinterunveiled:jotunheim/ice_cave_bands"
+    },
+    {
+      "type": "minecraft:condition",
+      "if_true": {
+        "type": "minecraft:vertical_gradient",
+        "false_at_and_above": {
+          "absolute": 8
+        },
+        "random_name": "minecraft:deepslate",
+        "true_at_and_below": {
+          "absolute": 0
+        }
+      },
+      "then_run": {
+        "type": "minecraft:block",
+        "result_state": "minecraft:deepslate"
+      }
     }
   ]
 }

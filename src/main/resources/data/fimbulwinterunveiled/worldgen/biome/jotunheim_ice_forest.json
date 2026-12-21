@@ -102,6 +102,9 @@
     [],
     [],
     [
+      "fimbulwinterunveiled:jotunrock_ore_copper",
+      "fimbulwinterunveiled:jotunrock_ore_iron",
+      "fimbulwinterunveiled:jotunrock_ore_lapis",
       "minecraft:disk_sand",
       "minecraft:disk_clay",
       "minecraft:disk_gravel"

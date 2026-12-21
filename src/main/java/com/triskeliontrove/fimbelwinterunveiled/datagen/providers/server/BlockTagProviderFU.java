@@ -1,9 +1,12 @@
 package com.triskeliontrove.fimbelwinterunveiled.datagen.providers.server;
 
+import com.triskeliontrove.fimbelwinterunveiled.FimbulwinterUnveiled;
 import com.triskeliontrove.fimbelwinterunveiled.blocks.BlocksFU;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.TagKey;
 import net.neoforged.neoforge.common.data.BlockTagsProvider;
 
 import java.util.concurrent.CompletableFuture;
@@ -57,6 +60,9 @@ public class BlockTagProviderFU extends BlockTagsProvider {
         tag(BlockTags.ICE_CREVASSE_REPLACEABLES)
                 .add(BlocksFU.getRK(BlocksFU.FROSTSOIL.get()))
                 .add(BlocksFU.getRK(BlocksFU.SNOWY_FROSTSOIL.get()))
+                .add(BlocksFU.getRK(BlocksFU.JOTUNROCK.get()));
+
+        tag(TagKey.create(Registries.BLOCK, FimbulwinterUnveiled.id("jotunrock_ore_replaceables")))
                 .add(BlocksFU.getRK(BlocksFU.JOTUNROCK.get()));
 
         tag(BlockTags.ICE_CAVE_ORE_REPLACEABLES)
