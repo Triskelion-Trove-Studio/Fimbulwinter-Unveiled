@@ -70,6 +70,12 @@ public class ModelProviderFU extends ModelProvider {
 
         blockModels.createTrivialCube(BlocksFU.CHISELED_JOTUNROCK.get());
 
+        blockModels.createCrossBlockWithDefaultItem(BlocksFU.SNOWCAPPED_SHRUB.get(), BlockModelGenerators.PlantType.NOT_TINTED);
+
+        blockModels.createTrivialCube(BlocksFU.JOTUNROCK_COPPER_ORE.get());
+        blockModels.createTrivialCube(BlocksFU.JOTUNROCK_IRON_ORE.get());
+        blockModels.createTrivialCube(BlocksFU.JOTUNROCK_LAPIS_ORE.get());
+
         itemModels.generateSpear(ItemsFU.FROST_SPEAR.get());
 
         itemModels.generateFlatItem(ItemsFU.FROST_GIANT_SPAWN_EGG.get(), ModelTemplates.FLAT_ITEM);

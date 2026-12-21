@@ -6,10 +6,7 @@
         "feature": {
           "type": "minecraft:stepped_column_cluster",
           "block": {
-            "id": "minecraft:packed_ice",
-            "properties": {
-              "axis": "y"
-            }
+            "id": "minecraft:blue_ice"
           },
           "can_replace": {
             "type": "minecraft:any_of",
@@ -19,11 +16,15 @@
                 "tag": "minecraft:air"
               },
               {
+                "type": "minecraft:matching_block_tag",
+                "tag": "minecraft:snow"
+              },
+              {
                 "type": "minecraft:all_of",
                 "predicates": [
                   {
                     "type": "minecraft:matching_blocks",
-                    "blocks": "minecraft:lava"
+                    "blocks": "minecraft:water"
                   },
                   {
                     "type": "minecraft:height_range",
@@ -39,8 +40,8 @@
             ]
           },
           "cannot_place_on": "#minecraft:cannot_place_basalt_pillar_on",
-          "cluster_reach": 3,
-          "column_count": 20,
+          "cluster_reach": 2,
+          "column_count": 7,
           "column_reach": {
             "type": "minecraft:uniform",
             "max_inclusive": 3,
@@ -48,12 +49,12 @@
           },
           "continue_through": {
             "type": "minecraft:matching_blocks",
-            "blocks": "minecraft:packed_ice"
+            "blocks": "minecraft:snow"
           },
           "height": {
             "type": "minecraft:uniform",
-            "max_inclusive": 7,
-            "min_inclusive": 3
+            "max_inclusive": 4,
+            "min_inclusive": 2
           }
         },
         "placement": []
@@ -65,10 +66,7 @@
         "feature": {
           "type": "minecraft:stepped_column_cluster",
           "block": {
-            "id": "minecraft:packed_ice",
-            "properties": {
-              "axis": "y"
-            }
+            "id": "minecraft:ice"
           },
           "can_replace": {
             "type": "minecraft:any_of",
@@ -78,11 +76,15 @@
                 "tag": "minecraft:air"
               },
               {
+                "type": "minecraft:matching_block_tag",
+                "tag": "minecraft:snow"
+              },
+              {
                 "type": "minecraft:all_of",
                 "predicates": [
                   {
                     "type": "minecraft:matching_blocks",
-                    "blocks": "minecraft:lava"
+                    "blocks": "minecraft:water"
                   },
                   {
                     "type": "minecraft:height_range",
@@ -98,8 +100,8 @@
             ]
           },
           "cannot_place_on": "#minecraft:cannot_place_basalt_pillar_on",
-          "cluster_reach": 5,
-          "column_count": 7,
+          "cluster_reach": 2,
+          "column_count": 4,
           "column_reach": {
             "type": "minecraft:uniform",
             "max_inclusive": 3,
@@ -107,12 +109,12 @@
           },
           "continue_through": {
             "type": "minecraft:matching_blocks",
-            "blocks": "minecraft:packed_ice"
+            "blocks": "minecraft:snow"
           },
           "height": {
             "type": "minecraft:uniform",
-            "max_inclusive": 7,
-            "min_inclusive": 3
+            "max_inclusive": 4,
+            "min_inclusive": 2
           }
         },
         "placement": []

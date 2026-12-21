@@ -2,6 +2,7 @@ package com.triskeliontrove.fimbelwinterunveiled.events;
 
 import com.triskeliontrove.fimbelwinterunveiled.FimbulwinterUnveiled;
 import com.triskeliontrove.fimbelwinterunveiled.entities.EntitiesFU;
+import com.triskeliontrove.fimbelwinterunveiled.entities.frostgiant.FrostGiantEntity;
 import com.triskeliontrove.fimbelwinterunveiled.registries.DynamicRegistriesFU;
 import com.triskeliontrove.fimbelwinterunveiled.registries.FrostGiantVariant;
 import net.minecraft.tags.BlockTags;
@@ -35,7 +36,7 @@ public class ServerEventsFU {
     @SubscribeEvent
     public static void registerSpawnPlacements(RegisterSpawnPlacementsEvent event) {
         event.register(EntitiesFU.FROST_GIANT.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, ((entityType, serverLevelAccessor, entitySpawnReason, blockPos, randomSource) ->
-                        serverLevelAccessor.getBlockState(blockPos.below()).is(BlockTags.SNOW) && Mob.checkMobSpawnRules(entityType, serverLevelAccessor, entitySpawnReason, blockPos, randomSource) && blockPos.getY() > 63),
+                        serverLevelAccessor.getBlockState(blockPos.below()).is(BlockTags.SNOW) && serverLevelAccessor.canSeeSky(blockPos)),
                 RegisterSpawnPlacementsEvent.Operation.OR);
     }
 

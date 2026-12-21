@@ -1,9 +1,12 @@
 package com.triskeliontrove.fimbelwinterunveiled.datagen.providers.server;
 
+import com.triskeliontrove.fimbelwinterunveiled.FimbulwinterUnveiled;
 import com.triskeliontrove.fimbelwinterunveiled.blocks.BlocksFU;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.TagKey;
 import net.neoforged.neoforge.common.data.BlockTagsProvider;
 
 import java.util.concurrent.CompletableFuture;
@@ -39,13 +42,19 @@ public class BlockTagProviderFU extends BlockTagsProvider {
                 .add(BlocksFU.getRK(BlocksFU.SNOWY_JOTUNROCK_BRICKS.get()))
                 .add(BlocksFU.getRK(BlocksFU.SNOWY_JOTUNROCK_BRICK_SLAB.get()))
                 .add(BlocksFU.getRK(BlocksFU.SNOWY_JOTUNROCK_BRICK_STAIRS.get()))
-                .add(BlocksFU.getRK(BlocksFU.SNOWY_JOTUNROCK_BRICK_WALL.get()));
+                .add(BlocksFU.getRK(BlocksFU.SNOWY_JOTUNROCK_BRICK_WALL.get()))
+
+                .add(BlocksFU.getRK(BlocksFU.JOTUNROCK_COPPER_ORE.get()))
+                .add(BlocksFU.getRK(BlocksFU.JOTUNROCK_IRON_ORE.get()))
+                .add(BlocksFU.getRK(BlocksFU.JOTUNROCK_LAPIS_ORE.get()));
+
+        tag(BlockTags.COPPER_ORES)
+                .add(BlocksFU.getRK(BlocksFU.JOTUNROCK_COPPER_ORE.get()));
+
+        tag(BlockTags.IRON_ORES)
+                .add(BlocksFU.getRK(BlocksFU.JOTUNROCK_IRON_ORE.get()));
 
         tag(BlockTags.SNOW)
-                .add(BlocksFU.getRK(BlocksFU.SNOWY_FROSTSOIL.get()));
-
-        tag(BlockTags.ICE_CREVASSE_REPLACEABLES)
-                .add(BlocksFU.getRK(BlocksFU.FROSTSOIL.get()))
                 .add(BlocksFU.getRK(BlocksFU.SNOWY_FROSTSOIL.get()));
 
         tag(BlockTags.ICE_CREVASSE_REPLACEABLES)
@@ -53,7 +62,13 @@ public class BlockTagProviderFU extends BlockTagsProvider {
                 .add(BlocksFU.getRK(BlocksFU.SNOWY_FROSTSOIL.get()))
                 .add(BlocksFU.getRK(BlocksFU.JOTUNROCK.get()));
 
+        tag(TagKey.create(Registries.BLOCK, FimbulwinterUnveiled.id("jotunrock_ore_replaceables")))
+                .add(BlocksFU.getRK(BlocksFU.JOTUNROCK.get()));
+
         tag(BlockTags.ICE_CAVE_ORE_REPLACEABLES)
+                .add(BlocksFU.getRK(BlocksFU.JOTUNROCK.get()));
+
+        tag(BlockTags.LARGE_ICICLE_REPLACEABLE)
                 .add(BlocksFU.getRK(BlocksFU.JOTUNROCK.get()));
 
         tag(BlockTags.SUPPORTS_VEGETATION)
