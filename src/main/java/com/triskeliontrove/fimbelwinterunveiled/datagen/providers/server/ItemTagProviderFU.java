@@ -2,6 +2,7 @@ package com.triskeliontrove.fimbelwinterunveiled.datagen.providers.server;
 
 import com.triskeliontrove.fimbelwinterunveiled.blocks.BlocksFU;
 import com.triskeliontrove.fimbelwinterunveiled.items.ItemsFU;
+import com.triskeliontrove.fimbelwinterunveiled.utils.ItemTagsFU;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.tags.ItemTags;
@@ -35,7 +36,41 @@ public class ItemTagProviderFU extends ItemTagsProvider {
         tag(ItemTags.STONE_TOOL_MATERIALS)
                 .add(ItemsFU.getRK(BlocksFU.JOTUNROCK.asItem()));
 
+        tag(ItemTags.SWORDS)
+                .add(ItemsFU.getRK(ItemsFU.JOTUNITE_SWORD.get()));
+
         tag(ItemTags.SPEARS)
+                .add(ItemsFU.getRK(ItemsFU.JOTUNITE_SPEAR.get()))
                 .add(ItemsFU.getRK(ItemsFU.FROST_SPEAR.get()));
+
+        tag(ItemTags.PICKAXES)
+                .add(ItemsFU.getRK(ItemsFU.JOTUNITE_PICKAXE.get()));
+
+        tag(ItemTags.AXES)
+                .add(ItemsFU.getRK(ItemsFU.JOTUNITE_AXE.get()));
+
+        tag(ItemTags.SHOVELS)
+                .add(ItemsFU.getRK(ItemsFU.JOTUNITE_SHOVEL.get()));
+
+        tag(ItemTags.HOES)
+                .add(ItemsFU.getRK(ItemsFU.JOTUNITE_HOE.get()));
+
+        tag(ItemTags.HEAD_ARMOR)
+                .add(ItemsFU.getRK(ItemsFU.JOTUNITE_HELMET.get()));
+
+        tag(ItemTags.CHEST_ARMOR)
+                .add(ItemsFU.getRK(ItemsFU.JOTUNITE_HELMET.get()));
+
+        tag(ItemTags.LEG_ARMOR)
+                .add(ItemsFU.getRK(ItemsFU.JOTUNITE_LEGGINGS.get()));
+
+        tag(ItemTags.FOOT_ARMOR)
+                .add(ItemsFU.getRK(ItemsFU.JOTUNITE_BOOTS.get()));
+
+        tag(ItemTagsFU.REPAIRS_JOTUNITE_ARMOR)
+                .add(ItemsFU.getRK(ItemsFU.JOTUNITE_INGOT.get()));
+
+        tag(ItemTagsFU.JOTUNITE_TOOL_MATERIALS)
+                .add(ItemsFU.getRK(ItemsFU.JOTUNITE_INGOT.get()));
     }
 }

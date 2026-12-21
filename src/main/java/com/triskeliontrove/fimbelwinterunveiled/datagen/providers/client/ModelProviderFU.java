@@ -76,6 +76,23 @@ public class ModelProviderFU extends ModelProvider {
         blockModels.createTrivialCube(BlocksFU.JOTUNROCK_IRON_ORE.get());
         blockModels.createTrivialCube(BlocksFU.JOTUNROCK_LAPIS_ORE.get());
 
+        itemModels.generateFlatItem(ItemsFU.FROST_GIANT_HEART.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ItemsFU.JOTUNITE_SCRAP.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ItemsFU.JOTUNITE_INGOT.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ItemsFU.JOTUNITE_UPGRADE_SMITHING_TEMPLATE.get(), ModelTemplates.FLAT_ITEM);
+
+        itemModels.generateFlatItem(ItemsFU.JOTUNITE_SWORD.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
+        itemModels.generateSpear(ItemsFU.JOTUNITE_SPEAR.get());
+        itemModels.generateFlatItem(ItemsFU.JOTUNITE_PICKAXE.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
+        itemModels.generateFlatItem(ItemsFU.JOTUNITE_AXE.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
+        itemModels.generateFlatItem(ItemsFU.JOTUNITE_SHOVEL.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
+        itemModels.generateFlatItem(ItemsFU.JOTUNITE_HOE.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
+
+        itemModels.generateFlatItem(ItemsFU.JOTUNITE_HELMET.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ItemsFU.JOTUNITE_CHESTPLATE.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ItemsFU.JOTUNITE_LEGGINGS.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ItemsFU.JOTUNITE_BOOTS.get(), ModelTemplates.FLAT_ITEM);
+
         itemModels.generateSpear(ItemsFU.FROST_SPEAR.get());
 
         itemModels.generateFlatItem(ItemsFU.FROST_GIANT_SPAWN_EGG.get(), ModelTemplates.FLAT_ITEM);

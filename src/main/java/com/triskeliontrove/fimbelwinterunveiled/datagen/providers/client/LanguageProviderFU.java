@@ -46,6 +46,24 @@ public class LanguageProviderFU extends LanguageProvider {
         add(BlocksFU.JOTUNROCK_IRON_ORE.get(), "Jötunrock Iron Ore");
         add(BlocksFU.JOTUNROCK_LAPIS_ORE.get(), "Jötunrock Lapis Ore");
 
+        add(ItemsFU.FROST_GIANT_HEART.get(), "Frost Giant Heart");
+        
+        add(ItemsFU.JOTUNITE_SCRAP.get(), "Jötunite Scrap");
+        add(ItemsFU.JOTUNITE_INGOT.get(), "Jötunite Ingot");
+        add(ItemsFU.JOTUNITE_UPGRADE_SMITHING_TEMPLATE.get(), "Jötunite Upgrade Smithing Template");
+        
+        add(ItemsFU.JOTUNITE_SWORD.get(), "Jötunite Sword");
+        add(ItemsFU.JOTUNITE_SPEAR.get(), "Jötunite Spear");
+        add(ItemsFU.JOTUNITE_PICKAXE.get(), "Jötunite Pickaxe");
+        add(ItemsFU.JOTUNITE_AXE.get(), "Jötunite Axe");
+        add(ItemsFU.JOTUNITE_SHOVEL.get(), "Jötunite Shovel");
+        add(ItemsFU.JOTUNITE_HOE.get(), "Jötunite Hoe");
+
+        add(ItemsFU.JOTUNITE_HELMET.get(), "Jötunite Helmet");
+        add(ItemsFU.JOTUNITE_CHESTPLATE.get(), "Jötunite Chestplate");
+        add(ItemsFU.JOTUNITE_LEGGINGS.get(), "Jötunite Leggings");
+        add(ItemsFU.JOTUNITE_BOOTS.get(), "Jötunite Boots");
+        
         add(ItemsFU.FROST_SPEAR.get(), "Frost Spear");
 
         add(ItemsFU.FROST_GIANT_SPAWN_EGG.get(), "Frost Giant Spawn Egg");
@@ -53,6 +71,11 @@ public class LanguageProviderFU extends LanguageProvider {
         add(EntitiesFU.FROST_GIANT.get(), "Frost Giant");
 
         add(FimbulwinterUnveiled.id("fimbulwinter_unveiled_tab").toLanguageKey("itemGroup"), "Fimbulwinter Unveiled");
+        
+        add("item.fimbulwinterunveiled.smithing_template.jotunite_upgrade.additions_slot_description", "Add Jötunite Ingot");
+        add("item.fimbulwinterunveiled.smithing_template.jotunite_upgrade.applies_to", "Diamond Equipment");
+        add("item.fimbulwinterunveiled.smithing_template.jotunite_upgrade.base_slot_description", "Add diamond armor, weapon, or tool");
+        add("item.fimbulwinterunveiled.smithing_template.jotunite_upgrade.ingredients", "Jötunite Ingot");
     }
 
     public String generateName(String registryName) {

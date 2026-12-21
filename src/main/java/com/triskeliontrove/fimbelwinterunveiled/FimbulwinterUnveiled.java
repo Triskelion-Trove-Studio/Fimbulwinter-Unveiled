@@ -24,7 +24,10 @@ public class FimbulwinterUnveiled {
     //TODO water give freezing effect
     //TODO giant spawning at day
     //TODO try to remove lava bottom world
-    //TODO add ores
+    //TODO jotunite ingot/scrap obtaining
+    //TODO add portal
+    //TODO structures
+    //TODO humanoid baby armor
 
     public static final String MOD_ID = "fimbulwinterunveiled";
     public static final Logger LOGGER = LogUtils.getLogger();
