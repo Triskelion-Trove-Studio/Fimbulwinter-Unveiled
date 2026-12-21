@@ -22,8 +22,7 @@ import org.slf4j.Logger;
 public class FimbulwinterUnveiled {
 
     //TODO water give freezing effect
-    //TODO mob spawning is silly -> caves + giant spawning
-    //TODO better biome distribution
+    //TODO giant spawning at day
     //TODO try to remove lava bottom world
     //TODO add ores
 
