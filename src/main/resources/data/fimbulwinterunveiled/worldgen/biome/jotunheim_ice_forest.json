@@ -102,6 +102,9 @@
     [],
     [],
     [
+      "fimbulwinterunveiled:jotunrock_ore_copper",
+      "fimbulwinterunveiled:jotunrock_ore_iron",
+      "fimbulwinterunveiled:jotunrock_ore_lapis",
       "minecraft:disk_sand",
       "minecraft:disk_clay",
       "minecraft:disk_gravel"
@@ -109,13 +112,17 @@
     [
       "minecraft:snow_layers",
       "minecraft:ice_crystals",
-      "minecraft:icicle_cluster",
-      "minecraft:ice_crevasse"
+      "fimbulwinterunveiled:surface_ice_crystals",
+      "fimbulwinterunveiled:common_icicle_cluster",
+      "minecraft:ice_crevasse",
+      "fimbulwinterunveiled:ice_forest_icicles"
     ],
     [
       "minecraft:spring_water"
     ],
-    [],
+    [
+      "fimbulwinterunveiled:snowcapped_shrub"
+    ],
     [
       "minecraft:freeze_top_layer"
     ]

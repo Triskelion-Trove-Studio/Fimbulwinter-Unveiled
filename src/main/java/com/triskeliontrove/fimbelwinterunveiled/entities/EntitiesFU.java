@@ -18,7 +18,7 @@ public class EntitiesFU {
     public static final DeferredRegister.Entities ENTITIES = DeferredRegister.createEntities(FimbulwinterUnveiled.MOD_ID);
 
     public static final DeferredHolder<EntityType<?>, EntityType<FrostGiantEntity>> FROST_GIANT = ENTITIES.registerEntityType("frost_giant", FrostGiantEntity::new, MobCategory.MONSTER,
-            builder -> builder.sized(1.8f, 4.5f).eyeHeight(4.15f));
+            builder -> builder.sized(1.8f, 4.5f).eyeHeight(4.15f).clientTrackingRange(10).notInPeaceful());
 
     public static final DeferredHolder<EntityType<?>, EntityType<Wooly>> WOOLY = ENTITIES.registerEntityType("wooly", Wooly::new, MobCategory.MONSTER,
             builder -> builder.sized(1f, 1.5f).eyeHeight(1f));
