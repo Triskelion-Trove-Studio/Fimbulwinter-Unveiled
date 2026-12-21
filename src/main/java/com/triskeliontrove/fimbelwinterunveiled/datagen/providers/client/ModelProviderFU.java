@@ -72,6 +72,10 @@ public class ModelProviderFU extends ModelProvider {
 
         blockModels.createCrossBlockWithDefaultItem(BlocksFU.SNOWCAPPED_SHRUB.get(), BlockModelGenerators.PlantType.NOT_TINTED);
 
+        blockModels.createTrivialCube(BlocksFU.JOTUNROCK_COPPER_ORE.get());
+        blockModels.createTrivialCube(BlocksFU.JOTUNROCK_IRON_ORE.get());
+        blockModels.createTrivialCube(BlocksFU.JOTUNROCK_LAPIS_ORE.get());
+
         itemModels.generateSpear(ItemsFU.FROST_SPEAR.get());
 
         itemModels.generateFlatItem(ItemsFU.FROST_GIANT_SPAWN_EGG.get(), ModelTemplates.FLAT_ITEM);

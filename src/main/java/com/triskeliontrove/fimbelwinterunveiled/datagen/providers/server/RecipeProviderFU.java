@@ -6,9 +6,13 @@ import net.minecraft.core.registries.MultiRegistryBootstrap;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.data.worldgen.BootstrapContext;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.CookingBookCategory;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.block.Blocks;
+
+import java.util.List;
 
 public class RecipeProviderFU extends RecipeProvider {
 
@@ -84,5 +88,12 @@ public class RecipeProviderFU extends RecipeProvider {
         chiseledBuilder(RecipeCategory.BUILDING_BLOCKS, BlocksFU.CHISELED_JOTUNROCK.get(), Ingredient.of(BlocksFU.JOTUNROCK_BRICK_SLAB.get()))
                 .unlockedBy(getHasName(BlocksFU.JOTUNROCK_BRICK_SLAB.get()), this.has(BlocksFU.JOTUNROCK_BRICK_SLAB.get()))
                 .save(output);
+
+        oreSmelting(List.of(BlocksFU.JOTUNROCK_COPPER_ORE.get()), RecipeCategory.MISC, CookingBookCategory.MISC, Items.RAW_COPPER, 0.7f, 200, "copper_ingot");
+        oreBlasting(List.of(BlocksFU.JOTUNROCK_COPPER_ORE.get()), RecipeCategory.MISC, CookingBookCategory.MISC, Items.RAW_COPPER, 0.7f, 200, "copper_ingot");
+        oreSmelting(List.of(BlocksFU.JOTUNROCK_IRON_ORE.get()), RecipeCategory.MISC, CookingBookCategory.MISC, Items.RAW_IRON, 0.7f, 200, "iron_ingot");
+        oreBlasting(List.of(BlocksFU.JOTUNROCK_IRON_ORE.get()), RecipeCategory.MISC, CookingBookCategory.MISC, Items.RAW_IRON, 0.7f, 200, "iron_ingot");
+        oreSmelting(List.of(BlocksFU.JOTUNROCK_LAPIS_ORE.get()), RecipeCategory.MISC, CookingBookCategory.MISC, Items.RAW_IRON, 0.2f, 200, "lapis_lazuli");
+        oreBlasting(List.of(BlocksFU.JOTUNROCK_LAPIS_ORE.get()), RecipeCategory.MISC, CookingBookCategory.MISC, Items.RAW_IRON, 0.2f, 200, "lapis_lazuli");
     }
 }

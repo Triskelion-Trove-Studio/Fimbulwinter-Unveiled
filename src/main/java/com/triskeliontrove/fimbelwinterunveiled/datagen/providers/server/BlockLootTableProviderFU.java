@@ -7,6 +7,7 @@ import net.minecraft.data.loot.LootTableSubProvider;
 import net.minecraft.world.flag.FeatureFlagSet;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 
@@ -46,6 +47,10 @@ public class BlockLootTableProviderFU extends BlockLootSubProvider {
         dropSelf(BlocksFU.CHISELED_JOTUNROCK.get());
 
         add(BlocksFU.SNOWCAPPED_SHRUB.get(), createGrassDrops(BlocksFU.SNOWCAPPED_SHRUB.get()));
+
+        add(BlocksFU.JOTUNROCK_COPPER_ORE.get(), createCopperOreDrops(BlocksFU.JOTUNROCK_COPPER_ORE.get()));
+        add(BlocksFU.JOTUNROCK_IRON_ORE.get(), createOreDrop(BlocksFU.JOTUNROCK_COPPER_ORE.get(), Items.RAW_IRON));
+        add(BlocksFU.JOTUNROCK_LAPIS_ORE.get(), createLapisOreDrops(BlocksFU.JOTUNROCK_LAPIS_ORE.get()));
     }
 
     @Override

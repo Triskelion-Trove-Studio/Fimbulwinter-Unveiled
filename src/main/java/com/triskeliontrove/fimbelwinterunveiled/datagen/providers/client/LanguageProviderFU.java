@@ -42,6 +42,10 @@ public class LanguageProviderFU extends LanguageProvider {
 
         add(BlocksFU.SNOWCAPPED_SHRUB.get(), "Snowcapped Shrub");
 
+        add(BlocksFU.JOTUNROCK_COPPER_ORE.get(), "Jötunrock Copper Ore");
+        add(BlocksFU.JOTUNROCK_IRON_ORE.get(), "Jötunrock Iron Ore");
+        add(BlocksFU.JOTUNROCK_LAPIS_ORE.get(), "Jötunrock Lapis Ore");
+
         add(ItemsFU.FROST_SPEAR.get(), "Frost Spear");
 
         add(ItemsFU.FROST_GIANT_SPAWN_EGG.get(), "Frost Giant Spawn Egg");

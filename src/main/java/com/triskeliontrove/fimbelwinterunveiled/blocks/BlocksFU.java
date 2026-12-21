@@ -4,6 +4,8 @@ import com.triskeliontrove.fimbelwinterunveiled.FimbulwinterUnveiled;
 import com.triskeliontrove.fimbelwinterunveiled.items.ItemsFU;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.util.valueproviders.ConstantInt;
+import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.*;
@@ -68,6 +70,13 @@ public class BlocksFU {
 
     public static final DeferredBlock<TallGrassBlock> SNOWCAPPED_SHRUB = registerBlock("snowcapped_shrub", TallGrassBlock::new,
             BlockBehaviour.Properties.of().mapColor(MapColor.SNOW).replaceable().noCollision().instabreak().sound(BlockSoundSets.GRASS).offsetType(BlockBehaviour.OffsetType.XYZ).ignitedByLava().pushReaction(PushReaction.POPPED));
+
+    public static final DeferredBlock<DropExperienceBlock> JOTUNROCK_COPPER_ORE = registerBlock("jotunrock_copper_ore", properties ->  new DropExperienceBlock(ConstantInt.of(0), properties),
+            BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_ORE).sound(BlockSoundSets.PACKED_ICE));
+    public static final DeferredBlock<DropExperienceBlock> JOTUNROCK_IRON_ORE = registerBlock("jotunrock_iron_ore", properties ->  new DropExperienceBlock(ConstantInt.of(0), properties),
+            BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_ORE).sound(BlockSoundSets.PACKED_ICE));
+    public static final DeferredBlock<DropExperienceBlock> JOTUNROCK_LAPIS_ORE = registerBlock("jotunrock_lapis_ore", properties ->  new DropExperienceBlock(UniformInt.of(2, 5), properties),
+            BlockBehaviour.Properties.ofFullCopy(Blocks.LAPIS_ORE).sound(BlockSoundSets.PACKED_ICE));
 
     public static <T extends Block> DeferredBlock<T> registerBlock(String name, Function<BlockBehaviour.Properties, T> function, BlockBehaviour.Properties properties) {
         DeferredBlock<T> toReturn = BLOCKS.registerBlock(name, function, () -> properties);

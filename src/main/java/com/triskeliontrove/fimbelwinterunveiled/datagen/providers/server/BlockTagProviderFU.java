@@ -39,7 +39,17 @@ public class BlockTagProviderFU extends BlockTagsProvider {
                 .add(BlocksFU.getRK(BlocksFU.SNOWY_JOTUNROCK_BRICKS.get()))
                 .add(BlocksFU.getRK(BlocksFU.SNOWY_JOTUNROCK_BRICK_SLAB.get()))
                 .add(BlocksFU.getRK(BlocksFU.SNOWY_JOTUNROCK_BRICK_STAIRS.get()))
-                .add(BlocksFU.getRK(BlocksFU.SNOWY_JOTUNROCK_BRICK_WALL.get()));
+                .add(BlocksFU.getRK(BlocksFU.SNOWY_JOTUNROCK_BRICK_WALL.get()))
+
+                .add(BlocksFU.getRK(BlocksFU.JOTUNROCK_COPPER_ORE.get()))
+                .add(BlocksFU.getRK(BlocksFU.JOTUNROCK_IRON_ORE.get()))
+                .add(BlocksFU.getRK(BlocksFU.JOTUNROCK_LAPIS_ORE.get()));
+
+        tag(BlockTags.COPPER_ORES)
+                .add(BlocksFU.getRK(BlocksFU.JOTUNROCK_COPPER_ORE.get()));
+
+        tag(BlockTags.IRON_ORES)
+                .add(BlocksFU.getRK(BlocksFU.JOTUNROCK_IRON_ORE.get()));
 
         tag(BlockTags.SNOW)
                 .add(BlocksFU.getRK(BlocksFU.SNOWY_FROSTSOIL.get()));

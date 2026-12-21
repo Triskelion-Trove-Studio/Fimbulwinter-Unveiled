@@ -44,6 +44,10 @@ public class CreativeTabsFU {
 
                 output.accept(BlocksFU.SNOWCAPPED_SHRUB);
 
+                output.accept(BlocksFU.JOTUNROCK_COPPER_ORE);
+                output.accept(BlocksFU.JOTUNROCK_IRON_ORE);
+                output.accept(BlocksFU.JOTUNROCK_LAPIS_ORE);
+
                 output.accept(ItemsFU.FROST_SPEAR);
 
                 output.accept(ItemsFU.FROST_GIANT_SPAWN_EGG);
