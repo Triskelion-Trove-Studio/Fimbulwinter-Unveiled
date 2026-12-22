@@ -34,7 +34,7 @@ public class ServerEventsFU {
 
         event.put(EntitiesFU.WOOLY.get(), Monster.createMonsterAttributes()
                 .add(Attributes.MAX_HEALTH, 20.0F)
-                .add(Attributes.MOVEMENT_SPEED, 0.15)
+                .add(Attributes.MOVEMENT_SPEED, 0.3f)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 0.75F)
                 .add(Attributes.STEP_HEIGHT, 1.0F)
                 .build());

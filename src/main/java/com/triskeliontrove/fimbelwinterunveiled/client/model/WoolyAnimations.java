@@ -6,6 +6,8 @@ import net.minecraft.client.animation.Keyframe;
 import net.minecraft.client.animation.KeyframeAnimations;
 
 public class WoolyAnimations {
+public static final AnimationDefinition IDLE = AnimationDefinition.Builder.withLength(0.0F).build();;
+
     public static final AnimationDefinition LOAF = AnimationDefinition.Builder.withLength(0.0F)
             .addAnimation("root", new AnimationChannel(AnimationChannel.Targets.POSITION,
                     new Keyframe(0.0F, KeyframeAnimations.posVec(0.0F, -5.0F, 0.0F), AnimationChannel.Interpolations.LINEAR)
