@@ -22,6 +22,9 @@ public class ItemsFU {
     public static final DeferredItem<SpawnEggItem> FROST_GIANT_SPAWN_EGG = ITEMS.registerItem("frost_giant_spawn_egg", SpawnEggItem::new,
             properties -> properties.spawns(EntitiesFU.FROST_GIANT.get()));
 
+    public static final DeferredItem<SpawnEggItem> WOOLY_SPAWN_EGG = ITEMS.registerItem("wooly_spawn_egg", SpawnEggItem::new,
+            properties -> properties.spawns(EntitiesFU.WOOLY.get()));
+
     public static void register(IEventBus eventBus){
         ITEMS.register(eventBus);
     }

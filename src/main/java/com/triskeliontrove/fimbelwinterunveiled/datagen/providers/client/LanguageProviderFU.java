@@ -49,8 +49,10 @@ public class LanguageProviderFU extends LanguageProvider {
         add(ItemsFU.FROST_SPEAR.get(), "Frost Spear");
 
         add(ItemsFU.FROST_GIANT_SPAWN_EGG.get(), "Frost Giant Spawn Egg");
+        add(ItemsFU.WOOLY_SPAWN_EGG.get(), "Wooly Spawn Egg");
 
         add(EntitiesFU.FROST_GIANT.get(), "Frost Giant");
+        add(EntitiesFU.WOOLY.get(), "Wooly");
 
         add(FimbulwinterUnveiled.id("fimbulwinter_unveiled_tab").toLanguageKey("itemGroup"), "Fimbulwinter Unveiled");
     }

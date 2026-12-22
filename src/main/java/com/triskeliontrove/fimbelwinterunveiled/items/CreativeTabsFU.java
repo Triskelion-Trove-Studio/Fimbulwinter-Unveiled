@@ -51,6 +51,7 @@ public class CreativeTabsFU {
                 output.accept(ItemsFU.FROST_SPEAR);
 
                 output.accept(ItemsFU.FROST_GIANT_SPAWN_EGG);
+                output.accept(ItemsFU.WOOLY_SPAWN_EGG);
             })).build());
 
 
