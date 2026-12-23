@@ -16,8 +16,10 @@ import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.item.equipment.trim.TrimMaterials;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.neoforged.neoforge.client.model.item.TrimmedArmorModel;
 
 import static net.minecraft.client.data.models.BlockModelGenerators.TEXTURED_MODELS;
 
@@ -88,13 +90,16 @@ public class ModelProviderFU extends ModelProvider {
         itemModels.generateFlatItem(ItemsFU.JOTUNITE_SHOVEL.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
         itemModels.generateFlatItem(ItemsFU.JOTUNITE_HOE.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
 
-        itemModels.generateFlatItem(ItemsFU.JOTUNITE_HELMET.get(), ModelTemplates.FLAT_ITEM);
-        itemModels.generateFlatItem(ItemsFU.JOTUNITE_CHESTPLATE.get(), ModelTemplates.FLAT_ITEM);
-        itemModels.generateFlatItem(ItemsFU.JOTUNITE_LEGGINGS.get(), ModelTemplates.FLAT_ITEM);
-        itemModels.generateFlatItem(ItemsFU.JOTUNITE_BOOTS.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.createFlatItemModel(ItemsFU.JOTUNITE_HELMET.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.createFlatItemModel(ItemsFU.JOTUNITE_CHESTPLATE.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.createFlatItemModel(ItemsFU.JOTUNITE_LEGGINGS.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.createFlatItemModel(ItemsFU.JOTUNITE_BOOTS.get(), ModelTemplates.FLAT_ITEM);
+
+        itemModels.generateDynamicTrimmableArmorSet(ItemsFU.JOTUNITE_HELMET.get(), ItemsFU.JOTUNITE_CHESTPLATE.get(), ItemsFU.JOTUNITE_LEGGINGS.get(), ItemsFU.JOTUNITE_BOOTS.get(), new TrimmedArmorModel.PaletteTransform(FimbulwinterUnveiled.id("jotunite"), FimbulwinterUnveiled.id("jotunite_darker")));
 
         itemModels.generateSpear(ItemsFU.FROST_SPEAR.get());
 
         itemModels.generateFlatItem(ItemsFU.FROST_GIANT_SPAWN_EGG.get(), ModelTemplates.FLAT_ITEM);
+
     }
 }

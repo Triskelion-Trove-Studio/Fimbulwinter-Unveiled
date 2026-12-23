@@ -59,13 +59,16 @@ public class ItemTagProviderFU extends ItemTagsProvider {
                 .add(ItemsFU.getRK(ItemsFU.JOTUNITE_HELMET.get()));
 
         tag(ItemTags.CHEST_ARMOR)
-                .add(ItemsFU.getRK(ItemsFU.JOTUNITE_HELMET.get()));
+                .add(ItemsFU.getRK(ItemsFU.JOTUNITE_CHESTPLATE.get()));
 
         tag(ItemTags.LEG_ARMOR)
                 .add(ItemsFU.getRK(ItemsFU.JOTUNITE_LEGGINGS.get()));
 
         tag(ItemTags.FOOT_ARMOR)
                 .add(ItemsFU.getRK(ItemsFU.JOTUNITE_BOOTS.get()));
+
+        tag(ItemTags.TRIM_MATERIALS)
+                .add(ItemsFU.getRK(ItemsFU.JOTUNITE_INGOT.get()));
 
         tag(ItemTagsFU.REPAIRS_JOTUNITE_ARMOR)
                 .add(ItemsFU.getRK(ItemsFU.JOTUNITE_INGOT.get()));

@@ -3,6 +3,7 @@ package com.triskeliontrove.fimbelwinterunveiled.items;
 import com.triskeliontrove.fimbelwinterunveiled.FimbulwinterUnveiled;
 import com.triskeliontrove.fimbelwinterunveiled.entities.EntitiesFU;
 import com.triskeliontrove.fimbelwinterunveiled.items.custom.JotuniteSmithingTemplate;
+import com.triskeliontrove.fimbelwinterunveiled.utils.TrimMaterialsFU;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Item;
@@ -26,7 +27,7 @@ public class ItemsFU {
             properties -> properties);
 
     public static final DeferredItem<Item> JOTUNITE_INGOT = ITEMS.registerItem("jotunite_ingot", Item::new,
-            properties -> properties.trimMaterial(TrimMaterials.NETHERITE));
+            properties -> properties.trimMaterial(TrimMaterialsFU.JOTUNITE));
 
     public static final DeferredItem<JotuniteSmithingTemplate> JOTUNITE_UPGRADE_SMITHING_TEMPLATE = ITEMS.registerItem("jotunite_upgrade_smithing_template", JotuniteSmithingTemplate::new,
             properties -> properties);
