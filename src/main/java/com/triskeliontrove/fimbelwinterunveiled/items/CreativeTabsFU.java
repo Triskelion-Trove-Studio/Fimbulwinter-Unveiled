@@ -64,6 +64,8 @@ public class CreativeTabsFU {
                 output.accept(ItemsFU.JOTUNITE_LEGGINGS);
                 output.accept(ItemsFU.JOTUNITE_BOOTS);
 
+                output.accept(ItemsFU.FROST_GIANT_HEART);
+
                 output.accept(ItemsFU.JOTUNITE_SCRAP);
                 output.accept(ItemsFU.JOTUNITE_INGOT);
                 output.accept(ItemsFU.JOTUNITE_UPGRADE_SMITHING_TEMPLATE);

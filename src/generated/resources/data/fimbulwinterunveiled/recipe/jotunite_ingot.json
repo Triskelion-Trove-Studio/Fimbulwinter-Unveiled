@@ -1,10 +1,17 @@
 {
-  "type": "minecraft:crafting_shapeless",
-  "ingredients": [
-    "fimbulwinterunveiled:jotunite_block"
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "H": "fimbulwinterunveiled:frost_giant_heart",
+    "I": "minecraft:iron_ingot",
+    "S": "fimbulwinterunveiled:jotunite_scrap"
+  },
+  "pattern": [
+    "SSS",
+    "SHI",
+    "III"
   ],
   "result": {
-    "count": 9,
     "id": "fimbulwinterunveiled:jotunite_ingot"
   }
 }

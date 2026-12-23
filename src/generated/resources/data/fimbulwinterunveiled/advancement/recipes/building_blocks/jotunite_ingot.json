@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_jotunite_block": {
+    "has_frost_giant_heart": {
       "conditions": {
         "items": [
           {
-            "items": "fimbulwinterunveiled:jotunite_block"
+            "items": "fimbulwinterunveiled:frost_giant_heart"
           }
         ]
       },
@@ -21,7 +21,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_jotunite_block"
+      "has_frost_giant_heart"
     ]
   ],
   "rewards": {

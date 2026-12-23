@@ -111,6 +111,16 @@ public class RecipeProviderFU extends RecipeProvider {
                 .unlockedBy(getHasName(ItemsFU.JOTUNITE_UPGRADE_SMITHING_TEMPLATE.get()), has(ItemsFU.JOTUNITE_UPGRADE_SMITHING_TEMPLATE.get()))
                 .save(output);
 
+        shaped(RecipeCategory.BUILDING_BLOCKS, ItemsFU.JOTUNITE_INGOT.get(), 1)
+                .define('S', ItemsFU.JOTUNITE_SCRAP.get())
+                .define('I', Items.IRON_INGOT)
+                .define('H', ItemsFU.FROST_GIANT_HEART.get())
+                .pattern("SSS")
+                .pattern("SHI")
+                .pattern("III")
+                .unlockedBy(getHasName(ItemsFU.FROST_GIANT_HEART.get()), has(ItemsFU.FROST_GIANT_HEART.get()))
+                .save(output);
+
         jotuniteSmithing(Items.DIAMOND_SWORD, RecipeCategory.COMBAT, ItemsFU.JOTUNITE_SWORD.get());
         jotuniteSmithing(Items.DIAMOND_SPEAR, RecipeCategory.COMBAT, ItemsFU.JOTUNITE_SPEAR.get());
         jotuniteSmithing(Items.DIAMOND_PICKAXE, RecipeCategory.TOOLS, ItemsFU.JOTUNITE_PICKAXE.get());
@@ -134,7 +144,7 @@ public class RecipeProviderFU extends RecipeProvider {
         shapeless(RecipeCategory.MISC, ItemsFU.JOTUNITE_INGOT.get(), 9)
                 .requires(BlocksFU.JOTUNITE_BLOCK.asItem())
                 .unlockedBy(getHasName(BlocksFU.JOTUNITE_BLOCK.asItem()), has(BlocksFU.JOTUNITE_BLOCK.asItem()))
-                .save(output);
+                .save(output, "jotunite_ingot_from_block");
     }
 
     protected void jotuniteSmithing(Item base, RecipeCategory category, Item result) {
