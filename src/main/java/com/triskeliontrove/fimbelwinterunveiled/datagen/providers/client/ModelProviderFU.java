@@ -101,5 +101,6 @@ public class ModelProviderFU extends ModelProvider {
 
         itemModels.generateFlatItem(ItemsFU.FROST_GIANT_SPAWN_EGG.get(), ModelTemplates.FLAT_ITEM);
 
+        itemModels.generateFlatItem(ItemsFU.WOOLY_SPAWN_EGG.get(), ModelTemplates.FLAT_ITEM);
     }
 }

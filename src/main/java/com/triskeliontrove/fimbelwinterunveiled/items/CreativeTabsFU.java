@@ -67,6 +67,7 @@ public class CreativeTabsFU {
                 output.accept(ItemsFU.JOTUNITE_UPGRADE_SMITHING_TEMPLATE);
 
                 output.accept(ItemsFU.FROST_GIANT_SPAWN_EGG);
+                output.accept(ItemsFU.WOOLY_SPAWN_EGG);
             })).build());
 
 
