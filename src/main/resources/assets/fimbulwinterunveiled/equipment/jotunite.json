@@ -1,0 +1,37 @@
+{
+  "layers": {
+    "horse_body": [
+      {
+        "texture": "fimbulwinterunveiled:jotunite"
+      }
+    ],
+    "humanoid": [
+      {
+        "texture": "fimbulwinterunveiled:jotunite"
+      }
+    ],
+    "humanoid_baby": [
+      {
+        "texture": "fimbulwinterunveiled:jotunite"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "fimbulwinterunveiled:jotunite"
+      }
+    ],
+    "nautilus_body": [
+      {
+        "texture": "fimbulwinterunveiled:jotunite"
+      }
+    ]
+  },
+  "trim_overrides": [
+    {
+      "palette": "fimbulwinterunveiled:trim/jotunite_darker",
+      "when": {
+        "material": "fimbulwinterunveiled:jotunite"
+      }
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "H": "fimbulwinterunveiled:frost_giant_heart",
+    "I": "minecraft:iron_ingot",
+    "S": "fimbulwinterunveiled:jotunite_scrap"
+  },
+  "pattern": [
+    "SSS",
+    "SHI",
+    "III"
+  ],
+  "result": {
+    "id": "fimbulwinterunveiled:jotunite_ingot"
+  }
+}

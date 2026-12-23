@@ -1,11 +1,16 @@
 package com.triskeliontrove.fimbelwinterunveiled.datagen.providers.server;
 
 import com.triskeliontrove.fimbelwinterunveiled.blocks.BlocksFU;
+import com.triskeliontrove.fimbelwinterunveiled.items.ItemsFU;
+import com.triskeliontrove.fimbelwinterunveiled.utils.ItemTagsFU;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.core.registries.MultiRegistryBootstrap;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeProvider;
+import net.minecraft.data.recipes.SmithingTransformRecipeBuilder;
 import net.minecraft.data.worldgen.BootstrapContext;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.CookingBookCategory;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -95,5 +100,59 @@ public class RecipeProviderFU extends RecipeProvider {
         oreBlasting(List.of(BlocksFU.JOTUNROCK_IRON_ORE.get()), RecipeCategory.MISC, CookingBookCategory.MISC, Items.RAW_IRON, 0.7f, 200, "iron_ingot");
         oreSmelting(List.of(BlocksFU.JOTUNROCK_LAPIS_ORE.get()), RecipeCategory.MISC, CookingBookCategory.MISC, Items.RAW_IRON, 0.2f, 200, "lapis_lazuli");
         oreBlasting(List.of(BlocksFU.JOTUNROCK_LAPIS_ORE.get()), RecipeCategory.MISC, CookingBookCategory.MISC, Items.RAW_IRON, 0.2f, 200, "lapis_lazuli");
+
+        shaped(RecipeCategory.BUILDING_BLOCKS, ItemsFU.JOTUNITE_UPGRADE_SMITHING_TEMPLATE.get(), 2)
+                .define('S', ItemsFU.JOTUNITE_SCRAP.get())
+                .define('B', BlocksFU.JOTUNROCK.get())
+                .define('U', ItemsFU.JOTUNITE_UPGRADE_SMITHING_TEMPLATE.get())
+                .pattern("BSB")
+                .pattern("BUB")
+                .pattern("BBB")
+                .unlockedBy(getHasName(ItemsFU.JOTUNITE_UPGRADE_SMITHING_TEMPLATE.get()), has(ItemsFU.JOTUNITE_UPGRADE_SMITHING_TEMPLATE.get()))
+                .save(output);
+
+        shaped(RecipeCategory.BUILDING_BLOCKS, ItemsFU.JOTUNITE_INGOT.get(), 1)
+                .define('S', ItemsFU.JOTUNITE_SCRAP.get())
+                .define('I', Items.IRON_INGOT)
+                .define('H', ItemsFU.FROST_GIANT_HEART.get())
+                .pattern("SSS")
+                .pattern("SHI")
+                .pattern("III")
+                .unlockedBy(getHasName(ItemsFU.FROST_GIANT_HEART.get()), has(ItemsFU.FROST_GIANT_HEART.get()))
+                .save(output);
+
+        jotuniteSmithing(Items.DIAMOND_SWORD, RecipeCategory.COMBAT, ItemsFU.JOTUNITE_SWORD.get());
+        jotuniteSmithing(Items.DIAMOND_SPEAR, RecipeCategory.COMBAT, ItemsFU.JOTUNITE_SPEAR.get());
+        jotuniteSmithing(Items.DIAMOND_PICKAXE, RecipeCategory.TOOLS, ItemsFU.JOTUNITE_PICKAXE.get());
+        jotuniteSmithing(Items.DIAMOND_AXE, RecipeCategory.TOOLS, ItemsFU.JOTUNITE_AXE.get());
+        jotuniteSmithing(Items.DIAMOND_SHOVEL, RecipeCategory.TOOLS, ItemsFU.JOTUNITE_SHOVEL.get());
+        jotuniteSmithing(Items.DIAMOND_HOE, RecipeCategory.TOOLS, ItemsFU.JOTUNITE_HOE.get());
+
+        jotuniteSmithing(Items.DIAMOND_HELMET, RecipeCategory.COMBAT, ItemsFU.JOTUNITE_HELMET.get());
+        jotuniteSmithing(Items.DIAMOND_CHESTPLATE, RecipeCategory.COMBAT, ItemsFU.JOTUNITE_CHESTPLATE.get());
+        jotuniteSmithing(Items.DIAMOND_LEGGINGS, RecipeCategory.COMBAT, ItemsFU.JOTUNITE_LEGGINGS.get());
+        jotuniteSmithing(Items.DIAMOND_BOOTS, RecipeCategory.COMBAT, ItemsFU.JOTUNITE_BOOTS.get());
+
+        shaped(RecipeCategory.BUILDING_BLOCKS, BlocksFU.JOTUNITE_BLOCK.get(), 1)
+                .define('I', ItemsFU.JOTUNITE_INGOT.get())
+                .pattern("III")
+                .pattern("III")
+                .pattern("III")
+                .unlockedBy(getHasName(ItemsFU.JOTUNITE_INGOT.get()), has(ItemsFU.JOTUNITE_INGOT.get()))
+                .save(output);
+
+        shapeless(RecipeCategory.MISC, ItemsFU.JOTUNITE_INGOT.get(), 9)
+                .requires(BlocksFU.JOTUNITE_BLOCK.asItem())
+                .unlockedBy(getHasName(BlocksFU.JOTUNITE_BLOCK.asItem()), has(BlocksFU.JOTUNITE_BLOCK.asItem()))
+                .save(output, "jotunite_ingot_from_block");
+    }
+
+    protected void jotuniteSmithing(Item base, RecipeCategory category, Item result) {
+        SmithingTransformRecipeBuilder.smithing(
+                Ingredient.of(ItemsFU.JOTUNITE_UPGRADE_SMITHING_TEMPLATE.get()),
+                        Ingredient.of(base),
+                        this.tag(ItemTagsFU.JOTUNITE_TOOL_MATERIALS), category, result)
+                .unlocks("has_jotunite_ingot", this.has(ItemTagsFU.JOTUNITE_TOOL_MATERIALS))
+                .save(this.output, getItemName(result) + "_smithing");
     }
 }

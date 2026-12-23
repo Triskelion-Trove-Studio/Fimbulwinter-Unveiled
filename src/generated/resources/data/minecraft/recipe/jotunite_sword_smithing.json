@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smithing_transform",
+  "addition": "#fimbulwinterunveiled:jotunite_tool_materials",
+  "base": "minecraft:diamond_sword",
+  "result": {
+    "id": "fimbulwinterunveiled:jotunite_sword"
+  },
+  "template": "fimbulwinterunveiled:jotunite_upgrade_smithing_template"
+}
