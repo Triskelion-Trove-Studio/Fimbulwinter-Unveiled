@@ -101,6 +101,16 @@ public class RecipeProviderFU extends RecipeProvider {
         oreSmelting(List.of(BlocksFU.JOTUNROCK_LAPIS_ORE.get()), RecipeCategory.MISC, CookingBookCategory.MISC, Items.RAW_IRON, 0.2f, 200, "lapis_lazuli");
         oreBlasting(List.of(BlocksFU.JOTUNROCK_LAPIS_ORE.get()), RecipeCategory.MISC, CookingBookCategory.MISC, Items.RAW_IRON, 0.2f, 200, "lapis_lazuli");
 
+        shaped(RecipeCategory.BUILDING_BLOCKS, ItemsFU.JOTUNITE_UPGRADE_SMITHING_TEMPLATE.get(), 2)
+                .define('S', ItemsFU.JOTUNITE_SCRAP.get())
+                .define('B', BlocksFU.JOTUNROCK.get())
+                .define('U', ItemsFU.JOTUNITE_UPGRADE_SMITHING_TEMPLATE.get())
+                .pattern("BSB")
+                .pattern("BUB")
+                .pattern("BBB")
+                .unlockedBy(getHasName(ItemsFU.JOTUNITE_UPGRADE_SMITHING_TEMPLATE.get()), has(ItemsFU.JOTUNITE_UPGRADE_SMITHING_TEMPLATE.get()))
+                .save(output);
+
         jotuniteSmithing(Items.DIAMOND_SWORD, RecipeCategory.COMBAT, ItemsFU.JOTUNITE_SWORD.get());
         jotuniteSmithing(Items.DIAMOND_SPEAR, RecipeCategory.COMBAT, ItemsFU.JOTUNITE_SPEAR.get());
         jotuniteSmithing(Items.DIAMOND_PICKAXE, RecipeCategory.TOOLS, ItemsFU.JOTUNITE_PICKAXE.get());
