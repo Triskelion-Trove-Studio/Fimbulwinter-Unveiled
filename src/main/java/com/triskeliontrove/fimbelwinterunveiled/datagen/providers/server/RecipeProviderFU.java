@@ -112,6 +112,19 @@ public class RecipeProviderFU extends RecipeProvider {
         jotuniteSmithing(Items.DIAMOND_CHESTPLATE, RecipeCategory.COMBAT, ItemsFU.JOTUNITE_CHESTPLATE.get());
         jotuniteSmithing(Items.DIAMOND_LEGGINGS, RecipeCategory.COMBAT, ItemsFU.JOTUNITE_LEGGINGS.get());
         jotuniteSmithing(Items.DIAMOND_BOOTS, RecipeCategory.COMBAT, ItemsFU.JOTUNITE_BOOTS.get());
+
+        shaped(RecipeCategory.BUILDING_BLOCKS, BlocksFU.JOTUNITE_BLOCK.get(), 1)
+                .define('I', ItemsFU.JOTUNITE_INGOT.get())
+                .pattern("III")
+                .pattern("III")
+                .pattern("III")
+                .unlockedBy(getHasName(ItemsFU.JOTUNITE_INGOT.get()), has(ItemsFU.JOTUNITE_INGOT.get()))
+                .save(output);
+
+        shapeless(RecipeCategory.MISC, ItemsFU.JOTUNITE_INGOT.get(), 9)
+                .requires(BlocksFU.JOTUNITE_BLOCK.asItem())
+                .unlockedBy(getHasName(BlocksFU.JOTUNITE_BLOCK.asItem()), has(BlocksFU.JOTUNITE_BLOCK.asItem()))
+                .save(output);
     }
 
     protected void jotuniteSmithing(Item base, RecipeCategory category, Item result) {

@@ -48,6 +48,8 @@ public class CreativeTabsFU {
                 output.accept(BlocksFU.JOTUNROCK_IRON_ORE);
                 output.accept(BlocksFU.JOTUNROCK_LAPIS_ORE);
 
+                output.accept(BlocksFU.JOTUNITE_BLOCK);
+
                 output.accept(ItemsFU.JOTUNITE_SWORD);
                 output.accept(ItemsFU.JOTUNITE_SPEAR);
                 output.accept(ItemsFU.JOTUNITE_PICKAXE);

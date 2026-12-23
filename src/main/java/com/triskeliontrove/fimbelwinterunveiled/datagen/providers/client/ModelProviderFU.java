@@ -78,6 +78,8 @@ public class ModelProviderFU extends ModelProvider {
         blockModels.createTrivialCube(BlocksFU.JOTUNROCK_IRON_ORE.get());
         blockModels.createTrivialCube(BlocksFU.JOTUNROCK_LAPIS_ORE.get());
 
+        blockModels.createTrivialCube(BlocksFU.JOTUNITE_BLOCK.get());
+
         itemModels.generateFlatItem(ItemsFU.FROST_GIANT_HEART.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ItemsFU.JOTUNITE_SCRAP.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ItemsFU.JOTUNITE_INGOT.get(), ModelTemplates.FLAT_ITEM);

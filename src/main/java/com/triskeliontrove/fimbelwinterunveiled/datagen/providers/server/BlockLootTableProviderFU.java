@@ -51,6 +51,8 @@ public class BlockLootTableProviderFU extends BlockLootSubProvider {
         add(BlocksFU.JOTUNROCK_COPPER_ORE.get(), createCopperOreDrops(BlocksFU.JOTUNROCK_COPPER_ORE.get()));
         add(BlocksFU.JOTUNROCK_IRON_ORE.get(), createOreDrop(BlocksFU.JOTUNROCK_COPPER_ORE.get(), Items.RAW_IRON));
         add(BlocksFU.JOTUNROCK_LAPIS_ORE.get(), createLapisOreDrops(BlocksFU.JOTUNROCK_LAPIS_ORE.get()));
+
+        dropSelf(BlocksFU.JOTUNITE_BLOCK.get());
     }
 
     @Override

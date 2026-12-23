@@ -46,7 +46,11 @@ public class BlockTagProviderFU extends BlockTagsProvider {
 
                 .add(BlocksFU.getRK(BlocksFU.JOTUNROCK_COPPER_ORE.get()))
                 .add(BlocksFU.getRK(BlocksFU.JOTUNROCK_IRON_ORE.get()))
-                .add(BlocksFU.getRK(BlocksFU.JOTUNROCK_LAPIS_ORE.get()));
+                .add(BlocksFU.getRK(BlocksFU.JOTUNROCK_LAPIS_ORE.get()))
+                .add(BlocksFU.getRK(BlocksFU.JOTUNITE_BLOCK.get()));
+
+        tag(BlockTags.NEEDS_IRON_TOOL)
+                .add(BlocksFU.getRK(BlocksFU.JOTUNITE_BLOCK.get()));
 
         tag(BlockTags.COPPER_ORES)
                 .add(BlocksFU.getRK(BlocksFU.JOTUNROCK_COPPER_ORE.get()));

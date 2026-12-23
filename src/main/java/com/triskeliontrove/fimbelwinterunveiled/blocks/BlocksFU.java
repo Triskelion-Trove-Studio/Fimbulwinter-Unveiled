@@ -78,6 +78,9 @@ public class BlocksFU {
     public static final DeferredBlock<DropExperienceBlock> JOTUNROCK_LAPIS_ORE = registerBlock("jotunrock_lapis_ore", properties ->  new DropExperienceBlock(UniformInt.of(2, 5), properties),
             BlockBehaviour.Properties.ofFullCopy(Blocks.LAPIS_ORE).sound(BlockSoundSets.PACKED_ICE));
 
+    public static final DeferredBlock<Block> JOTUNITE_BLOCK = registerBlock("jotunite_block", Block::new,
+            BlockBehaviour.Properties.ofFullCopy(Blocks.NETHERITE_BLOCK));
+
     public static <T extends Block> DeferredBlock<T> registerBlock(String name, Function<BlockBehaviour.Properties, T> function, BlockBehaviour.Properties properties) {
         DeferredBlock<T> toReturn = BLOCKS.registerBlock(name, function, () -> properties);
         registerBlockItem(name, toReturn, new Item.Properties());

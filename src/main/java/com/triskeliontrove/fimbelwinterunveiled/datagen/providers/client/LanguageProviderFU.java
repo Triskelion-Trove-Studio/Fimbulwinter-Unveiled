@@ -46,6 +46,8 @@ public class LanguageProviderFU extends LanguageProvider {
         add(BlocksFU.JOTUNROCK_IRON_ORE.get(), "Jötunrock Iron Ore");
         add(BlocksFU.JOTUNROCK_LAPIS_ORE.get(), "Jötunrock Lapis Ore");
 
+        add(BlocksFU.JOTUNITE_BLOCK.get(), "Jötunite Block");
+
         add(ItemsFU.FROST_GIANT_HEART.get(), "Frost Giant Heart");
         
         add(ItemsFU.JOTUNITE_SCRAP.get(), "Jötunite Scrap");
