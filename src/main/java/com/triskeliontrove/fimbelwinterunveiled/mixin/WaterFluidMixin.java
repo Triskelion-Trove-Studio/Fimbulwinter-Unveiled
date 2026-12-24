@@ -19,7 +19,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(WaterFluid.class)
 public class WaterFluidMixin {
-    
+
     @Inject(at = @At("HEAD"), method = "entityInside", cancellable = true)
     private void applyFreezing(Level level, BlockPos pos, Entity entity, InsideBlockEffectApplier effectApplier, CallbackInfo ci){
         if (level.dimension().equals(ResourceKey.create(Registries.DIMENSION, FimbulwinterUnveiled.id("jotunheim")))){

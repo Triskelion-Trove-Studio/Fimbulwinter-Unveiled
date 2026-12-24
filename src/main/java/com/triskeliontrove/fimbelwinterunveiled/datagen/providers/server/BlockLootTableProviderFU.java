@@ -21,6 +21,8 @@ public class BlockLootTableProviderFU extends BlockLootSubProvider {
 
     @Override
     protected void generate() {
+        dropSelf(BlocksFU.JOTUNHEIM_PORTAL.get());
+
         add(BlocksFU.SNOWY_FROSTSOIL.get(), block -> this.createSingleItemTableWithSilkTouch(block, BlocksFU.FROSTSOIL.get()));
         dropSelf(BlocksFU.FROSTSOIL.get());
 

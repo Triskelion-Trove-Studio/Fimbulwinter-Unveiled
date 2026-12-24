@@ -17,6 +17,8 @@ public class CreativeTabsFU {
             .title(Component.translatable("itemGroup.fimbulwinterunveiled.fimbulwinter_unveiled_tab"))
             .icon(() -> new ItemStack(BlocksFU.SNOWY_FROSTSOIL))
             .displayItems(((parameters, output) -> {
+                output.accept(BlocksFU.JOTUNHEIM_PORTAL);
+
                 output.accept(BlocksFU.SNOWY_FROSTSOIL);
                 output.accept(BlocksFU.FROSTSOIL);
 

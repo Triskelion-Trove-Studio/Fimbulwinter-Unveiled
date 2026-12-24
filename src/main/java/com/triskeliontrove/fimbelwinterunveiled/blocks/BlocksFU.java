@@ -1,6 +1,7 @@
 package com.triskeliontrove.fimbelwinterunveiled.blocks;
 
 import com.triskeliontrove.fimbelwinterunveiled.FimbulwinterUnveiled;
+import com.triskeliontrove.fimbelwinterunveiled.blocks.custom.JotunheimPortalBlock;
 import com.triskeliontrove.fimbelwinterunveiled.items.ItemsFU;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceKey;
@@ -23,6 +24,10 @@ import java.util.function.Function;
 public class BlocksFU {
 
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(FimbulwinterUnveiled.MOD_ID);
+
+    public static final DeferredBlock<JotunheimPortalBlock> JOTUNHEIM_PORTAL = registerBlock("jotunheim_portal", JotunheimPortalBlock::new,
+            BlockBehaviour.Properties.ofFullCopy(Blocks.CHISELED_PACKED_ICE)
+                    .lightLevel((state) -> state.getValue(JotunheimPortalBlock.FILLED) ? 7 : 0));
 
     public static final DeferredBlock<Block> SNOWY_FROSTSOIL = registerBlock("snowy_frostsoil", Block::new,
             BlockBehaviour.Properties.of().mapColor(MapColor.SNOW).strength(0.6F).sound(BlockSoundSets.POWDER_SNOW));

@@ -2,12 +2,14 @@ package com.triskeliontrove.fimbelwinterunveiled.datagen.providers.client;
 
 import com.triskeliontrove.fimbelwinterunveiled.FimbulwinterUnveiled;
 import com.triskeliontrove.fimbelwinterunveiled.blocks.BlocksFU;
+import com.triskeliontrove.fimbelwinterunveiled.blocks.custom.JotunheimPortalBlock;
 import com.triskeliontrove.fimbelwinterunveiled.items.ItemsFU;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.ModelProvider;
 import net.minecraft.client.data.models.MultiVariant;
 import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
+import net.minecraft.client.data.models.blockstates.PropertyDispatch;
 import net.minecraft.client.data.models.model.ModelTemplates;
 import net.minecraft.client.data.models.model.TextureMapping;
 import net.minecraft.client.data.models.model.TextureSlot;
@@ -19,6 +21,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.equipment.trim.TrimMaterials;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.neoforged.neoforge.client.model.item.TrimmedArmorModel;
 
 import static net.minecraft.client.data.models.BlockModelGenerators.TEXTURED_MODELS;
@@ -43,6 +46,12 @@ public class ModelProviderFU extends ModelProvider {
         );
 
         blockModels.blockStateOutput.accept(BlockModelGenerators.createSimpleBlock(BlocksFU.SNOWY_FROSTSOIL.get(), snowyFrostsoilModel));
+
+        TextureMapping texture = TextureMapping.cube(BlocksFU.JOTUNHEIM_PORTAL.get());
+        TextureMapping filledTexture = TextureMapping.cube(TextureMapping.getBlockTexture(BlocksFU.JOTUNHEIM_PORTAL.get(), "_filled"));
+        MultiVariant model = BlockModelGenerators.plainVariant(ModelTemplates.CUBE_ALL.create(BlocksFU.JOTUNHEIM_PORTAL.get(), texture, blockModels.modelOutput));
+        MultiVariant modelFilled = BlockModelGenerators.plainVariant(ModelTemplates.CUBE_ALL.createWithSuffix(BlocksFU.JOTUNHEIM_PORTAL.get(), "_filled", filledTexture, blockModels.modelOutput));
+        blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(BlocksFU.JOTUNHEIM_PORTAL.get()).with(BlockModelGenerators.createBooleanModelDispatch(JotunheimPortalBlock.FILLED, modelFilled, model)));
 
         blockModels.family(BlocksFU.JOTUNROCK.get())
                 .slab(BlocksFU.JOTUNROCK_SLAB.get())
