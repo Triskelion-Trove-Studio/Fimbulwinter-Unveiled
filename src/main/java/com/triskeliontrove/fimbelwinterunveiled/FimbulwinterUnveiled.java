@@ -27,7 +27,6 @@ public class FimbulwinterUnveiled {
     //TODO jotunite ingot/scrap obtaining
     //TODO add portal
     //TODO structures
-    //TODO powder snow need deeper
     //TODO frost giant closed captions if no custom sounds
 
     public static final String MOD_ID = "fimbulwinterunveiled";

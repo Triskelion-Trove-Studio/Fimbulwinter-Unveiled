@@ -11,7 +11,7 @@
           "fimbulwinterunveiled:jotunheim_wastes"
         ]
       },
-      "then_run": "fimbulwinterunveiled:jotunheim/jotunheim_wastes"
+      "then_run": "fimbulwinterunveiled:jotunheim/jotunheim_generic"
     },
     {
       "type": "minecraft:condition",
