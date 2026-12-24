@@ -25,15 +25,6 @@
           ],
           "creature": [
             {
-              "type": "minecraft:rabbit",
-              "count": {
-                "type": "minecraft:uniform",
-                "max_inclusive": 3,
-                "min_inclusive": 2
-              },
-              "weight": 10
-            },
-            {
               "type": "minecraft:polar_bear",
               "count": {
                 "type": "minecraft:uniform",
