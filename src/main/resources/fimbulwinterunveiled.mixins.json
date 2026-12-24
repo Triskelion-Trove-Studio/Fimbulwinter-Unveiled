@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "package": "com.triskeliontrove.fimbelwinterunveiled.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [
+    "WaterFluidMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  }
+}
