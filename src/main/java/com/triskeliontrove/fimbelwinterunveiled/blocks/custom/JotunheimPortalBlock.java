@@ -8,11 +8,9 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.tags.BiomeTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -52,12 +50,14 @@ public class JotunheimPortalBlock extends Block {
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
         if (state.getValue(FILLED) && level.getBiome(pos).is(Tags.Biomes.IS_SNOWY)){
-            if (level instanceof ServerLevel serverLevel){
+            if (level instanceof ServerLevel serverLevel) {
                 ResourceKey<Level> jotunheim = ResourceKey.create(Registries.DIMENSION, FimbulwinterUnveiled.id("jotunheim"));
                 ResourceKey<Level> newDimension = serverLevel.dimension() == jotunheim ? Level.OVERWORLD : jotunheim;
-                updateBlock(state, level, pos, player, false);
-                level.playSound(null, (double)pos.getX() + (double)0.5F, (double)pos.getY() + (double)0.5F, (double)pos.getZ() + (double)0.5F, SoundEvents.ICE_BLOCK_AMBIENT, SoundSource.BLOCKS);
-                player.teleport(new TeleportTransition(serverLevel.getServer().getLevel(newDimension), new Vec3(pos.getX(), pos.getY(), pos.getZ()), Vec3.ZERO, 0, 0, (TeleportTransition.PostTeleportTransition) _ -> {}));
+                if (serverLevel.getServer().getLevel(newDimension) != null) {
+                    updateBlock(state, level, pos, player, false);
+                    level.playSound(null, (double) pos.getX() + (double) 0.5F, (double) pos.getY() + (double) 0.5F, (double) pos.getZ() + (double) 0.5F, SoundEvents.ICE_BLOCK_AMBIENT, SoundSource.BLOCKS);
+                    player.teleport(new TeleportTransition(serverLevel.getServer().getLevel(newDimension), new Vec3(player.getX(), player.getY(), player.getZ()), Vec3.ZERO, player.getYRot(), player.getXRot(), _ -> {}));
+                }
             }
         }
         return super.useWithoutItem(state, level, pos, player, hitResult);
