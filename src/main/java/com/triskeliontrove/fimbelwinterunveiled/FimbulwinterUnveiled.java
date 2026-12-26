@@ -24,7 +24,6 @@ public class FimbulwinterUnveiled {
     //TODO giant spawning at day
     //TODO try to remove lava bottom world
     //TODO jotunite ingot/scrap obtaining -> structures
-    //TODO add portal recipe
     //TODO structures
     //TODO frost giant closed captions if no custom sounds
 

@@ -31,6 +31,16 @@ public class RecipeProviderFU extends RecipeProvider {
 
     @Override
     protected void buildRecipes() {
+        shaped(RecipeCategory.BUILDING_BLOCKS, BlocksFU.JOTUNHEIM_PORTAL.get(), 1)
+                .define('S', Blocks.CHISELED_PACKED_ICE)
+                .define('I', Blocks.IRON_BLOCK)
+                .define('C', Blocks.ICE_CRYSTAL)
+                .pattern("SCS")
+                .pattern("CIC")
+                .pattern("SCS")
+                .unlockedBy(getHasName(Blocks.ICE_CRYSTAL), has(Blocks.ICE_CRYSTAL))
+                .save(output);
+
         slabBuilder(RecipeCategory.BUILDING_BLOCKS, BlocksFU.JOTUNROCK_SLAB.get(), Ingredient.of(BlocksFU.JOTUNROCK.get()))
                 .unlockedBy(getHasName(BlocksFU.JOTUNROCK.get()), has(BlocksFU.JOTUNROCK.get()))
                 .save(this.output);
