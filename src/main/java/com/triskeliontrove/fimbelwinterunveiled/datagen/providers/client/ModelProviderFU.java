@@ -2,6 +2,7 @@ package com.triskeliontrove.fimbelwinterunveiled.datagen.providers.client;
 
 import com.triskeliontrove.fimbelwinterunveiled.FimbulwinterUnveiled;
 import com.triskeliontrove.fimbelwinterunveiled.blocks.BlocksFU;
+import com.triskeliontrove.fimbelwinterunveiled.blocks.custom.JotunheimPortalBlock;
 import com.triskeliontrove.fimbelwinterunveiled.items.ItemsFU;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
@@ -13,15 +14,8 @@ import net.minecraft.client.data.models.model.TextureMapping;
 import net.minecraft.client.data.models.model.TextureSlot;
 import net.minecraft.client.data.models.model.TexturedModel;
 import net.minecraft.client.resources.model.sprite.Material;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
-import net.minecraft.resources.Identifier;
-import net.minecraft.world.item.equipment.trim.TrimMaterials;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.client.model.item.TrimmedArmorModel;
-
-import static net.minecraft.client.data.models.BlockModelGenerators.TEXTURED_MODELS;
 
 public class ModelProviderFU extends ModelProvider {
 
