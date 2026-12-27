@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "filled=false": {
+      "model": "fimbulwinterunveiled:block/jotunheim_portal"
+    },
+    "filled=true": {
+      "model": "fimbulwinterunveiled:block/jotunheim_portal_filled"
+    }
+  }
+}

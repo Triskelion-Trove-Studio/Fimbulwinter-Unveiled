@@ -21,13 +21,9 @@ import org.slf4j.Logger;
 @Mod(FimbulwinterUnveiled.MOD_ID)
 public class FimbulwinterUnveiled {
 
-    //TODO water give freezing effect
-    //TODO giant spawning at day
     //TODO try to remove lava bottom world
-    //TODO jotunite ingot/scrap obtaining
-    //TODO add portal
+    //TODO jotunite ingot/scrap obtaining -> structures
     //TODO structures
-    //TODO powder snow need deeper
     //TODO frost giant closed captions if no custom sounds
 
     public static final String MOD_ID = "fimbulwinterunveiled";

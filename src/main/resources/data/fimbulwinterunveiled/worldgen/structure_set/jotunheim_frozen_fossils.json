@@ -1,0 +1,14 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 24757617,
+    "separation": 1,
+    "spacing": 2
+  },
+  "structures": [
+    {
+      "structure": "fimbulwinterunveiled:jotunheim_frozen_fossil",
+      "weight": 1
+    }
+  ]
+}
