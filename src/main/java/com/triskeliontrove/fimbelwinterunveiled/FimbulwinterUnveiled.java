@@ -21,7 +21,6 @@ import org.slf4j.Logger;
 @Mod(FimbulwinterUnveiled.MOD_ID)
 public class FimbulwinterUnveiled {
 
-    //TODO giant spawning at day
     //TODO try to remove lava bottom world
     //TODO jotunite ingot/scrap obtaining -> structures
     //TODO structures
