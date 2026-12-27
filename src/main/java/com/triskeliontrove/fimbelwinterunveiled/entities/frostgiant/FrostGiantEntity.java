@@ -20,6 +20,7 @@ import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
 import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
 import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
+import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.variant.SpawnContext;
@@ -27,11 +28,12 @@ import net.minecraft.world.entity.variant.VariantUtils;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.gamerules.GameRules;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import org.jspecify.annotations.Nullable;
 
-public class FrostGiantEntity extends Monster {
+public class FrostGiantEntity extends PathfinderMob implements Enemy {
 
     private static final EntityDataAccessor<Holder<FrostGiantVariant>> FROST_GIANT_VARIANT_ID = SynchedEntityData.defineId(FrostGiantEntity.class, EntityDataSerializersFU.FROST_GIANT_VARIANT.get());
 
@@ -39,8 +41,9 @@ public class FrostGiantEntity extends Monster {
     public final AnimationState attackAnimationState = new AnimationState();
     private int idleAnimationTimeout = 0;
 
-    public FrostGiantEntity(EntityType<? extends Monster> type, Level level) {
+    public FrostGiantEntity(EntityType<? extends PathfinderMob> type, Level level) {
         super(type, level);
+        this.xpReward = 10;
     }
 
     @Override
@@ -137,5 +140,13 @@ public class FrostGiantEntity extends Monster {
 
     protected void playStepSound(BlockPos pos, BlockState blockState) {
         this.playSound(SoundEvents.RAVAGER_STEP, 0.15F, 0.7F);
+    }
+
+    public boolean shouldDropExperience() {
+        return true;
+    }
+
+    protected boolean shouldDropLoot(ServerLevel level) {
+        return level.getGameRules().get(GameRules.MOB_DROPS);
     }
 }

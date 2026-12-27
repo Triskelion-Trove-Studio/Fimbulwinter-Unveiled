@@ -15,6 +15,8 @@ public class LanguageProviderFU extends LanguageProvider {
 
     @Override
     protected void addTranslations() {
+        add(BlocksFU.JOTUNHEIM_PORTAL.get(), "Jötunheim Portal");
+
         add(BlocksFU.SNOWY_FROSTSOIL.get(), "Snowy Frostsoil");
         add(BlocksFU.FROSTSOIL.get(), "Frostsoil");
 

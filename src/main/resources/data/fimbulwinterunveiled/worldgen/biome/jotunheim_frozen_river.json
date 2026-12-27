@@ -1,0 +1,94 @@
+{
+  "attributes": {
+    "minecraft:visual/ambient_particles": {
+      "argument": [
+        {
+          "particle": {
+            "type": "fimbulwinterunveiled:jotunheim_snow"
+          },
+          "probability": 0.015
+        }
+      ],
+      "modifier": "append"
+    },
+    "minecraft:gameplay/creature_world_gen_spawn_probability": 0.07,
+    "minecraft:gameplay/natural_mob_spawns": {
+      "argument": {
+        "spawn_costs": {},
+        "spawns_by_category": {
+          "ambient": [
+            {
+              "type": "minecraft:bat",
+              "count": 8,
+              "weight": 10
+            }
+          ],
+          "monster": [
+            {
+              "type": "minecraft:stray",
+              "count": 2,
+              "weight": 20
+            },
+            {
+              "type": "minecraft:frostbite",
+              "count": 2,
+              "weight": 25
+            }
+          ],
+          "underground_water_creature": [
+            {
+              "type": "minecraft:glow_squid",
+              "count": {
+                "type": "minecraft:uniform",
+                "max_inclusive": 6,
+                "min_inclusive": 4
+              },
+              "weight": 10
+            }
+          ]
+        }
+      },
+      "modifier": "overlay"
+    }
+  },
+  "carvers": [
+    "minecraft:cave",
+    "minecraft:cave_extra_underground",
+    "minecraft:canyon"
+  ],
+  "downfall": 0.5,
+  "effects": {
+    "water_color": "#3f76e4"
+  },
+  "features": [
+    [],
+    [],
+    [
+      "minecraft:large_icicle"
+    ],
+    [],
+    [],
+    [],
+    [
+      "fimbulwinterunveiled:jotunrock_ore_copper",
+      "fimbulwinterunveiled:jotunrock_ore_iron",
+      "fimbulwinterunveiled:jotunrock_ore_lapis",
+      "minecraft:disk_sand",
+      "minecraft:disk_clay",
+      "minecraft:disk_gravel"
+    ],
+    [
+      "minecraft:snow_layers",
+      "minecraft:ice_crystals"
+    ],
+    [
+      "minecraft:spring_water"
+    ],
+    [],
+    [
+      "minecraft:freeze_top_layer"
+    ]
+  ],
+  "has_precipitation": true,
+  "temperature": 0.0
+}

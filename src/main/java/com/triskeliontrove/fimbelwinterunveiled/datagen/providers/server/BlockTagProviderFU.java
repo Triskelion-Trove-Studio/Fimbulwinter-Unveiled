@@ -24,6 +24,8 @@ public class BlockTagProviderFU extends BlockTagsProvider {
                 .add(BlocksFU.getRK(BlocksFU.FROSTSOIL.get()));
 
         tag(BlockTags.MINEABLE_WITH_PICKAXE)
+                .add(BlocksFU.getRK(BlocksFU.JOTUNHEIM_PORTAL.get()))
+
                 .add(BlocksFU.getRK(BlocksFU.JOTUNROCK.get()))
                 .add(BlocksFU.getRK(BlocksFU.JOTUNROCK_SLAB.get()))
                 .add(BlocksFU.getRK(BlocksFU.JOTUNROCK_STAIRS.get()))

@@ -45,6 +45,10 @@ public class ServerEventsFU {
         event.register(EntitiesFU.FROST_GIANT.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, ((entityType, serverLevelAccessor, entitySpawnReason, blockPos, randomSource) ->
                         serverLevelAccessor.getBlockState(blockPos.below()).is(BlockTags.SNOW) && serverLevelAccessor.canSeeSky(blockPos)),
                 RegisterSpawnPlacementsEvent.Operation.OR);
+
+        event.register(EntitiesFU.WOOLY.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, ((entityType, serverLevelAccessor, entitySpawnReason, blockPos, randomSource) ->
+                        serverLevelAccessor.getBlockState(blockPos.below()).is(BlockTags.SNOW) && serverLevelAccessor.canSeeSky(blockPos)),
+                RegisterSpawnPlacementsEvent.Operation.OR);
     }
 
     @SubscribeEvent

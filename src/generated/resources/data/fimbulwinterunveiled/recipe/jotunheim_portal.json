@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "C": "minecraft:ice_crystal",
+    "I": "minecraft:iron_block",
+    "S": "minecraft:chiseled_packed_ice"
+  },
+  "pattern": [
+    "SCS",
+    "CIC",
+    "SCS"
+  ],
+  "result": {
+    "id": "fimbulwinterunveiled:jotunheim_portal"
+  }
+}
