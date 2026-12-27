@@ -6,12 +6,11 @@ import com.triskeliontrove.fimbelwinterunveiled.items.custom.JotuniteSmithingTem
 import com.triskeliontrove.fimbelwinterunveiled.utils.TrimMaterialsFU;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.SmithingTemplateItem;
 import net.minecraft.world.item.SpawnEggItem;
 import net.minecraft.world.item.ToolMaterial;
 import net.minecraft.world.item.equipment.ArmorType;
-import net.minecraft.world.item.equipment.trim.TrimMaterials;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -22,6 +21,12 @@ public class ItemsFU {
 
     public static final DeferredItem<Item> FROST_GIANT_HEART = ITEMS.registerItem("frost_giant_heart", Item::new,
             properties -> properties);
+
+    public static final DeferredItem<Item> FROZEN_WOOLY = ITEMS.registerItem("frozen_wooly", Item::new,
+            properties -> properties);
+
+    public static final DeferredItem<Item> COOKED_WOOLY = ITEMS.registerItem("cooked_wooly", Item::new,
+            properties -> properties.food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.7F).build()));
 
     public static final DeferredItem<Item> JOTUNITE_SCRAP = ITEMS.registerItem("jotunite_scrap", Item::new,
             properties -> properties);

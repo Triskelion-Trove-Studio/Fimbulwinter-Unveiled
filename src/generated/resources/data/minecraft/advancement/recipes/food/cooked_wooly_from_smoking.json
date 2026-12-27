@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_frozen_wooly": {
+      "conditions": {
+        "items": [
+          {
+            "items": "fimbulwinterunveiled:frozen_wooly"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "minecraft:cooked_wooly_from_smoking"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_frozen_wooly"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "minecraft:cooked_wooly_from_smoking"
+    ]
+  }
+}

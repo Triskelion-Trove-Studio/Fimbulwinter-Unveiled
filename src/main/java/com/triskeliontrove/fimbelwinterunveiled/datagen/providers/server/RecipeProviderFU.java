@@ -7,14 +7,12 @@ import net.minecraft.advancements.Advancement;
 import net.minecraft.core.registries.MultiRegistryBootstrap;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeProvider;
+import net.minecraft.data.recipes.SimpleCookingRecipeBuilder;
 import net.minecraft.data.recipes.SmithingTransformRecipeBuilder;
 import net.minecraft.data.worldgen.BootstrapContext;
-import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.crafting.CookingBookCategory;
-import net.minecraft.world.item.crafting.Ingredient;
-import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.world.item.crafting.*;
 import net.minecraft.world.level.block.Blocks;
 
 import java.util.List;
@@ -155,6 +153,12 @@ public class RecipeProviderFU extends RecipeProvider {
                 .requires(BlocksFU.JOTUNITE_BLOCK.asItem())
                 .unlockedBy(getHasName(BlocksFU.JOTUNITE_BLOCK.asItem()), has(BlocksFU.JOTUNITE_BLOCK.asItem()))
                 .save(output, "jotunite_ingot_from_block");
+
+        SimpleCookingRecipeBuilder.smelting(Ingredient.of(ItemsFU.FROZEN_WOOLY.get()), RecipeCategory.FOOD, CookingBookCategory.FOOD, ItemsFU.COOKED_WOOLY.get(), 0.45F, 600)
+                .unlockedBy("has_frozen_wooly", this.has(ItemsFU.FROZEN_WOOLY.get()))
+                .save(this.output);
+        this.simpleCookingRecipe("smoking", SmokingRecipe::new, 500, ItemsFU.FROZEN_WOOLY, ItemsFU.COOKED_WOOLY, 0.55F);
+        this.simpleCookingRecipe("campfire_cooking", CampfireCookingRecipe::new, 1000, ItemsFU.FROZEN_WOOLY, ItemsFU.COOKED_WOOLY, 0.45F);
     }
 
     protected void jotuniteSmithing(Item base, RecipeCategory category, Item result) {

@@ -9,22 +9,13 @@ import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.ModelProvider;
 import net.minecraft.client.data.models.MultiVariant;
 import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
-import net.minecraft.client.data.models.blockstates.PropertyDispatch;
 import net.minecraft.client.data.models.model.ModelTemplates;
 import net.minecraft.client.data.models.model.TextureMapping;
 import net.minecraft.client.data.models.model.TextureSlot;
 import net.minecraft.client.data.models.model.TexturedModel;
 import net.minecraft.client.resources.model.sprite.Material;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
-import net.minecraft.resources.Identifier;
-import net.minecraft.world.item.equipment.trim.TrimMaterials;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.neoforged.neoforge.client.model.item.TrimmedArmorModel;
-
-import static net.minecraft.client.data.models.BlockModelGenerators.TEXTURED_MODELS;
 
 public class ModelProviderFU extends ModelProvider {
 
@@ -90,6 +81,9 @@ public class ModelProviderFU extends ModelProvider {
         blockModels.createTrivialCube(BlocksFU.JOTUNITE_BLOCK.get());
 
         itemModels.generateFlatItem(ItemsFU.FROST_GIANT_HEART.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ItemsFU.FROZEN_WOOLY.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ItemsFU.COOKED_WOOLY.get(), ModelTemplates.FLAT_ITEM);
+
         itemModels.generateFlatItem(ItemsFU.JOTUNITE_SCRAP.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ItemsFU.JOTUNITE_INGOT.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ItemsFU.JOTUNITE_UPGRADE_SMITHING_TEMPLATE.get(), ModelTemplates.FLAT_ITEM);

@@ -51,7 +51,10 @@ public class LanguageProviderFU extends LanguageProvider {
         add(BlocksFU.JOTUNITE_BLOCK.get(), "Jötunite Block");
 
         add(ItemsFU.FROST_GIANT_HEART.get(), "Frost Giant Heart");
-        
+
+        add(ItemsFU.FROZEN_WOOLY.get(), "Frozen Wooly");
+        add(ItemsFU.COOKED_WOOLY.get(), "Cooked Wooly");
+
         add(ItemsFU.JOTUNITE_SCRAP.get(), "Jötunite Scrap");
         add(ItemsFU.JOTUNITE_INGOT.get(), "Jötunite Ingot");
         add(ItemsFU.JOTUNITE_UPGRADE_SMITHING_TEMPLATE.get(), "Jötunite Upgrade Smithing Template");
