@@ -1,30 +1,49 @@
 package com.triskeliontrove.fimbelwinterunveiled.entities.wooly;
 
+import com.google.common.collect.UnmodifiableIterator;
 import com.triskeliontrove.fimbelwinterunveiled.blocks.BlocksFU;
 import com.triskeliontrove.fimbelwinterunveiled.entities.EntitiesFU;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.tags.BlockSoundSetTags;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
 import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
 import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.animal.cow.CowSoundVariant;
 import net.minecraft.world.entity.animal.cow.CowSoundVariants;
+import net.minecraft.world.entity.player.Input;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.vehicle.DismountHelper;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec2;
+import net.minecraft.world.phys.Vec3;
+import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
+
+import java.util.Optional;
 
 public class Wooly extends Animal {
     public final AnimationState idleAnimationState = new AnimationState();
     public final AnimationState loafAnimationState = new AnimationState();
+
+    protected int hoofSoundCounter;
+    protected boolean canGallop = true;
 
     private static final EntityDimensions BABY_DIMENSIONS;
 
@@ -64,7 +83,30 @@ public class Wooly extends Animal {
     }
 
     protected void playStepSound(BlockPos pos, BlockState blockState) {
-        this.getSoundSet().stepSound().ifPresent((s) -> this.playSound(s, 0.15F, 1.0F));
+        if (!blockState.liquid()) {
+            BlockPos abovePos = pos.above();
+            BlockState aboveState = this.level().getBlockState(abovePos);
+            BlockState stepSoundBlockState = aboveState.is(Blocks.SNOW) ? aboveState : blockState;
+            BlockPos stepSoundPos = aboveState.is(Blocks.SNOW) ? abovePos : pos;
+            Optional<Holder<BlockSoundSet>> blockSoundSetHolder = stepSoundBlockState.getSoundsAsHolder(this.level(), stepSoundPos, this);
+            BlockSoundSet blockSoundSet = blockSoundSetHolder.map(Holder::value).orElse(BlockSoundSet.EMPTY);
+            this.getSoundSet().stepSound().ifPresent((s) -> this.playSound(s, 0.15F, 1.0F));
+            if (this.isVehicle() && this.canGallop) {
+                ++this.hoofSoundCounter;
+                if (this.hoofSoundCounter > 5 && this.hoofSoundCounter % 3 == 0) {
+                    this.playHoofSound(blockSoundSet);
+                } else if (this.hoofSoundCounter <= 5) {
+                    this.playSound(SoundEvents.HORSE_STEP_WOOD, blockSoundSet.volume() * 0.15F, blockSoundSet.pitch());
+                }
+            } else if (blockSoundSetHolder.isPresent() && ((Holder)blockSoundSetHolder.get()).is(BlockSoundSetTags.SOUNDS_WOODEN)) {
+                this.playSound(SoundEvents.HORSE_STEP_WOOD, blockSoundSet.volume() * 0.15F, blockSoundSet.pitch());
+            } else {
+                this.playSound(this.isBaby() ? SoundEvents.HORSE_STEP_BABY : SoundEvents.HORSE_STEP, blockSoundSet.volume() * 0.15F, blockSoundSet.pitch());
+            }
+        }
+    }
+    protected void playHoofSound(BlockSoundSet blockSoundSet) {
+        this.playSound(SoundEvents.HORSE_GALLOP, blockSoundSet.volume() * 0.15F, blockSoundSet.pitch());
     }
 
     protected float getSoundVolume() {
@@ -83,6 +125,41 @@ public class Wooly extends Animal {
         if (this.level().isClientSide()) {
             this.setupAnimationStates();
         }
+    }
+
+
+    protected void tickRidden(Player controller, Vec3 riddenInput) {
+        super.tickRidden(controller, riddenInput);
+        Vec2 rotation = this.getRiddenRotation(controller);
+        this.setRot(rotation.y, rotation.x);
+        this.yRotO = this.yBodyRot = this.yHeadRot = this.getYRot();
+        if (this.isLocalInstanceAuthoritative()) {
+            if (riddenInput.z <= (double)0.0F) {
+                this.hoofSoundCounter = 0;
+            }
+        } else if (controller instanceof ServerPlayer) {
+            ServerPlayer serverPlayer = (ServerPlayer)controller;
+            Input input = serverPlayer.getLastClientInput();
+            if (!input.forward() || input.backward()) {
+                this.hoofSoundCounter = 0;
+            }
+        }
+
+    }
+
+
+    protected @NonNull Vec3 getRiddenInput(Player controller, Vec3 selfInput) {
+        float sideways = controller.xxa * 0.5F;
+        float forward = controller.zza;
+        if (forward <= 0.0F) {
+            forward *= 0.25F;
+        }
+
+        return new Vec3((double)sideways, (double)0.0F, (double)forward);
+    }
+
+    protected Vec2 getRiddenRotation(LivingEntity controller) {
+        return new Vec2(controller.getXRot() * 0.5F, controller.getYRot());
     }
 
     private void setupAnimationStates() {
@@ -105,6 +182,96 @@ public class Wooly extends Animal {
     public boolean canHealNaturally() {
         return true;
     }
+
+    public InteractionResult mobInteract(Player player, InteractionHand hand) {
+        if (!this.isVehicle() && !this.isBaby()) {
+                if(!hasControllingPassenger()){
+                    this.doPlayerRide(player);
+                    return InteractionResult.SUCCESS;
+                }
+        }
+        return super.mobInteract(player, hand);
+    }
+
+    protected void doPlayerRide(Player player) {
+        if (!this.level().isClientSide()) {
+            player.setYRot(this.getYRot());
+            player.setXRot(this.getXRot());
+            player.startRiding(this);
+        }
+    }
+
+    protected void positionRider(Entity passenger, Entity.MoveFunction moveFunction) {
+        super.positionRider(passenger, moveFunction);
+        if (passenger instanceof LivingEntity livingEntity) {
+            livingEntity.yBodyRot = this.yBodyRot;
+        }
+    }
+
+    protected float getRiddenSpeed(Player controller) {
+        return (float)this.getAttributeValue(Attributes.MOVEMENT_SPEED);
+    }
+
+    public @Nullable LivingEntity getControllingPassenger() {
+        LivingEntity controllingPassenger = null;
+        Entity firstPassenger = this.getFirstPassenger();
+        if (firstPassenger instanceof Player passenger) {
+            controllingPassenger = passenger;
+            return controllingPassenger;
+        }
+        controllingPassenger = super.getControllingPassenger();
+        return controllingPassenger;
+    }
+
+    private @Nullable Vec3 getDismountLocationInDirection(Vec3 direction, LivingEntity passenger) {
+        double targetX = this.getX() + direction.x;
+        double targetY = this.getBoundingBox().minY;
+        double targetZ = this.getZ() + direction.z;
+        BlockPos.MutableBlockPos targetBlockPos = new BlockPos.MutableBlockPos();
+        UnmodifiableIterator<Pose> var10 = passenger.getDismountPoses().iterator();
+
+        while(var10.hasNext()) {
+            Pose dismountPose = (Pose)var10.next();
+            targetBlockPos.set(targetX, targetY, targetZ);
+            double dismountJumpLimit = this.getBoundingBox().maxY + (double)0.75F;
+
+            while(true) {
+                double blockFloorHeight = this.level().getBlockFloorHeight(targetBlockPos);
+                if ((double)targetBlockPos.getY() + blockFloorHeight > dismountJumpLimit) {
+                    break;
+                }
+
+                if (DismountHelper.isBlockFloorValid(blockFloorHeight)) {
+                    AABB poseCollisionBox = passenger.getLocalBoundsForPose(dismountPose);
+                    Vec3 location = new Vec3(targetX, (double)targetBlockPos.getY() + blockFloorHeight, targetZ);
+                    if (DismountHelper.canDismountTo(this.level(), passenger, poseCollisionBox.move(location))) {
+                        passenger.setPose(dismountPose);
+                        return location;
+                    }
+                }
+
+                targetBlockPos.move(Direction.UP);
+                if (!((double)targetBlockPos.getY() < dismountJumpLimit)) {
+                    break;
+                }
+            }
+        }
+
+        return null;
+    }
+
+    public @NonNull Vec3 getDismountLocationForPassenger(LivingEntity passenger) {
+        Vec3 mainHandDirection = getCollisionHorizontalEscapeVector((double)this.getBbWidth(), (double)passenger.getBbWidth(), this.getYRot() + (passenger.getMainArm() == HumanoidArm.RIGHT ? 90.0F : -90.0F));
+        Vec3 mainHandLocation = this.getDismountLocationInDirection(mainHandDirection, passenger);
+        if (mainHandLocation != null) {
+            return mainHandLocation;
+        } else {
+            Vec3 offHandDirection = getCollisionHorizontalEscapeVector((double)this.getBbWidth(), (double)passenger.getBbWidth(), this.getYRot() + (passenger.getMainArm() == HumanoidArm.LEFT ? 90.0F : -90.0F));
+            Vec3 offHandLocation = this.getDismountLocationInDirection(offHandDirection, passenger);
+            return offHandLocation != null ? offHandLocation : this.position();
+        }
+    }
+
 
     static {
         BABY_DIMENSIONS = EntityDimensions.scalable(0.85F, 1.15F).withEyeHeight(0.69F).withAttachments(EntityAttachments.builder().attach(EntityAttachment.PASSENGER, 0.0F, 0.75F, 0.0F));
