@@ -3,6 +3,7 @@ package com.triskeliontrove.fimbelwinterunveiled.entities.wooly;
 import com.google.common.collect.UnmodifiableIterator;
 import com.triskeliontrove.fimbelwinterunveiled.blocks.BlocksFU;
 import com.triskeliontrove.fimbelwinterunveiled.entities.EntitiesFU;
+import com.triskeliontrove.fimbelwinterunveiled.entities.frostgiant.FrostGiantEntity;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -13,15 +14,14 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.BlockSoundSetTags;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.ai.goal.FloatGoal;
-import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
-import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
+import net.minecraft.world.entity.ai.goal.*;
 import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.animal.cow.CowSoundVariant;
 import net.minecraft.world.entity.animal.cow.CowSoundVariants;
@@ -74,9 +74,12 @@ public class Wooly extends Animal implements PlayerRideableJumping {
     protected void registerGoals() {
         super.registerGoals();
         this.goalSelector.addGoal(0, new FloatGoal(this));
-        this.goalSelector.addGoal(5, new WaterAvoidingRandomStrollGoal(this, 0.4));
+        this.goalSelector.addGoal(1, new PanicGoal(this, (double)2.0F));
+        this.goalSelector.addGoal(2, new BreedGoal(this, (double)1.0F));
+        this.goalSelector.addGoal(4, new FollowParentGoal(this, (double)1.25F));
+        this.goalSelector.addGoal(5, new WaterAvoidingRandomStrollGoal(this, (double)1.0F));
         this.goalSelector.addGoal(6, new LookAtPlayerGoal(this, Player.class, 6.0F));
-        this.goalSelector.addGoal(10, new LookAtPlayerGoal(this, Mob.class, 8.0F));
+        this.goalSelector.addGoal(7, new RandomLookAroundGoal(this));
     }
 
     protected @Nullable SoundEvent getAmbientSound() {
@@ -214,7 +217,7 @@ public class Wooly extends Animal implements PlayerRideableJumping {
     }
 
     public InteractionResult mobInteract(Player player, InteractionHand hand) {
-        if (!this.isVehicle() && !this.isBaby()) {
+        if (!this.isVehicle() && !this.isBaby() && !isFood(player.getActiveItem())) {
                 if(!hasControllingPassenger()){
                     this.doPlayerRide(player);
                     return InteractionResult.SUCCESS;
@@ -240,7 +243,7 @@ public class Wooly extends Animal implements PlayerRideableJumping {
 
     protected float getRiddenSpeed(Player controller) {
         System.out.println(Minecraft.getInstance().options.keySprint.isDown());
-        this.multiplier = Minecraft.getInstance().options.keySprint.isDown() ? 1.3f : 1.0f;
+        this.multiplier = Minecraft.getInstance().options.keySprint.isDown() ? 1.5f : 1.0f;
         return (float)this.getAttributeValue(Attributes.MOVEMENT_SPEED) * multiplier;
     }
 
