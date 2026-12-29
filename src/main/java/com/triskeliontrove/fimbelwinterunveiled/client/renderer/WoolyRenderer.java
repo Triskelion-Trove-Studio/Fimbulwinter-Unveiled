@@ -27,6 +27,12 @@ public class WoolyRenderer extends AgeableMobRenderer<Wooly, WoolyRenderState, W
     }
 
     @Override
+    protected void finalizeRenderState(Wooly entity, WoolyRenderState state) {
+        state.shouldRun = entity.isRunning();
+        super.finalizeRenderState(entity, state);
+    }
+
+    @Override
     public Identifier getTextureLocation(WoolyRenderState state) {
         return state.isBaby ? WOOLY_BABY_LOCATION : WOOLY_LOCATION;
     }

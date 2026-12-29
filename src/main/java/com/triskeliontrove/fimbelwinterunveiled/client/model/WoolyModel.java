@@ -9,26 +9,31 @@ public abstract class WoolyModel extends EntityModel<WoolyRenderState> {
     protected final ModelPart head;
 
     private final KeyframeAnimation walkAnimation;
+    private final KeyframeAnimation runAnimation;
     private final KeyframeAnimation idleAnimation;
-    private final KeyframeAnimation loafAnimation;
+    private final KeyframeAnimation slideAnimation;
 
     public WoolyModel(ModelPart root) {
         super(root);
-        ModelPart body = root.getChild("root").getChild("body");
+        ModelPart body = root.getChild("root").getChild("core");
         this.head = body.getChild("head");
         this.walkAnimation = WoolyAnimations.WALK.bake(root);
+        this.runAnimation = WoolyAnimations.RUN.bake(root);
         this.idleAnimation = WoolyAnimations.IDLE.bake(root);
-        this.loafAnimation = WoolyAnimations.LOAF.bake(root);
+        this.slideAnimation = WoolyAnimations.SLIDE.bake(root);
     }
 
     public void setupAnim(WoolyRenderState state) {
         super.setupAnim(state);
         this.applyHeadRotation(state.yRot, state.xRot);
 
+        if(state.shouldRun)
+            this.runAnimation.applyWalk(state.walkAnimationPos, state.walkAnimationSpeed, state.isBaby ? 2f : 3F, 2.5F);
+        else
+            this.walkAnimation.applyWalk(state.walkAnimationPos, state.walkAnimationSpeed, state.isBaby ? 2f : 3F, 2.5F);
 
-        this.walkAnimation.applyWalk(state.walkAnimationPos, state.walkAnimationSpeed, state.isBaby ? 7.0f : 10.0F, 1.0F);
         this.idleAnimation.apply(state.idleAnimationState, state.ageInTicks);
-        this.loafAnimation.apply(state.loafAnimationState, state.ageInTicks);
+        this.slideAnimation.apply(state.slideAnimationState, state.ageInTicks);
     }
 
     private void applyHeadRotation( float yRot, float xRot) {
