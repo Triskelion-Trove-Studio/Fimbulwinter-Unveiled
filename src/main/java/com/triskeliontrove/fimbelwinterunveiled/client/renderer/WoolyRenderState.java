@@ -5,12 +5,14 @@ import net.minecraft.world.entity.AnimationState;
 
 public class WoolyRenderState extends LivingEntityRenderState {
     public final AnimationState idleAnimationState;
-    public final AnimationState slidingAnimationState;
-    public final AnimationState loafAnimationState;
+    public final AnimationState slideAnimationState;
+
+    public boolean shouldRun;
 
     public WoolyRenderState() {
         this.idleAnimationState = new AnimationState();
-        this.slidingAnimationState = new AnimationState();
-        this.loafAnimationState = new AnimationState();
+        this.slideAnimationState = new AnimationState();
+
+        this.shouldRun = false;
     }
 }

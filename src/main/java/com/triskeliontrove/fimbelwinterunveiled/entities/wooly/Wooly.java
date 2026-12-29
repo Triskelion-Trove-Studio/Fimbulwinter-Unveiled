@@ -3,6 +3,7 @@ package com.triskeliontrove.fimbelwinterunveiled.entities.wooly;
 import com.google.common.collect.UnmodifiableIterator;
 import com.triskeliontrove.fimbelwinterunveiled.blocks.BlocksFU;
 import com.triskeliontrove.fimbelwinterunveiled.entities.EntitiesFU;
+import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
@@ -11,6 +12,8 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.BlockSoundSetTags;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
@@ -33,17 +36,23 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec2;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.common.CommonHooks;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import java.util.Optional;
 
-public class Wooly extends Animal {
+public class Wooly extends Animal implements PlayerRideableJumping {
     public final AnimationState idleAnimationState = new AnimationState();
-    public final AnimationState loafAnimationState = new AnimationState();
 
     protected int hoofSoundCounter;
     protected boolean canGallop = true;
+
+    protected float playerJumpPendingScale;
+    protected boolean allowStandSliding;
+
+    protected float multiplier = 1.0f;
+
 
     private static final EntityDimensions BABY_DIMENSIONS;
 
@@ -127,7 +136,6 @@ public class Wooly extends Animal {
         }
     }
 
-
     protected void tickRidden(Player controller, Vec3 riddenInput) {
         super.tickRidden(controller, riddenInput);
         Vec2 rotation = this.getRiddenRotation(controller);
@@ -136,6 +144,14 @@ public class Wooly extends Animal {
         if (this.isLocalInstanceAuthoritative()) {
             if (riddenInput.z <= (double)0.0F) {
                 this.hoofSoundCounter = 0;
+            }
+
+            if (this.onGround()) {
+                if (this.playerJumpPendingScale > 0.0F && !this.isJumping()) {
+                    this.executeRidersJump(this.playerJumpPendingScale, riddenInput);
+                }
+
+                this.playerJumpPendingScale = 0.0F;
             }
         } else if (controller instanceof ServerPlayer) {
             ServerPlayer serverPlayer = (ServerPlayer)controller;
@@ -147,9 +163,23 @@ public class Wooly extends Animal {
 
     }
 
+    protected void executeRidersJump(float amount, Vec3 input) {
+        double impulse = (double)this.getJumpPower(amount);
+        Vec3 movement = this.getDeltaMovement();
+        this.setDeltaMovement(movement.x, impulse, movement.z);
+        this.needsSync = true;
+        CommonHooks.onLivingJump(this);
+        if (input.z > (double)0.0F) {
+            float sin = Mth.sin((double)(this.getYRot() * ((float)Math.PI / 180F)));
+            float cos = Mth.cos((double)(this.getYRot() * ((float)Math.PI / 180F)));
+            this.addDeltaMovement((double)(-0.4F * sin * amount), (double)0.0F, (double)(0.4F * cos * amount));
+        }
+
+    }
+
 
     protected @NonNull Vec3 getRiddenInput(Player controller, Vec3 selfInput) {
-        float sideways = controller.xxa * 0.5F;
+      float sideways = controller.xxa * 0.5F;
         float forward = controller.zza;
         if (forward <= 0.0F) {
             forward *= 0.25F;
@@ -163,10 +193,10 @@ public class Wooly extends Animal {
     }
 
     private void setupAnimationStates() {
-        if(this.getBlockStateOn().is(Blocks.ICE))
-            this.loafAnimationState.start(0);
-        else
-            this.loafAnimationState.stop();
+        if(getSpeed() == 0 && !this.idleAnimationState.isStarted())
+            this.idleAnimationState.start(0);
+        else if(getSpeed() != 0)
+                this.idleAnimationState.stop();
     }
 
     public EntityDimensions getDefaultDimensions(Pose pose) {
@@ -209,7 +239,9 @@ public class Wooly extends Animal {
     }
 
     protected float getRiddenSpeed(Player controller) {
-        return (float)this.getAttributeValue(Attributes.MOVEMENT_SPEED);
+        System.out.println(Minecraft.getInstance().options.keySprint.isDown());
+        this.multiplier = Minecraft.getInstance().options.keySprint.isDown() ? 1.3f : 1.0f;
+        return (float)this.getAttributeValue(Attributes.MOVEMENT_SPEED) * multiplier;
     }
 
     public @Nullable LivingEntity getControllingPassenger() {
@@ -272,8 +304,42 @@ public class Wooly extends Animal {
         }
     }
 
+    public void onPlayerJump(int jumpAmount) {
+        if(canJump())
+        {
+            if (jumpAmount < 0) {
+                jumpAmount = 0;
+            } else {
+                this.allowStandSliding = true;
+            }
+
+            this.playerJumpPendingScale = this.getPlayerJumpPendingScale(jumpAmount);
+        }
+    }
+
+    public boolean canJump() {
+        return getBlockStateOn().is(BlockTags.ICE);
+    }
+
+    public void handleStartJump(int jumpScale) {
+        this.allowStandSliding = true;
+        this.playJumpSound();
+    }
+
+    public void handleStopJump() {
+    }
+
+
+    protected void playJumpSound() {
+        this.playSound(SoundEvents.HORSE_JUMP, 0.4F, 1.0F);
+    }
+
 
     static {
         BABY_DIMENSIONS = EntityDimensions.scalable(0.85F, 1.15F).withEyeHeight(0.69F).withAttachments(EntityAttachments.builder().attach(EntityAttachment.PASSENGER, 0.0F, 0.75F, 0.0F));
+    }
+
+    public boolean isRunning() {
+        return this.getSpeed() > (float)this.getAttributeValue(Attributes.MOVEMENT_SPEED);
     }
 }
