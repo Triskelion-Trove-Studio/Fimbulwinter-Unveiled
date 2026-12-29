@@ -22,7 +22,6 @@ import org.slf4j.Logger;
 public class FimbulwinterUnveiled {
 
     //TODO try to remove lava bottom world
-    //TODO adjust frost giant spawning for structures
     //TODO jotunite stuff stats -> higher durability + snow walking
     //TODO frost giant closed captions if no custom sounds
     //TODO frost giant able to hold items

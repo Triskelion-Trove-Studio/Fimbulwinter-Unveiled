@@ -6,6 +6,7 @@ import com.triskeliontrove.fimbelwinterunveiled.entities.frostgiant.FrostGiantEn
 import com.triskeliontrove.fimbelwinterunveiled.registries.DynamicRegistriesFU;
 import com.triskeliontrove.fimbelwinterunveiled.registries.FrostGiantVariant;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.SpawnPlacementTypes;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -43,8 +44,13 @@ public class ServerEventsFU {
     @SubscribeEvent
     public static void registerSpawnPlacements(RegisterSpawnPlacementsEvent event) {
         event.register(EntitiesFU.FROST_GIANT.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, ((entityType, serverLevelAccessor, entitySpawnReason, blockPos, randomSource) ->
-                        serverLevelAccessor.getBlockState(blockPos.below()).is(BlockTags.SNOW) && serverLevelAccessor.canSeeSky(blockPos)),
-                RegisterSpawnPlacementsEvent.Operation.OR);
+        {
+            if (entitySpawnReason.equals(EntitySpawnReason.NATURAL) || (entitySpawnReason.equals(EntitySpawnReason.CHUNK_GENERATION))){
+                return serverLevelAccessor.getBlockState(blockPos.below()).is(BlockTags.SNOW) && serverLevelAccessor.canSeeSky(blockPos);
+            } else {
+                return true;
+            }
+        }), RegisterSpawnPlacementsEvent.Operation.OR);
 
         event.register(EntitiesFU.WOOLY.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, ((entityType, serverLevelAccessor, entitySpawnReason, blockPos, randomSource) ->
                         serverLevelAccessor.getBlockState(blockPos.below()).is(BlockTags.SNOW) && serverLevelAccessor.canSeeSky(blockPos)),
