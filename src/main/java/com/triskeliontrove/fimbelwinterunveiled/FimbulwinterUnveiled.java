@@ -22,7 +22,6 @@ import org.slf4j.Logger;
 public class FimbulwinterUnveiled {
 
     //TODO try to remove lava bottom world
-    //TODO structure loot tables
     //TODO adjust frost giant spawning for structures
     //TODO jotunite stuff stats -> higher durability + snow walking
     //TODO frost giant closed captions if no custom sounds
@@ -32,6 +31,7 @@ public class FimbulwinterUnveiled {
     //TODO wooly portal tp
     //TODO portal polish
     //TODO add big frost sword
+    //TODO improve loot tables + structure placement
 
     public static final String MOD_ID = "fimbulwinterunveiled";
     public static final Logger LOGGER = LogUtils.getLogger();
