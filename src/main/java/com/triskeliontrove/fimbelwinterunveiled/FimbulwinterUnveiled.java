@@ -27,7 +27,6 @@ public class FimbulwinterUnveiled {
     //TODO frost giant able to hold items
     //TODO snowy stairs and walls custom model uvs
     //TODO improve tree shapes
-    //TODO wooly portal tp
     //TODO portal polish
     //TODO add big frost sword
     //TODO improve loot tables + structure placement
