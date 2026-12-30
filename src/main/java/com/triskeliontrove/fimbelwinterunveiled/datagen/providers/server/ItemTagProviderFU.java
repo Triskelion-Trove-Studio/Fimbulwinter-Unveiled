@@ -75,5 +75,11 @@ public class ItemTagProviderFU extends ItemTagsProvider {
 
         tag(ItemTagsFU.JOTUNITE_TOOL_MATERIALS)
                 .add(ItemsFU.getRK(ItemsFU.JOTUNITE_INGOT.get()));
+
+        tag(ItemTags.FREEZE_IMMUNE_WEARABLES)
+                .add(ItemsFU.getRK(ItemsFU.JOTUNITE_HELMET.get()))
+                .add(ItemsFU.getRK(ItemsFU.JOTUNITE_CHESTPLATE.get()))
+                .add(ItemsFU.getRK(ItemsFU.JOTUNITE_LEGGINGS.get()))
+                .add(ItemsFU.getRK(ItemsFU.JOTUNITE_BOOTS.get()));
     }
 }

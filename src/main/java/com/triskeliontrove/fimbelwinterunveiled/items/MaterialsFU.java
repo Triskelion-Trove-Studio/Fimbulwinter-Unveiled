@@ -19,9 +19,9 @@ public interface MaterialsFU {
 
     ResourceKey<EquipmentAsset> JOTUNITE_EQUIPMENT_ASSET_KEY = ResourceKey.create(ResourceKey.createRegistryKey(Identifier.withDefaultNamespace("equipment_asset")), FimbulwinterUnveiled.id("jotunite"));
 
-    ArmorMaterial JOTUNITE_ARMOR_MATERIAL = new ArmorMaterial(37, makeDefense(3, 6, 8, 3, 19), 15, SoundEvents.ARMOR_EQUIP_NETHERITE, 3.0F, 0.1F, ItemTagsFU.REPAIRS_JOTUNITE_ARMOR, JOTUNITE_EQUIPMENT_ASSET_KEY);
+    ArmorMaterial JOTUNITE_ARMOR_MATERIAL = new ArmorMaterial(45, makeDefense(3, 6, 8, 3, 19), 15, SoundEvents.ARMOR_EQUIP_NETHERITE, 2.5F, 0.05F, ItemTagsFU.REPAIRS_JOTUNITE_ARMOR, JOTUNITE_EQUIPMENT_ASSET_KEY);
 
-    ToolMaterial JOTUNITE_TOOL_MATERIAL = new ToolMaterial(BlockTags.INCORRECT_FOR_NETHERITE_TOOL, 2031, 9.0F, 4.0F, 15, ItemTagsFU.JOTUNITE_TOOL_MATERIALS);
+    ToolMaterial JOTUNITE_TOOL_MATERIAL = new ToolMaterial(BlockTags.INCORRECT_FOR_NETHERITE_TOOL, 2562, 9.0F, 4.0F, 15, ItemTagsFU.JOTUNITE_TOOL_MATERIALS);
 
     private static Map<ArmorType, Integer> makeDefense(int boots, int legs, int chest, int helm, int body) {
         return new EnumMap<>(Map.of(ArmorType.BOOTS, boots, ArmorType.LEGGINGS, legs, ArmorType.CHESTPLATE, chest, ArmorType.HELMET, helm, ArmorType.BODY, body));
