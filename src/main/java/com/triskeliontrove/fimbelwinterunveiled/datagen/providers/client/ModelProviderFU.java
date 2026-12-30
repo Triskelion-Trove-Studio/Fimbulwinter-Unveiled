@@ -14,13 +14,23 @@ import net.minecraft.client.data.models.model.TextureMapping;
 import net.minecraft.client.data.models.model.TextureSlot;
 import net.minecraft.client.data.models.model.TexturedModel;
 import net.minecraft.client.resources.model.sprite.Material;
+import net.minecraft.core.Holder;
 import net.minecraft.data.PackOutput;
+import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.client.model.item.TrimmedArmorModel;
+import net.neoforged.neoforge.registries.DeferredBlock;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.stream.Stream;
 
 public class ModelProviderFU extends ModelProvider {
 
+    private final List<DeferredBlock> noDatagenBlocks = new ArrayList<>();
+
     public ModelProviderFU(PackOutput output) {
         super(output);
+        noDatagenBlocks.add(BlocksFU.SNOWY_JOTUNROCK_BRICK_STAIRS);
     }
 
     @Override
@@ -67,7 +77,6 @@ public class ModelProviderFU extends ModelProvider {
                 .put(TextureSlot.TOP, new Material(FimbulwinterUnveiled.id("block/snowy_frostsoil_top"))))
                 .fullBlock(BlocksFU.SNOWY_JOTUNROCK_BRICKS.get(), ModelTemplates.CUBE_BOTTOM_TOP)
                 .slab(BlocksFU.SNOWY_JOTUNROCK_BRICK_SLAB.get())
-                .stairs(BlocksFU.SNOWY_JOTUNROCK_BRICK_STAIRS.get())
                 .wall(BlocksFU.SNOWY_JOTUNROCK_BRICK_WALL.get());
 
         blockModels.createTrivialCube(BlocksFU.CHISELED_JOTUNROCK.get());
@@ -107,5 +116,10 @@ public class ModelProviderFU extends ModelProvider {
         itemModels.generateFlatItem(ItemsFU.FROST_GIANT_SPAWN_EGG.get(), ModelTemplates.FLAT_ITEM);
 
         itemModels.generateFlatItem(ItemsFU.WOOLY_SPAWN_EGG.get(), ModelTemplates.FLAT_ITEM);
+    }
+
+    @Override
+    protected Stream<? extends Holder<Block>> getKnownBlocks() {
+        return super.getKnownBlocks().filter(block -> !noDatagenBlocks.contains(block));
     }
 }

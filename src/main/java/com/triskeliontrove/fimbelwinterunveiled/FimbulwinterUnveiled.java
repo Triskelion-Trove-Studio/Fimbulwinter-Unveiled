@@ -24,7 +24,7 @@ public class FimbulwinterUnveiled {
     //TODO try to remove lava bottom world
     //TODO frost giant closed captions if no custom sounds
     //TODO frost giant able to hold items
-    //TODO snowy stairs and walls custom model uvs
+    //TODO snowy walls custom model uvs
     //TODO improve tree shapes
     //TODO portal polish
     //TODO add big frost sword
