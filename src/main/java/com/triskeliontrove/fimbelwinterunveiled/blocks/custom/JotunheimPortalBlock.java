@@ -58,6 +58,9 @@ public class JotunheimPortalBlock extends Block {
                 if (serverLevel.getServer().getLevel(newDimension) != null) {
                     updateBlock(state, level, pos, player, false);
                     level.playSound(null, (double) pos.getX() + (double) 0.5F, (double) pos.getY() + (double) 0.5F, (double) pos.getZ() + (double) 0.5F, SoundEvents.ICE_BLOCK_AMBIENT, SoundSource.BLOCKS);
+                    if (newDimension == jotunheim) {
+                        serverLevel.getServer().getLevel(newDimension).setBlock(pos, state.setValue(FILLED, false), 3);
+                    }
                     if (player.getControlledVehicle() instanceof Wooly wooly){
                         wooly.teleport(new TeleportTransition(serverLevel.getServer().getLevel(newDimension), new Vec3(player.getX(), player.getY(), player.getZ()), Vec3.ZERO, player.getYRot(), player.getXRot(), _ -> {}));
                     }
