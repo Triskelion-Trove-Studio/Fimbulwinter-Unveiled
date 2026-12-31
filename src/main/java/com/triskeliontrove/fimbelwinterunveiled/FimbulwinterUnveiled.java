@@ -23,11 +23,12 @@ public class FimbulwinterUnveiled {
 
     //TODO try to remove lava bottom world
     //TODO frost giant closed captions if no custom sounds
-    //TODO frost giant able to hold items
+    //TODO frost giant held items floaty -> pivot point ?
     //TODO snowy walls custom model uvs
     //TODO improve tree shapes
     //TODO portal polish
     //TODO add big frost sword
+    //TODO make frost weapon freeze with custom material
     //TODO improve loot tables + structure placement
 
     public static final String MOD_ID = "fimbulwinterunveiled";

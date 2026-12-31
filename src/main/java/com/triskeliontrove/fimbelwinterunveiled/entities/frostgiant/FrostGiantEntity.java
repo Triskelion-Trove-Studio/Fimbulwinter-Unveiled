@@ -2,6 +2,7 @@ package com.triskeliontrove.fimbelwinterunveiled.entities.frostgiant;
 
 import com.triskeliontrove.fimbelwinterunveiled.content.FrostGiantVariants;
 import com.triskeliontrove.fimbelwinterunveiled.entities.EntityDataSerializersFU;
+import com.triskeliontrove.fimbelwinterunveiled.items.ItemsFU;
 import com.triskeliontrove.fimbelwinterunveiled.registries.DynamicRegistriesFU;
 import com.triskeliontrove.fimbelwinterunveiled.registries.FrostGiantVariant;
 import net.minecraft.core.BlockPos;
@@ -25,6 +26,7 @@ import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.variant.SpawnContext;
 import net.minecraft.world.entity.variant.VariantUtils;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.state.BlockState;
@@ -79,6 +81,7 @@ public class FrostGiantEntity extends PathfinderMob implements Enemy {
     @Override
     public @Nullable SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, EntitySpawnReason spawnReason, @Nullable SpawnGroupData groupData) {
         VariantUtils.selectVariantToSpawn(SpawnContext.create(level, this.blockPosition()), DynamicRegistriesFU.FROST_GIANT_VARIANT).ifPresent(this::setFrostGiantVariant);
+        this.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(ItemsFU.FROST_SPEAR.get()));
         return super.finalizeSpawn(level, difficulty, spawnReason, groupData);
     }
 

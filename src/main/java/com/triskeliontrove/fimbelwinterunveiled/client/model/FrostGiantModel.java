@@ -1,17 +1,25 @@
 package com.triskeliontrove.fimbelwinterunveiled.client.model;
 
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.math.Axis;
 import com.triskeliontrove.fimbelwinterunveiled.client.renderer.FrostGiantRenderState;
 import net.minecraft.client.animation.KeyframeAnimation;
 import net.minecraft.client.animation.definitions.WardenAnimation;
+import net.minecraft.client.model.ArmedModel;
 import net.minecraft.client.model.EntityModel;
+import net.minecraft.client.model.HeadedModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
+import net.minecraft.client.renderer.entity.state.CopperGolemRenderState;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
+import net.minecraft.world.entity.HumanoidArm;
+import net.minecraft.world.entity.animal.golem.CopperGolemState;
 
-public class FrostGiantModel extends EntityModel<FrostGiantRenderState> {
+public class FrostGiantModel extends EntityModel<FrostGiantRenderState> implements ArmedModel<FrostGiantRenderState>, HeadedModel {
 
     private final ModelPart head;
+    private final ModelPart rightArm;
 
     private final KeyframeAnimation walkAnimation;
     private final KeyframeAnimation idleAnimation;
@@ -21,6 +29,7 @@ public class FrostGiantModel extends EntityModel<FrostGiantRenderState> {
         super(root);
 
         this.head = root.getChild("root").getChild("body").getChild("head");
+        this.rightArm = root.getChild("root").getChild("body").getChild("right_arm");
 
         this.walkAnimation = FrostGiantAnimations.WALK.bake(root);
         this.idleAnimation = FrostGiantAnimations.IDLE.bake(root);
@@ -78,5 +87,21 @@ public class FrostGiantModel extends EntityModel<FrostGiantRenderState> {
         this.idleAnimation.apply(state.idleAnimationState, state.ageInTicks);
 
         this.attackAnimation.apply(state.attackAnimationState, state.ageInTicks);
+    }
+
+    @Override
+    public ModelPart getHead() {
+        return this.head;
+    }
+
+    @Override
+    public void translateToHand(FrostGiantRenderState frostGiantRenderState, HumanoidArm humanoidArm, PoseStack poseStack) {
+        this.root.translateAndRotate(poseStack);
+
+        this.rightArm.translateAndRotate(poseStack);
+
+        poseStack.rotateDegrees(Axis.YP, 0.0F);
+        poseStack.scale(2.0F, 2.0F, 2.0F);
+        poseStack.translate(-0.15F, -0.15F, 0.0F);
     }
 }
