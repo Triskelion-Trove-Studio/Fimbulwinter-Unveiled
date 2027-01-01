@@ -3,7 +3,6 @@ package com.triskeliontrove.fimbelwinterunveiled.entities.wooly;
 import com.google.common.collect.UnmodifiableIterator;
 import com.triskeliontrove.fimbelwinterunveiled.blocks.BlocksFU;
 import com.triskeliontrove.fimbelwinterunveiled.entities.EntitiesFU;
-import com.triskeliontrove.fimbelwinterunveiled.entities.frostgiant.FrostGiantEntity;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -14,7 +13,6 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.BlockSoundSetTags;
 import net.minecraft.tags.BlockTags;
-import net.minecraft.tags.ItemTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -44,6 +42,7 @@ import java.util.Optional;
 
 public class Wooly extends Animal implements PlayerRideableJumping {
     public final AnimationState idleAnimationState = new AnimationState();
+    public final AnimationState slidingAnimationState = new AnimationState();
 
     protected int hoofSoundCounter;
     protected boolean canGallop = true;
@@ -55,6 +54,9 @@ public class Wooly extends Animal implements PlayerRideableJumping {
 
 
     private static final EntityDimensions BABY_DIMENSIONS;
+    public boolean isSliding = false;
+    private boolean shouldSprint;
+    private double currentBoost;
 
     public Wooly(EntityType<? extends Wooly> type, Level level) {
         super(type, level);
@@ -110,7 +112,7 @@ public class Wooly extends Animal implements PlayerRideableJumping {
                 } else if (this.hoofSoundCounter <= 5) {
                     this.playSound(SoundEvents.HORSE_STEP_WOOD, blockSoundSet.volume() * 0.15F, blockSoundSet.pitch());
                 }
-            } else if (blockSoundSetHolder.isPresent() && ((Holder)blockSoundSetHolder.get()).is(BlockSoundSetTags.SOUNDS_WOODEN)) {
+            } else if (blockSoundSetHolder.isPresent() && (blockSoundSetHolder.get()).is(BlockSoundSetTags.SOUNDS_WOODEN)) {
                 this.playSound(SoundEvents.HORSE_STEP_WOOD, blockSoundSet.volume() * 0.15F, blockSoundSet.pitch());
             } else {
                 this.playSound(this.isBaby() ? SoundEvents.HORSE_STEP_BABY : SoundEvents.HORSE_STEP, blockSoundSet.volume() * 0.15F, blockSoundSet.pitch());
@@ -134,9 +136,29 @@ public class Wooly extends Animal implements PlayerRideableJumping {
     public void tick() {
         super.tick();
 
+        if(isSliding && (!checkIfOnSlidingBlock() || !hasRider())){
+            isSliding = false;
+        }
+
+        if(hasRider())
+            this.shouldSprint = Minecraft.getInstance().options.keySprint.isDown();
+        else
+            this.shouldSprint = !this.isPanicking();
+
+        if(isSliding)
+            addSlidingMovement();
+
         if (this.level().isClientSide()) {
             this.setupAnimationStates();
         }
+    }
+
+    private boolean hasRider() {
+        return this.getControllingPassenger() != null;
+    }
+
+    private boolean checkIfOnSlidingBlock() {
+        return getBlockStateOn().is(BlockTags.ICE);
     }
 
     protected void tickRidden(Player controller, Vec3 riddenInput) {
@@ -163,23 +185,23 @@ public class Wooly extends Animal implements PlayerRideableJumping {
                 this.hoofSoundCounter = 0;
             }
         }
-
     }
 
     protected void executeRidersJump(float amount, Vec3 input) {
-        double impulse = (double)this.getJumpPower(amount);
+        double impulse = this.getJumpPower(amount);
+        this.currentBoost = impulse * 1.25;
+        this.isSliding = true;
         Vec3 movement = this.getDeltaMovement();
-        this.setDeltaMovement(movement.x, impulse, movement.z);
+        this.setDeltaMovement(movement.x, 0.0f, movement.z);
         this.needsSync = true;
         CommonHooks.onLivingJump(this);
-        if (input.z > (double)0.0F) {
-            float sin = Mth.sin((double)(this.getYRot() * ((float)Math.PI / 180F)));
-            float cos = Mth.cos((double)(this.getYRot() * ((float)Math.PI / 180F)));
-            this.addDeltaMovement((double)(-0.4F * sin * amount), (double)0.0F, (double)(0.4F * cos * amount));
-        }
-
     }
 
+    protected void addSlidingMovement(){
+        float sin = Mth.sin((this.getYRot() * ((float)Math.PI / 180F)));
+        float cos = Mth.cos((this.getYRot() * ((float)Math.PI / 180F)));
+        this.addDeltaMovement((-0.4F * sin * currentBoost), 0.0F, 0.4F * cos * currentBoost);
+    }
 
     protected @NonNull Vec3 getRiddenInput(Player controller, Vec3 selfInput) {
       float sideways = controller.xxa * 0.5F;
@@ -188,7 +210,7 @@ public class Wooly extends Animal implements PlayerRideableJumping {
             forward *= 0.25F;
         }
 
-        return new Vec3((double)sideways, (double)0.0F, (double)forward);
+        return new Vec3(sideways, 0.0F, forward);
     }
 
     protected Vec2 getRiddenRotation(LivingEntity controller) {
@@ -241,9 +263,17 @@ public class Wooly extends Animal implements PlayerRideableJumping {
         }
     }
 
+    @Override
+    public Vec3 getPassengerRidingPosition(Entity passenger) {
+        Vec3 position = super.getPassengerRidingPosition(passenger);
+        if(isSliding){
+            position = position.add(0, -0.3, 0);
+        }
+        return position;
+    }
+
     protected float getRiddenSpeed(Player controller) {
-        System.out.println(Minecraft.getInstance().options.keySprint.isDown());
-        this.multiplier = Minecraft.getInstance().options.keySprint.isDown() ? 1.5f : 1.0f;
+        this.multiplier = (this.shouldSprint && !isSliding) ? 1.5f : 1.0f;
         return (float)this.getAttributeValue(Attributes.MOVEMENT_SPEED) * multiplier;
     }
 
@@ -321,7 +351,7 @@ public class Wooly extends Animal implements PlayerRideableJumping {
     }
 
     public boolean canJump() {
-        return getBlockStateOn().is(BlockTags.ICE);
+        return checkIfOnSlidingBlock() && !isSliding;
     }
 
     public void handleStartJump(int jumpScale) {
@@ -345,4 +375,6 @@ public class Wooly extends Animal implements PlayerRideableJumping {
     public boolean isRunning() {
         return this.getSpeed() > (float)this.getAttributeValue(Attributes.MOVEMENT_SPEED);
     }
+
+
 }

@@ -9,6 +9,7 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.SpawnPlacementTypes;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -32,11 +33,11 @@ public class ServerEventsFU {
                 .add(Attributes.STEP_HEIGHT, 1.0F)
                 .build());
 
-        event.put(EntitiesFU.WOOLY.get(), Monster.createMonsterAttributes()
-                .add(Attributes.MAX_HEALTH, 20.0F)
-                .add(Attributes.MOVEMENT_SPEED, 0.3)
+        event.put(EntitiesFU.WOOLY.get(), Animal.createAnimalAttributes()
+                .add(Attributes.MAX_HEALTH, 30.0F)
+                .add(Attributes.MOVEMENT_SPEED, 0.175f)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 0.75F)
-                .add(Attributes.STEP_HEIGHT, 1.0F)
+                .add(Attributes.STEP_HEIGHT, 1.1F)
                 .build());
     }
 

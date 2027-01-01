@@ -29,6 +29,8 @@ public class WoolyRenderer extends AgeableMobRenderer<Wooly, WoolyRenderState, W
     @Override
     protected void finalizeRenderState(Wooly entity, WoolyRenderState state) {
         state.shouldRun = entity.isRunning();
+        state.isSliding = entity.isSliding;
+
         super.finalizeRenderState(entity, state);
     }
 
