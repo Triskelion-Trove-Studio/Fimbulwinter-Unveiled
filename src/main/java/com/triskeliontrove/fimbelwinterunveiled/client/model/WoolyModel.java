@@ -25,10 +25,13 @@ public abstract class WoolyModel extends EntityModel<WoolyRenderState> {
 
     public void setupAnim(WoolyRenderState state) {
         super.setupAnim(state);
-        this.applyHeadRotation(state.yRot, state.xRot);
+        if(!state.shouldRun)
+            this.applyHeadRotation(state.yRot, state.xRot);
 
         if(state.shouldRun)
             this.runAnimation.applyWalk(state.walkAnimationPos, state.walkAnimationSpeed, state.isBaby ? 2f : 3F, 2.5F);
+        else if(state.isSliding)
+            this.slideAnimation.applyWalk(state.walkAnimationPos, state.walkAnimationSpeed, state.isBaby ? 2f : 3F, 2.5F);
         else
             this.walkAnimation.applyWalk(state.walkAnimationPos, state.walkAnimationSpeed, state.isBaby ? 2f : 3F, 2.5F);
 
