@@ -5,6 +5,7 @@ import com.triskeliontrove.fimbelwinterunveiled.entities.EntityDataSerializersFU
 import com.triskeliontrove.fimbelwinterunveiled.items.ItemsFU;
 import com.triskeliontrove.fimbelwinterunveiled.registries.DynamicRegistriesFU;
 import com.triskeliontrove.fimbelwinterunveiled.registries.FrostGiantVariant;
+import com.triskeliontrove.fimbelwinterunveiled.utils.MathUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -81,7 +82,14 @@ public class FrostGiantEntity extends PathfinderMob implements Enemy {
     @Override
     public @Nullable SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, EntitySpawnReason spawnReason, @Nullable SpawnGroupData groupData) {
         VariantUtils.selectVariantToSpawn(SpawnContext.create(level, this.blockPosition()), DynamicRegistriesFU.FROST_GIANT_VARIANT).ifPresent(this::setFrostGiantVariant);
-        this.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(ItemsFU.JOTUNITE_SWORD.get()));
+
+        ItemStack stack;
+        int i = level.getRandom().nextInt(100);
+        if (MathUtils.isWithinRange(i, 0, 25)) stack = new ItemStack(ItemsFU.FROST_SWORD.get());
+        else if (MathUtils.isWithinRange(i, 26, 50)) stack = new ItemStack(ItemsFU.FROST_SPEAR.get());
+        else stack = ItemStack.EMPTY;
+        this.setItemSlot(EquipmentSlot.MAINHAND, stack);
+
         return super.finalizeSpawn(level, difficulty, spawnReason, groupData);
     }
 
