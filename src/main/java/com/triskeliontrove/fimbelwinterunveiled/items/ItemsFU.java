@@ -59,8 +59,10 @@ public class ItemsFU {
     public static final DeferredItem<Item> JOTUNITE_BOOTS = ITEMS.registerItem("jotunite_boots", Item::new,
             properties -> properties.humanoidArmor(MaterialsFU.JOTUNITE_ARMOR_MATERIAL, ArmorType.BOOTS));
 
+    public static final DeferredItem<Item> FROST_SWORD = ITEMS.registerItem("frost_sword", Item::new,
+            properties -> properties.sword(MaterialsFU.JOTUNITE_TOOL_MATERIAL, 1.0F, -2.4F));
     public static final DeferredItem<Item> FROST_SPEAR = ITEMS.registerItem("frost_spear", Item::new,
-            properties -> properties.spear(ToolMaterial.IRON, 0.95F, 0.95F, 0.6F, 2.5F, 11.0F, 6.75F, 5.1F, 11.25F, 4.6F));
+            properties -> properties.spear(MaterialsFU.JOTUNITE_TOOL_MATERIAL, 0.95F, 0.95F, 0.6F, 2.5F, 11.0F, 6.75F, 5.1F, 11.25F, 4.6F));
 
     public static final DeferredItem<SpawnEggItem> FROST_GIANT_SPAWN_EGG = ITEMS.registerItem("frost_giant_spawn_egg", SpawnEggItem::new,
             properties -> properties.spawns(EntitiesFU.FROST_GIANT.get()));

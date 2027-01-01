@@ -37,6 +37,7 @@ public class ItemTagProviderFU extends ItemTagsProvider {
                 .add(ItemsFU.getRK(BlocksFU.JOTUNROCK.asItem()));
 
         tag(ItemTags.SWORDS)
+                .add(ItemsFU.getRK(ItemsFU.FROST_SWORD.get()))
                 .add(ItemsFU.getRK(ItemsFU.JOTUNITE_SWORD.get()));
 
         tag(ItemTags.SPEARS)

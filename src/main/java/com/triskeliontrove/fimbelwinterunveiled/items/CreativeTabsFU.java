@@ -59,6 +59,7 @@ public class CreativeTabsFU {
                 output.accept(ItemsFU.JOTUNITE_SHOVEL);
                 output.accept(ItemsFU.JOTUNITE_HOE);
 
+                output.accept(ItemsFU.FROST_SWORD);
                 output.accept(ItemsFU.FROST_SPEAR);
 
                 output.accept(ItemsFU.JOTUNITE_HELMET);

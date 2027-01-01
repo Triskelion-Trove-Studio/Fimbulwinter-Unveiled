@@ -111,6 +111,7 @@ public class ModelProviderFU extends ModelProvider {
 
         itemModels.generateDynamicTrimmableArmorSet(ItemsFU.JOTUNITE_HELMET.get(), ItemsFU.JOTUNITE_CHESTPLATE.get(), ItemsFU.JOTUNITE_LEGGINGS.get(), ItemsFU.JOTUNITE_BOOTS.get(), new TrimmedArmorModel.PaletteTransform(FimbulwinterUnveiled.id("jotunite"), FimbulwinterUnveiled.id("jotunite_darker")));
 
+        itemModels.generateSpear(ItemsFU.FROST_SWORD.get());
         itemModels.generateSpear(ItemsFU.FROST_SPEAR.get());
 
         itemModels.generateFlatItem(ItemsFU.FROST_GIANT_SPAWN_EGG.get(), ModelTemplates.FLAT_ITEM);

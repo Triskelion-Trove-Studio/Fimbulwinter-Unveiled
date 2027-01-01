@@ -71,6 +71,7 @@ public class LanguageProviderFU extends LanguageProvider {
         add(ItemsFU.JOTUNITE_LEGGINGS.get(), "Jötunite Leggings");
         add(ItemsFU.JOTUNITE_BOOTS.get(), "Jötunite Boots");
         
+        add(ItemsFU.FROST_SWORD.get(), "Frost Sword");
         add(ItemsFU.FROST_SPEAR.get(), "Frost Spear");
 
         add(ItemsFU.FROST_GIANT_SPAWN_EGG.get(), "Frost Giant Spawn Egg");
