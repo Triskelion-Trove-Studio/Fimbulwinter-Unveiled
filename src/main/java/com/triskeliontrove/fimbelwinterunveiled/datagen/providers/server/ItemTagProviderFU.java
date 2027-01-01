@@ -6,6 +6,7 @@ import com.triskeliontrove.fimbelwinterunveiled.utils.ItemTagsFU;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.tags.ItemTags;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.common.data.ItemTagsProvider;
 
@@ -76,6 +77,9 @@ public class ItemTagProviderFU extends ItemTagsProvider {
 
         tag(ItemTagsFU.JOTUNITE_TOOL_MATERIALS)
                 .add(ItemsFU.getRK(ItemsFU.JOTUNITE_INGOT.get()));
+
+        tag(ItemTagsFU.FROST_TOOL_MATERIALS)
+                .add(ItemsFU.getRK(Items.ICE_CRYSTAL));
 
         tag(ItemTags.FREEZE_IMMUNE_WEARABLES)
                 .add(ItemsFU.getRK(ItemsFU.JOTUNITE_HELMET.get()))
