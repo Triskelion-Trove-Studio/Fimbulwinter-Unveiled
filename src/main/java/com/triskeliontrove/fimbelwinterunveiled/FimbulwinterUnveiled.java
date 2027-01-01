@@ -28,6 +28,7 @@ public class FimbulwinterUnveiled {
     //TODO improve tree shapes
     //TODO portal polish
     //TODO improve loot tables + structure placement
+    //TODO add frost blade to fortress treasure loot table
 
     public static final String MOD_ID = "fimbulwinterunveiled";
     public static final Logger LOGGER = LogUtils.getLogger();
