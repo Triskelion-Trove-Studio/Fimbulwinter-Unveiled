@@ -28,8 +28,8 @@ public class FrostGiantModel extends EntityModel<FrostGiantRenderState> implemen
     public FrostGiantModel(ModelPart root) {
         super(root);
 
-        this.head = root.getChild("root").getChild("body").getChild("head");
-        this.rightArm = root.getChild("root").getChild("body").getChild("right_arm");
+        this.head = root.getChild("body").getChild("head");
+        this.rightArm = root.getChild("body").getChild("right_arm");
 
         this.walkAnimation = FrostGiantAnimations.WALK.bake(root);
         this.idleAnimation = FrostGiantAnimations.IDLE.bake(root);
@@ -40,9 +40,7 @@ public class FrostGiantModel extends EntityModel<FrostGiantRenderState> implemen
         MeshDefinition meshdefinition = new MeshDefinition();
         PartDefinition partdefinition = meshdefinition.getRoot();
 
-        PartDefinition root = partdefinition.addOrReplaceChild("root", CubeListBuilder.create(), PartPose.offset(0.0F, -6.0F, 0.0F));
-
-        PartDefinition body = root.addOrReplaceChild("body", CubeListBuilder.create(), PartPose.offset(0.0F, 0.0F, 0.0F));
+        PartDefinition body = partdefinition.addOrReplaceChild("body", CubeListBuilder.create(), PartPose.offset(0.0F, -6.0F, 0.0F));
 
         PartDefinition torso = body.addOrReplaceChild("torso", CubeListBuilder.create().texOffs(0, 30).addBox(-14.0F, -22.5F, -7.75F, 28.0F, 19.0F, 14.0F, new CubeDeformation(0.0F))
                 .texOffs(0, 63).addBox(-11.0F, -3.5F, -4.75F, 22.0F, 13.0F, 11.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, -9.5F, -0.25F));
@@ -66,11 +64,11 @@ public class FrostGiantModel extends EntityModel<FrostGiantRenderState> implemen
 
         PartDefinition right_arm = body.addOrReplaceChild("right_arm", CubeListBuilder.create().texOffs(46, 87).addBox(-11.0F, -5.0F, -6.0F, 11.0F, 30.0F, 11.0F, new CubeDeformation(0.0F)), PartPose.offset(-14.0F, -27.0F, 1.0F));
 
-        PartDefinition left_leg = root.addOrReplaceChild("left_leg", CubeListBuilder.create().texOffs(0, 87).mirror().addBox(-6.0F, 0.0F, -6.0F, 11.0F, 30.0F, 11.0F, new CubeDeformation(0.0F)).mirror(false)
-                .texOffs(69, 76).mirror().addBox(-6.0F, 26.0F, -10.0F, 11.0F, 4.0F, 4.0F, new CubeDeformation(0.0F)).mirror(false), PartPose.offset(6.0F, 0.0F, 1.0F));
+        PartDefinition left_leg = partdefinition.addOrReplaceChild("left_leg", CubeListBuilder.create().texOffs(0, 87).mirror().addBox(-6.0F, 0.0F, -6.0F, 11.0F, 30.0F, 11.0F, new CubeDeformation(0.0F)).mirror(false)
+                .texOffs(69, 76).mirror().addBox(-6.0F, 26.0F, -10.0F, 11.0F, 4.0F, 4.0F, new CubeDeformation(0.0F)).mirror(false), PartPose.offset(6.0F, -6.0F, 1.0F));
 
-        PartDefinition right_leg = root.addOrReplaceChild("right_leg", CubeListBuilder.create().texOffs(0, 87).addBox(-5.0F, 0.0F, -6.0F, 11.0F, 30.0F, 11.0F, new CubeDeformation(0.0F))
-                .texOffs(69, 76).addBox(-5.0F, 26.0F, -10.0F, 11.0F, 4.0F, 4.0F, new CubeDeformation(0.0F)), PartPose.offset(-6.0F, 0.0F, 1.0F));
+        PartDefinition right_leg = partdefinition.addOrReplaceChild("right_leg", CubeListBuilder.create().texOffs(0, 87).addBox(-5.0F, 0.0F, -6.0F, 11.0F, 30.0F, 11.0F, new CubeDeformation(0.0F))
+                .texOffs(69, 76).addBox(-5.0F, 26.0F, -10.0F, 11.0F, 4.0F, 4.0F, new CubeDeformation(0.0F)), PartPose.offset(-6.0F, -6.0F, 1.0F));
 
         return LayerDefinition.create(meshdefinition, 160, 160);
     }
@@ -97,10 +95,8 @@ public class FrostGiantModel extends EntityModel<FrostGiantRenderState> implemen
     @Override
     public void translateToHand(FrostGiantRenderState frostGiantRenderState, HumanoidArm humanoidArm, PoseStack poseStack) {
         this.root.translateAndRotate(poseStack);
-
         this.rightArm.translateAndRotate(poseStack);
 
-        poseStack.rotateDegrees(Axis.YP, 0.0F);
         poseStack.scale(2.0F, 2.0F, 2.0F);
         poseStack.translate(-0.15F, -0.15F, 0.0F);
     }
