@@ -66,6 +66,10 @@
         {
           "type": "minecraft:item",
           "name": "fimbulwinterunveiled:frost_spear"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fimbulwinterunveiled:frost_sword"
         }
       ],
       "rolls": {

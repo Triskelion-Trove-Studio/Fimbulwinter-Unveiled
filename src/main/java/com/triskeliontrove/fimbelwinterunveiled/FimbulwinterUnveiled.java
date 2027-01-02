@@ -28,7 +28,6 @@ public class FimbulwinterUnveiled {
     //TODO improve tree shapes
     //TODO portal polish
     //TODO improve loot tables + structure placement
-    //TODO add frost blade to fortress treasure loot table
     //TODO Wooly : Add knockback when sprinting (no damage)
     //TODO Wooly : Improve sliding
     //TODO Wooly : Fix texture
