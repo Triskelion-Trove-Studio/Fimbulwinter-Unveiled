@@ -7,11 +7,12 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.tags.BlockSoundSetTags;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
@@ -23,14 +24,12 @@ import net.minecraft.world.entity.ai.goal.*;
 import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.animal.cow.CowSoundVariant;
 import net.minecraft.world.entity.animal.cow.CowSoundVariants;
-import net.minecraft.world.entity.player.Input;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.vehicle.DismountHelper;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec2;
 import net.minecraft.world.phys.Vec3;
@@ -38,28 +37,32 @@ import net.neoforged.neoforge.common.CommonHooks;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
-import java.util.Optional;
-
 public class Wooly extends Animal implements PlayerRideableJumping {
-    public final AnimationState idleAnimationState = new AnimationState();
-    public final AnimationState slidingAnimationState = new AnimationState();
+    double maxCowboyDelay = 25;
+    double minimumSlidingSpeed = 0.5;
 
-    protected int hoofSoundCounter;
-    protected boolean canGallop = true;
+    public final AnimationState idleAnimationState = new AnimationState();
+    private int idleAnimationTimeout = 0;
 
     protected float playerJumpPendingScale;
-    protected boolean allowStandSliding;
 
     protected float multiplier = 1.0f;
+    protected float cowboyTime = 0;
 
 
     private static final EntityDimensions BABY_DIMENSIONS;
-    public boolean isSliding = false;
     private boolean shouldSprint;
-    private double currentBoost;
+
+    public static final EntityDataAccessor<Boolean> SLIDE;
+
 
     public Wooly(EntityType<? extends Wooly> type, Level level) {
         super(type, level);
+    }
+
+    protected void defineSynchedData(SynchedEntityData.Builder entityData) {
+        super.defineSynchedData(entityData);
+        entityData.define(SLIDE, false);
     }
 
     @Override
@@ -85,42 +88,23 @@ public class Wooly extends Animal implements PlayerRideableJumping {
     }
 
     protected @Nullable SoundEvent getAmbientSound() {
-        return this.getSoundSet().ambientSound().map(Holder::value).orElse((SoundEvent) null);
+        return this.getSoundSet().ambientSound().map(Holder::value).orElse(null);
     }
 
     protected @Nullable SoundEvent getHurtSound(DamageSource source) {
-        return this.getSoundSet().hurtSound().map(Holder::value).orElse((SoundEvent)null);
+        return this.getSoundSet().hurtSound().map(Holder::value).orElse(null);
     }
 
     protected @Nullable SoundEvent getDeathSound() {
-        return this.getSoundSet().deathSound().map(Holder::value).orElse((SoundEvent)null);
+        return this.getSoundSet().deathSound().map(Holder::value).orElse(null);
     }
 
-    protected void playStepSound(BlockPos pos, BlockState blockState) {
-        if (!blockState.liquid()) {
-            BlockPos abovePos = pos.above();
-            BlockState aboveState = this.level().getBlockState(abovePos);
-            BlockState stepSoundBlockState = aboveState.is(Blocks.SNOW) ? aboveState : blockState;
-            BlockPos stepSoundPos = aboveState.is(Blocks.SNOW) ? abovePos : pos;
-            Optional<Holder<BlockSoundSet>> blockSoundSetHolder = stepSoundBlockState.getSoundsAsHolder(this.level(), stepSoundPos, this);
-            BlockSoundSet blockSoundSet = blockSoundSetHolder.map(Holder::value).orElse(BlockSoundSet.EMPTY);
-            this.getSoundSet().stepSound().ifPresent((s) -> this.playSound(s, 0.15F, 1.0F));
-            if (this.isVehicle() && this.canGallop) {
-                ++this.hoofSoundCounter;
-                if (this.hoofSoundCounter > 5 && this.hoofSoundCounter % 3 == 0) {
-                    this.playHoofSound(blockSoundSet);
-                } else if (this.hoofSoundCounter <= 5) {
-                    this.playSound(SoundEvents.HORSE_STEP_WOOD, blockSoundSet.volume() * 0.15F, blockSoundSet.pitch());
-                }
-            } else if (blockSoundSetHolder.isPresent() && (blockSoundSetHolder.get()).is(BlockSoundSetTags.SOUNDS_WOODEN)) {
-                this.playSound(SoundEvents.HORSE_STEP_WOOD, blockSoundSet.volume() * 0.15F, blockSoundSet.pitch());
-            } else {
-                this.playSound(this.isBaby() ? SoundEvents.HORSE_STEP_BABY : SoundEvents.HORSE_STEP, blockSoundSet.volume() * 0.15F, blockSoundSet.pitch());
-            }
-        }
-    }
-    protected void playHoofSound(BlockSoundSet blockSoundSet) {
-        this.playSound(SoundEvents.HORSE_GALLOP, blockSoundSet.volume() * 0.15F, blockSoundSet.pitch());
+    protected void playStepSound(@NonNull BlockPos pos, @NonNull BlockState blockState) {
+        if(isSliding())
+            return;
+        if(!blockState.getFluidState().isEmpty())
+            return;
+        this.playSound(SoundEvents.GOAT_STEP);
     }
 
     protected float getSoundVolume() {
@@ -136,21 +120,58 @@ public class Wooly extends Animal implements PlayerRideableJumping {
     public void tick() {
         super.tick();
 
-        if(isSliding && (!checkIfOnSlidingBlock() || !hasRider())){
-            isSliding = false;
+        if (this.level().isClientSide()) {
+            this.setupAnimationStates();
+        }
+
+        if (isSliding()) {
+            if (cowboyTime < maxCowboyDelay)
+                cowboyTime++;
+            if ((cowboyTime >= maxCowboyDelay && isUnderSpeedThreshold())
+                    || !checkIfOnSlidingBlock()
+                    || !hasRider()) {
+                this.setSliding(false);
+            }
+
+            Vec3 movementDelta = getDeltaMovement();
+
+            float friction = 2f / 100f; //(losing 2% each tick);
+            Vec3 movementModifier = new Vec3(-(movementDelta.x * friction), -(movementDelta.y * friction), -(movementDelta.z * friction));
+            addDeltaMovement(movementModifier);
         }
 
         if(hasRider())
             this.shouldSprint = Minecraft.getInstance().options.keySprint.isDown();
         else
             this.shouldSprint = !this.isPanicking();
+    }
 
-        if(isSliding)
-            addSlidingMovement();
 
-        if (this.level().isClientSide()) {
-            this.setupAnimationStates();
+    protected void tickRidden(Player controller, Vec3 riddenInput) {
+        super.tickRidden(controller, riddenInput);
+        Vec2 rotation = this.getRiddenRotation(controller);
+        this.setRot(rotation.y, rotation.x);
+        this.yRotO = this.yBodyRot = this.yHeadRot = this.getYRot();
+        if (this.isLocalInstanceAuthoritative()) {
+            if (this.onGround()) {
+                if (this.playerJumpPendingScale > 0.0F && !this.isJumping()) {
+                    this.executeRidersJump(this.playerJumpPendingScale, riddenInput);
+                }
+                this.playerJumpPendingScale = 0.0F;
+            }
         }
+    }
+
+    private boolean isUnderSpeedThreshold() {
+        double speedPerTick = this.getKnownSpeed().length();
+        return speedPerTick < minimumSlidingSpeed;
+    }
+
+    @Override
+    public boolean shouldDiscardFriction() {
+        if(isSliding())
+            return true;
+        return super.shouldDiscardFriction();
     }
 
     private boolean hasRider() {
@@ -161,47 +182,32 @@ public class Wooly extends Animal implements PlayerRideableJumping {
         return getBlockStateOn().is(BlockTags.ICE);
     }
 
-    protected void tickRidden(Player controller, Vec3 riddenInput) {
-        super.tickRidden(controller, riddenInput);
-        Vec2 rotation = this.getRiddenRotation(controller);
-        this.setRot(rotation.y, rotation.x);
-        this.yRotO = this.yBodyRot = this.yHeadRot = this.getYRot();
-        if (this.isLocalInstanceAuthoritative()) {
-            if (riddenInput.z <= (double)0.0F) {
-                this.hoofSoundCounter = 0;
-            }
+    public boolean isSliding() {
+        return this.entityData.get(SLIDE);
+    }
 
-            if (this.onGround()) {
-                if (this.playerJumpPendingScale > 0.0F && !this.isJumping()) {
-                    this.executeRidersJump(this.playerJumpPendingScale, riddenInput);
-                }
-
-                this.playerJumpPendingScale = 0.0F;
-            }
-        } else if (controller instanceof ServerPlayer) {
-            ServerPlayer serverPlayer = (ServerPlayer)controller;
-            Input input = serverPlayer.getLastClientInput();
-            if (!input.forward() || input.backward()) {
-                this.hoofSoundCounter = 0;
-            }
-        }
+    public void setSliding(boolean isSliding) {
+        if(isSliding)
+            cowboyTime = 0;
+        this.entityData.set(SLIDE, isSliding);
     }
 
     protected void executeRidersJump(float amount, Vec3 input) {
         double impulse = this.getJumpPower(amount);
-        this.currentBoost = impulse * 1.25;
-        this.isSliding = true;
+        double currentBoost = impulse * 5;
+
         Vec3 movement = this.getDeltaMovement();
         this.setDeltaMovement(movement.x, 0.0f, movement.z);
+
+        float sin = Mth.sin((this.getYRot() * ((float)Math.PI / 180F)));
+        float cos = Mth.cos((this.getYRot() * ((float)Math.PI / 180F)));
+        this.addDeltaMovement((-0.4F * sin * currentBoost), 0.0F, 0.4F * cos * currentBoost);
+
+        this.setSliding(true);
         this.needsSync = true;
         CommonHooks.onLivingJump(this);
     }
 
-    protected void addSlidingMovement(){
-        float sin = Mth.sin((this.getYRot() * ((float)Math.PI / 180F)));
-        float cos = Mth.cos((this.getYRot() * ((float)Math.PI / 180F)));
-        this.addDeltaMovement((-0.4F * sin * currentBoost), 0.0F, 0.4F * cos * currentBoost);
-    }
 
     protected @NonNull Vec3 getRiddenInput(Player controller, Vec3 selfInput) {
       float sideways = controller.xxa * 0.5F;
@@ -210,18 +216,16 @@ public class Wooly extends Animal implements PlayerRideableJumping {
             forward *= 0.25F;
         }
 
+        if(isSliding()){
+            forward *= 0.8f;
+            sideways *= 0.4f;
+        }
+
         return new Vec3(sideways, 0.0F, forward);
     }
 
     protected Vec2 getRiddenRotation(LivingEntity controller) {
         return new Vec2(controller.getXRot() * 0.5F, controller.getYRot());
-    }
-
-    private void setupAnimationStates() {
-        if(getSpeed() == 0 && !this.idleAnimationState.isStarted())
-            this.idleAnimationState.start(0);
-        else if(getSpeed() != 0)
-                this.idleAnimationState.stop();
     }
 
     public EntityDimensions getDefaultDimensions(Pose pose) {
@@ -266,14 +270,14 @@ public class Wooly extends Animal implements PlayerRideableJumping {
     @Override
     public Vec3 getPassengerRidingPosition(Entity passenger) {
         Vec3 position = super.getPassengerRidingPosition(passenger);
-        if(isSliding){
+        if(isSliding()){
             position = position.add(0, -0.3, 0);
         }
         return position;
     }
 
     protected float getRiddenSpeed(Player controller) {
-        this.multiplier = (this.shouldSprint && !isSliding) ? 1.5f : 1.0f;
+        this.multiplier = (this.shouldSprint && !isSliding()) ? 1.5f : 1.0f;
         return (float)this.getAttributeValue(Attributes.MOVEMENT_SPEED) * multiplier;
     }
 
@@ -296,7 +300,7 @@ public class Wooly extends Animal implements PlayerRideableJumping {
         UnmodifiableIterator<Pose> var10 = passenger.getDismountPoses().iterator();
 
         while(var10.hasNext()) {
-            Pose dismountPose = (Pose)var10.next();
+            Pose dismountPose = var10.next();
             targetBlockPos.set(targetX, targetY, targetZ);
             double dismountJumpLimit = this.getBoundingBox().maxY + (double)0.75F;
 
@@ -342,8 +346,6 @@ public class Wooly extends Animal implements PlayerRideableJumping {
         {
             if (jumpAmount < 0) {
                 jumpAmount = 0;
-            } else {
-                this.allowStandSliding = true;
             }
 
             this.playerJumpPendingScale = this.getPlayerJumpPendingScale(jumpAmount);
@@ -351,11 +353,12 @@ public class Wooly extends Animal implements PlayerRideableJumping {
     }
 
     public boolean canJump() {
-        return checkIfOnSlidingBlock() && !isSliding;
+        return checkIfOnSlidingBlock() && !isSliding();
     }
 
     public void handleStartJump(int jumpScale) {
-        this.allowStandSliding = true;
+        this.gameEvent(GameEvent.ENTITY_ACTION);
+        this.setSliding(true);
         this.playJumpSound();
     }
 
@@ -364,17 +367,25 @@ public class Wooly extends Animal implements PlayerRideableJumping {
 
 
     protected void playJumpSound() {
-        this.playSound(SoundEvents.HORSE_JUMP, 0.4F, 1.0F);
+        this.playSound(SoundEvents.GOAT_LONG_JUMP, 0.4F, 1.0F);
     }
 
+    private void setupAnimationStates() {
+        if (this.idleAnimationTimeout <= 0) {
+            this.idleAnimationTimeout = this.random.nextInt(50) + 100;
+            this.idleAnimationState.start(this.tickCount);
+        } else {
+            --this.idleAnimationTimeout;
+        }
+    }
 
     static {
         BABY_DIMENSIONS = EntityDimensions.scalable(0.85F, 1.15F).withEyeHeight(0.69F).withAttachments(EntityAttachments.builder().attach(EntityAttachment.PASSENGER, 0.0F, 0.75F, 0.0F));
+        SLIDE = SynchedEntityData.defineId(Wooly.class, EntityDataSerializers.BOOLEAN);
     }
 
     public boolean isRunning() {
         return this.getSpeed() > (float)this.getAttributeValue(Attributes.MOVEMENT_SPEED);
     }
-
 
 }
