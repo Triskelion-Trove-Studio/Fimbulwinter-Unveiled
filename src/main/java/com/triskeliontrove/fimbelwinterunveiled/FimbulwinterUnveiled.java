@@ -33,6 +33,7 @@ public class FimbulwinterUnveiled {
     //TODO Wooly : Improve sliding
     //TODO Wooly : Fix texture
     //TODO Wooly : Add idle animation when not moving
+    //TODO Wooly : wolly spawn egg texture outline crab you need to do it it looks weird rn and out of place thank you
 
     public static final String MOD_ID = "fimbulwinterunveiled";
     public static final Logger LOGGER = LogUtils.getLogger();
