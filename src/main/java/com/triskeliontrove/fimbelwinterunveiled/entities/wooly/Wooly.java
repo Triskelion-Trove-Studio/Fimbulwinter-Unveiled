@@ -1,6 +1,5 @@
 package com.triskeliontrove.fimbelwinterunveiled.entities.wooly;
 
-import com.google.common.collect.UnmodifiableIterator;
 import com.triskeliontrove.fimbelwinterunveiled.blocks.BlocksFU;
 import com.triskeliontrove.fimbelwinterunveiled.entities.EntitiesFU;
 import net.minecraft.client.Minecraft;
@@ -71,7 +70,7 @@ public class Wooly extends Animal implements PlayerRideableJumping {
     }
 
     @Override
-    public @Nullable Wooly getBreedOffspring(ServerLevel level, AgeableMob partner) {
+    public @Nullable Wooly getBreedOffspring(@NonNull ServerLevel level, @NonNull AgeableMob partner) {
         return EntitiesFU.WOOLY.get().create(level, EntitySpawnReason.BREEDING);
     }
 
@@ -91,7 +90,7 @@ public class Wooly extends Animal implements PlayerRideableJumping {
         return this.getSoundSet().ambientSound().map(Holder::value).orElse(null);
     }
 
-    protected @Nullable SoundEvent getHurtSound(DamageSource source) {
+    protected @Nullable SoundEvent getHurtSound(@NonNull DamageSource source) {
         return this.getSoundSet().hurtSound().map(Holder::value).orElse(null);
     }
 
@@ -120,7 +119,9 @@ public class Wooly extends Animal implements PlayerRideableJumping {
     public void tick() {
         super.tick();
 
-        if (this.level().isClientSide()) {
+        boolean isClient = this.level().isClientSide();
+
+        if (isClient) {
             this.setupAnimationStates();
         }
 
@@ -140,14 +141,14 @@ public class Wooly extends Animal implements PlayerRideableJumping {
             addDeltaMovement(movementModifier);
         }
 
-        if(hasRider())
+        if(hasRider() && isClient)
             this.shouldSprint = Minecraft.getInstance().options.keySprint.isDown();
         else
             this.shouldSprint = !this.isPanicking();
     }
 
 
-    protected void tickRidden(Player controller, Vec3 riddenInput) {
+    protected void tickRidden(@NonNull Player controller, @NonNull Vec3 riddenInput) {
         super.tickRidden(controller, riddenInput);
         Vec2 rotation = this.getRiddenRotation(controller);
         this.setRot(rotation.y, rotation.x);
@@ -209,7 +210,7 @@ public class Wooly extends Animal implements PlayerRideableJumping {
     }
 
 
-    protected @NonNull Vec3 getRiddenInput(Player controller, Vec3 selfInput) {
+    protected @NonNull Vec3 getRiddenInput(Player controller, @NonNull Vec3 selfInput) {
       float sideways = controller.xxa * 0.5F;
         float forward = controller.zza;
         if (forward <= 0.0F) {
@@ -228,7 +229,7 @@ public class Wooly extends Animal implements PlayerRideableJumping {
         return new Vec2(controller.getXRot() * 0.5F, controller.getYRot());
     }
 
-    public EntityDimensions getDefaultDimensions(Pose pose) {
+    public @NonNull EntityDimensions getDefaultDimensions(@NonNull Pose pose) {
         return this.isBaby() ? BABY_DIMENSIONS : super.getDefaultDimensions(pose);
     }
 
@@ -242,7 +243,15 @@ public class Wooly extends Animal implements PlayerRideableJumping {
         return true;
     }
 
-    public InteractionResult mobInteract(Player player, InteractionHand hand) {
+    @Override
+    public void aiStep() {
+        super.aiStep();
+        if (!this.level().isClientSide() && this.isAlive() && this.tickCount % 50 == 0) {
+            this.healNaturally(1.0F);
+        }
+    }
+
+    public @NonNull InteractionResult mobInteract(@NonNull Player player, @NonNull InteractionHand hand) {
         if (!this.isVehicle() && !this.isBaby() && !isFood(player.getActiveItem())) {
                 if(!hasControllingPassenger()){
                     this.doPlayerRide(player);
@@ -252,6 +261,7 @@ public class Wooly extends Animal implements PlayerRideableJumping {
         return super.mobInteract(player, hand);
     }
 
+
     protected void doPlayerRide(Player player) {
         if (!this.level().isClientSide()) {
             player.setYRot(this.getYRot());
@@ -260,7 +270,7 @@ public class Wooly extends Animal implements PlayerRideableJumping {
         }
     }
 
-    protected void positionRider(Entity passenger, Entity.MoveFunction moveFunction) {
+    protected void positionRider(@NonNull Entity passenger, Entity.@NonNull MoveFunction moveFunction) {
         super.positionRider(passenger, moveFunction);
         if (passenger instanceof LivingEntity livingEntity) {
             livingEntity.yBodyRot = this.yBodyRot;
@@ -268,7 +278,7 @@ public class Wooly extends Animal implements PlayerRideableJumping {
     }
 
     @Override
-    public Vec3 getPassengerRidingPosition(Entity passenger) {
+    public @NonNull Vec3 getPassengerRidingPosition(@NonNull Entity passenger) {
         Vec3 position = super.getPassengerRidingPosition(passenger);
         if(isSliding()){
             position = position.add(0, -0.3, 0);
@@ -276,7 +286,7 @@ public class Wooly extends Animal implements PlayerRideableJumping {
         return position;
     }
 
-    protected float getRiddenSpeed(Player controller) {
+    protected float getRiddenSpeed(@NonNull Player controller) {
         this.multiplier = (this.shouldSprint && !isSliding()) ? 1.5f : 1.0f;
         return (float)this.getAttributeValue(Attributes.MOVEMENT_SPEED) * multiplier;
     }
@@ -297,22 +307,20 @@ public class Wooly extends Animal implements PlayerRideableJumping {
         double targetY = this.getBoundingBox().minY;
         double targetZ = this.getZ() + direction.z;
         BlockPos.MutableBlockPos targetBlockPos = new BlockPos.MutableBlockPos();
-        UnmodifiableIterator<Pose> var10 = passenger.getDismountPoses().iterator();
 
-        while(var10.hasNext()) {
-            Pose dismountPose = var10.next();
+        for (Pose dismountPose : passenger.getDismountPoses()) {
             targetBlockPos.set(targetX, targetY, targetZ);
-            double dismountJumpLimit = this.getBoundingBox().maxY + (double)0.75F;
+            double dismountJumpLimit = this.getBoundingBox().maxY + (double) 0.75F;
 
-            while(true) {
+            while (true) {
                 double blockFloorHeight = this.level().getBlockFloorHeight(targetBlockPos);
-                if ((double)targetBlockPos.getY() + blockFloorHeight > dismountJumpLimit) {
+                if ((double) targetBlockPos.getY() + blockFloorHeight > dismountJumpLimit) {
                     break;
                 }
 
                 if (DismountHelper.isBlockFloorValid(blockFloorHeight)) {
                     AABB poseCollisionBox = passenger.getLocalBoundsForPose(dismountPose);
-                    Vec3 location = new Vec3(targetX, (double)targetBlockPos.getY() + blockFloorHeight, targetZ);
+                    Vec3 location = new Vec3(targetX, (double) targetBlockPos.getY() + blockFloorHeight, targetZ);
                     if (DismountHelper.canDismountTo(this.level(), passenger, poseCollisionBox.move(location))) {
                         passenger.setPose(dismountPose);
                         return location;
@@ -320,7 +328,7 @@ public class Wooly extends Animal implements PlayerRideableJumping {
                 }
 
                 targetBlockPos.move(Direction.UP);
-                if (!((double)targetBlockPos.getY() < dismountJumpLimit)) {
+                if (!((double) targetBlockPos.getY() < dismountJumpLimit)) {
                     break;
                 }
             }
