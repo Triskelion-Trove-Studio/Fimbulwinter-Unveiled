@@ -29,6 +29,10 @@ public class FimbulwinterUnveiled {
     //TODO portal polish
     //TODO improve loot tables + structure placement
     //TODO add frost blade to fortress treasure loot table
+    //TODO Wooly : Add knockback when sprinting (no damage)
+    //TODO Wooly : Improve sliding
+    //TODO Wooly : Fix texture
+    //TODO Wooly : Add idle animation when not moving
 
     public static final String MOD_ID = "fimbulwinterunveiled";
     public static final Logger LOGGER = LogUtils.getLogger();
