@@ -1,0 +1,32 @@
+{
+  "frost_giant_hurt": {
+    "subtitle": "subtitles.fimnulwinterunveiled.frost_giant_hurt",
+    "sounds": [
+      "minecraft:mob/ravager/hurt1",
+      "minecraft:mob/ravager/hurt2",
+      "minecraft:mob/ravager/hurt3",
+      "minecraft:mob/ravager/hurt4"
+    ]
+  },
+  "frost_giant_death": {
+    "subtitle": "subtitles.fimnulwinterunveiled.frost_giant_death",
+    "sounds": [
+      "minecraft:mob/ravager/death1",
+      "minecraft:mob/ravager/death2",
+      "minecraft:mob/ravager/death3"
+    ]
+  },
+  "frost_giant_idle": {
+    "subtitle": "subtitles.fimnulwinterunveiled.frost_giant_idle",
+    "sounds": [
+      "minecraft:mob/ravager/idle1",
+      "minecraft:mob/ravager/idle2",
+      "minecraft:mob/ravager/idle3",
+      "minecraft:mob/ravager/idle4",
+      "minecraft:mob/ravager/idle5",
+      "minecraft:mob/ravager/idle6",
+      "minecraft:mob/ravager/idle7",
+      "minecraft:mob/ravager/idle8"
+    ]
+  }
+}

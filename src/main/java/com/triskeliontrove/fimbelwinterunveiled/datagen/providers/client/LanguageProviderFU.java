@@ -86,6 +86,10 @@ public class LanguageProviderFU extends LanguageProvider {
         add("item.fimbulwinterunveiled.smithing_template.jotunite_upgrade.applies_to", "Diamond Equipment");
         add("item.fimbulwinterunveiled.smithing_template.jotunite_upgrade.base_slot_description", "Add diamond armor, weapon, or tool");
         add("item.fimbulwinterunveiled.smithing_template.jotunite_upgrade.ingredients", "Jötunite Ingot");
+
+        add("subtitles.fimnulwinterunveiled.frost_giant_hurt", "Frost Giant is hurt");
+        add("subtitles.fimnulwinterunveiled.frost_giant_idle", "Frost Giant grunts");
+        add("subtitles.fimnulwinterunveiled.frost_giant_death", "Frost Giant dies");
     }
 
     public String generateName(String registryName) {

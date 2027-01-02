@@ -5,6 +5,7 @@ import com.triskeliontrove.fimbelwinterunveiled.entities.EntityDataSerializersFU
 import com.triskeliontrove.fimbelwinterunveiled.items.ItemsFU;
 import com.triskeliontrove.fimbelwinterunveiled.registries.DynamicRegistriesFU;
 import com.triskeliontrove.fimbelwinterunveiled.registries.FrostGiantVariant;
+import com.triskeliontrove.fimbelwinterunveiled.sounds.SoundsFU;
 import com.triskeliontrove.fimbelwinterunveiled.utils.MathUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
@@ -136,17 +137,17 @@ public class FrostGiantEntity extends PathfinderMob implements Enemy {
 
     @Override
     protected @Nullable SoundEvent getAmbientSound() {
-        return SoundEvents.RAVAGER_AMBIENT;
+        return SoundsFU.FROST_GIANT_IDLE.get();
     }
 
     @Override
     protected SoundEvent getDeathSound() {
-        return SoundEvents.RAVAGER_DEATH;
+        return SoundsFU.FROST_GIANT_DEATH.get();
     }
 
     @Override
     protected SoundEvent getHurtSound(DamageSource source) {
-        return SoundEvents.RAVAGER_HURT;
+        return SoundsFU.FROST_GIANT_HURT.get();
     }
 
     protected void playStepSound(BlockPos pos, BlockState blockState) {

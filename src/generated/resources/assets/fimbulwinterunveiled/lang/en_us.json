@@ -50,5 +50,8 @@
   "item.fimbulwinterunveiled.smithing_template.jotunite_upgrade.base_slot_description": "Add diamond armor, weapon, or tool",
   "item.fimbulwinterunveiled.smithing_template.jotunite_upgrade.ingredients": "Jötunite Ingot",
   "item.fimbulwinterunveiled.wooly_spawn_egg": "Wooly Spawn Egg",
-  "itemGroup.fimbulwinterunveiled.fimbulwinter_unveiled_tab": "Fimbulwinter Unveiled"
+  "itemGroup.fimbulwinterunveiled.fimbulwinter_unveiled_tab": "Fimbulwinter Unveiled",
+  "subtitles.fimnulwinterunveiled.frost_giant_death": "Frost Giant dies",
+  "subtitles.fimnulwinterunveiled.frost_giant_hurt": "Frost Giant is hurt",
+  "subtitles.fimnulwinterunveiled.frost_giant_idle": "Frost Giant grunts"
 }
