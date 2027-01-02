@@ -15,14 +15,14 @@ displayName="${mod_name}" #mandatory
 
 #displayURL="https://change.me.to.your.mods.homepage.example.invalid/" #optional
 
-#logoFile="examplemod.png" #optional
+iconFile="icon.png" #optional
 
 #credits="" #optional
 
-#authors=""
+authors="SlooshyBoi, Boenndal, ObliviousCrab"
 
 description='''
-Example mod description.
+Fimbulwinter Unveiled is a Norse Mythology inspired mod bringing custom dimensions to Minecraft.
 '''
 
 [[mixins]]
