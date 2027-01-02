@@ -136,10 +136,8 @@ public class Wooly extends Animal implements PlayerRideableJumping {
             Vec3 movementDelta = getDeltaMovement();
 
             float friction = 2f / 100f; //(losing 2% each tick);
-            Vec3 movementModifier = new Vec3(-(movementDelta.x * friction), -(movementDelta.y * friction), -(movementDelta.z * friction)
-            );
+            Vec3 movementModifier = new Vec3(-(movementDelta.x * friction), -(movementDelta.y * friction), -(movementDelta.z * friction));
             addDeltaMovement(movementModifier);
-
         }
 
         if(hasRider())
